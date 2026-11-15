@@ -113,7 +113,7 @@ function Navigation() {
               Go to Dashboard
             </Link>
           ) : (
-            <SignInButton forceRedirectUrl="/dashboard">
+            <SignInButton mode="modal" forceRedirectUrl="/dashboard">
               <span className="inline-flex items-center justify-center rounded-full bg-[#ff4b00] px-5 py-2 text-sm font-semibold text-white hover:bg-[#e04400] transition-colors">
                 Login
               </span>
@@ -179,7 +179,7 @@ function Navigation() {
                   <ArrowRight className="size-4" />
                 </Link>
               ) : (
-                <SignInButton forceRedirectUrl="/dashboard">
+                <SignInButton mode="modal" forceRedirectUrl="/dashboard">
                   <span className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#ff4b00] to-[#ff7a2e] px-5 py-3.5 text-[15px] font-semibold text-white shadow-[0_12px_30px_-10px_rgba(255,75,0,0.6)] transition-all duration-200 hover:shadow-[0_16px_36px_-10px_rgba(255,75,0,0.8)] active:scale-[0.98]">
                     Login
                     <ArrowRight className="size-4" />

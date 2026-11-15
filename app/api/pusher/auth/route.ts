@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth, currentUser } from "@clerk/nextjs/server";
+import { isAdminUser } from "@/lib/admin-auth";
 import Pusher from "pusher";
 import { findBusinessByUserId } from "@/lib/business";
 
@@ -33,12 +34,7 @@ export async function POST(request: Request) {
 
   if (channelName === "private-admin-chat") {
     const user = await currentUser();
-    // Backend-controlled signals only — publicMetadata is client-readable and
-    // potentially client-updatable in Clerk, so it must never grant admin.
-    const isAdminByRole = user?.privateMetadata?.role === "admin";
-    const bossEmails = process.env.ADMIN_EMAILS?.split(",").map((e) => e.trim().toLowerCase()) || [];
-    const currentEmail = user?.emailAddresses?.[0]?.emailAddress?.toLowerCase();
-    if (!isAdminByRole && !bossEmails.includes(currentEmail || "")) {
+    if (!isAdminUser(user)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
     const adminAuth = pusher.authorizeChannel(socketId, channelName);

@@ -3,6 +3,7 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 // 1. Define which routes are public (don't require login)
 const isPublicRoute = createRouteMatcher([
   "/", 
+  "/sign-in",           // Clerk sign-in page (auth.protect() redirect target)
   "/privacy",           // Public legal page
   "/terms",             // Public legal page
   "/pricing-policy",    // Public pricing policy page (Required for Paddle)

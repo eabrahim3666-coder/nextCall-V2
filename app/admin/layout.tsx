@@ -1,4 +1,5 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
+import { isAdminUser } from "@/lib/admin-auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { conversationsCollection } from "@/lib/astra";
@@ -9,17 +10,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
     const user = await currentUser();
 
-    // Backend-controlled signals only — publicMetadata is client-readable and
-    // potentially client-updatable in Clerk, so it must never grant admin.
-    const isAdmin = user?.privateMetadata?.role === "admin";
-
-    // SECURE BOSS BYPASS: Check against ADMIN_EMAILS environment variable
-    const bossEmails = process.env.ADMIN_EMAILS?.split(",").map(e => e.trim().toLowerCase()) || [];
-    const currentEmail = user?.emailAddresses?.[0]?.emailAddress?.toLowerCase();
-    const isBoss = bossEmails.includes(currentEmail || "");
-
-    // If they are not an admin, kick them out
-    if (!isAdmin && !isBoss) {
+    // Single admin gate — backend-controlled signals only (Clerk
+    // privateMetadata.role or the ADMIN_EMAILS allowlist). See
+    // lib/admin-auth.ts; publicMetadata is never a trust anchor.
+    if (!isAdminUser(user)) {
         redirect("/dashboard");
     }
 
