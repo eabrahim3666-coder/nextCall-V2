@@ -224,6 +224,7 @@ export type RecoveryLogEvent = {
     | "incident_resolved"
     | "ai_diagnosis_requested"
     | "ai_diagnosis_failed"
+    | "ai_diagnosis_completed"
     | "retry"
     | "operation_success";
   incidentId?: string;
@@ -235,6 +236,10 @@ export type RecoveryLogEvent = {
   category?: ErrorCategory;
   severity?: Severity;
   durationMs?: number;
+  /** Which configured provider served the diagnosis ("provider-7", ...). */
+  servedBy?: string;
+  /** The model's own classification, echoed for auditability. */
+  classification?: ErrorCategory;
   ts: string;
 };
 

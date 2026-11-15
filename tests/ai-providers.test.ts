@@ -28,6 +28,7 @@ import {
 import {
   resolveProviders,
   getProviders,
+  getTierRing,
   getProviderSummaries,
   resetProvidersForTests,
   PROVIDER_BASE_URLS,
@@ -45,6 +46,10 @@ const ENV_KEYS = [
   "AI_PROVIDER_1_TYPE", "AI_PROVIDER_1_API_KEY", "AI_PROVIDER_1_MODEL",
   "AI_PROVIDER_2_TYPE", "AI_PROVIDER_2_API_KEY", "AI_PROVIDER_2_MODEL",
   "AI_PROVIDER_3_TYPE", "AI_PROVIDER_3_API_KEY", "AI_PROVIDER_3_MODEL",
+  "AI_PROVIDER_4_TYPE", "AI_PROVIDER_4_API_KEY", "AI_PROVIDER_4_MODEL",
+  "AI_PROVIDER_5_TYPE", "AI_PROVIDER_5_API_KEY", "AI_PROVIDER_5_MODEL",
+  "AI_TIER_FREE_PRIMARY", "AI_TIER_FREE_POOL", "AI_TIER_FREE_LAST_RESORT",
+  "AI_TIER_PAID_PRIMARY", "AI_TIER_PAID_POOL", "AI_TIER_PAID_LAST_RESORT",
   "OPENAI_API_KEY", "OPENAI_MODEL",
 ];
 
@@ -66,6 +71,18 @@ const FALLBACK = {
   AI_PROVIDER_2_TYPE: "gemini",
   AI_PROVIDER_2_API_KEY: "AIza-test-fallback-not-a-real-key",
   AI_PROVIDER_2_MODEL: "gemini-3.8-flash",
+};
+
+const GROQ_POOL = {
+  AI_PROVIDER_3_TYPE: "groq",
+  AI_PROVIDER_3_API_KEY: "gsk-test-groq-1-not-a-real-key",
+  AI_PROVIDER_3_MODEL: "qwen/qwen3.8-27b",
+  AI_PROVIDER_4_TYPE: "groq",
+  AI_PROVIDER_4_API_KEY: "gsk-test-groq-2-not-a-real-key",
+  AI_PROVIDER_4_MODEL: "qwen/qwen3.8-27b",
+  AI_PROVIDER_5_TYPE: "groq",
+  AI_PROVIDER_5_API_KEY: "gsk-test-groq-3-not-a-real-key",
+  AI_PROVIDER_5_MODEL: "qwen/qwen3.8-27b",
 };
 
 // ---------------------------------------------------------------------------
@@ -714,3 +731,209 @@ describe("per-provider parameter adaptation", () => {
     expect(geminiBody.max_tokens).toBe(400);
   });
 });
+
+// ---------------------------------------------------------------------------
+// 7. Tier rings: free vs paid chains + round-robin rotation
+// ---------------------------------------------------------------------------
+
+describe("tier ring configuration", () => {
+  it("resolves groq slots with Groq's OpenAI-compatible endpoint", () => {
+    setEnv({ ...PRIMARY, ...FALLBACK, ...GROQ_POOL });
+    const providers = getProviders();
+    expect(providers.map((p) => p.type)).toEqual(["openai", "gemini", "groq", "groq", "groq"]);
+    expect(providers[2].baseURL).toBe(PROVIDER_BASE_URLS.groq);
+  });
+
+  it("defaults the free ring to Gemini + Groq pool + OpenAI last resort", () => {
+    setEnv({ ...PRIMARY, ...FALLBACK, ...GROQ_POOL });
+    const ring = getTierRing("free");
+    expect(ring.primary.map((p) => p.id)).toEqual(["provider-2"]);
+    expect(ring.pool.map((p) => p.id)).toEqual(["provider-3", "provider-4", "provider-5"]);
+    expect(ring.lastResort.map((p) => p.id)).toEqual(["provider-1"]);
+  });
+
+  it("defaults the paid ring to all slots with the Groq pool last", () => {
+    setEnv({ ...PRIMARY, ...FALLBACK, ...GROQ_POOL });
+    const ring = getTierRing("paid");
+    expect(ring.primary.map((p) => p.id)).toEqual(["provider-1", "provider-2"]);
+    expect(ring.pool.map((p) => p.id)).toEqual(["provider-3", "provider-4", "provider-5"]);
+    expect(ring.lastResort).toEqual([]);
+  });
+
+  it("honours AI_TIER_* overrides, including 'none'", () => {
+    setEnv({
+      ...PRIMARY, ...FALLBACK, ...GROQ_POOL,
+      AI_TIER_FREE_PRIMARY: "none",
+      AI_TIER_FREE_POOL: "2,3,4,5",
+    });
+    const ring = getTierRing("free");
+    expect(ring.primary).toEqual([]);
+    expect(ring.pool.map((p) => p.id)).toEqual(["provider-2", "provider-3", "provider-4", "provider-5"]);
+  });
+
+  it("falls back to all providers when an override empties the ring", () => {
+    setEnv({
+      ...PRIMARY, ...FALLBACK, ...GROQ_POOL,
+      AI_TIER_PAID_PRIMARY: "none",
+      AI_TIER_PAID_POOL: "none",
+    });
+    const ring = getTierRing("paid");
+    expect(ring.primary.map((p) => p.id)).toEqual([
+      "provider-1", "provider-2", "provider-3", "provider-4", "provider-5",
+    ]);
+    expect(ring.pool).toEqual([]);
+  });
+
+  it("ignores invalid slot numbers in overrides", () => {
+    setEnv({
+      ...PRIMARY, ...FALLBACK, ...GROQ_POOL,
+      AI_TIER_PAID_PRIMARY: "1,99,abc",
+    });
+    const ring = getTierRing("paid");
+    expect(ring.primary.map((p) => p.id)).toEqual(["provider-1"]);
+  });
+});
+
+describe("tier-aware chain dispatch", () => {
+  it("a trial tier stays off OpenAI while a free provider is healthy", async () => {
+    setEnv({ ...PRIMARY, ...FALLBACK, ...GROQ_POOL });
+    createMock.mockImplementation(async (body: { model?: string }) => {
+      if (body.model === "gpt-4o-mini") throw new Error("OPENAI MUST NOT BE CALLED for the free ring");
+      return okCompletion("free reply");
+    });
+
+    const { providerId } = await chatCompletion({ messages: userMsg }, { tier: "trial" });
+    expect(providerId).toBe("provider-2"); // Gemini leads the free ring
+    for (const call of createMock.mock.calls) {
+      expect(call[0].model).not.toBe("gpt-4o-mini");
+    }
+  });
+
+  it("an unknown or omitted tier uses the full paid ring", async () => {
+    setEnv({ ...PRIMARY, ...FALLBACK, ...GROQ_POOL });
+    createMock.mockResolvedValue(okCompletion("primary reply"));
+    const { providerId } = await chatCompletion({ messages: userMsg }, { tier: "mystery-plan" });
+    expect(providerId).toBe("provider-1");
+  });
+
+  it("rotates the Groq pool on every request when the free primary fails", async () => {
+    setEnv({ ...PRIMARY, ...FALLBACK, ...GROQ_POOL });
+    createMock.mockImplementation(async (body: { model?: string }) => {
+      if (body.model === "gemini-3.8-flash") throw quotaError(); // free primary over quota
+      return okCompletion("served");
+    });
+
+    const served: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      const { providerId } = await chatCompletion({ messages: userMsg }, { tier: "trial" });
+      served.push(providerId);
+    }
+    // Round-robin: every request starts at the NEXT pool key, wrapping around.
+    expect(served).toEqual(["provider-3", "provider-4", "provider-5", "provider-3"]);
+  });
+
+  it("rotates across ALL providers in full round-robin mode", async () => {
+    setEnv({
+      ...PRIMARY, ...FALLBACK, ...GROQ_POOL,
+      AI_TIER_FREE_PRIMARY: "none",
+      AI_TIER_FREE_POOL: "2,3,4,5",
+    });
+    createMock.mockResolvedValue(okCompletion("ok"));
+
+    const served: string[] = [];
+    for (let i = 0; i < 5; i++) {
+      const { providerId } = await chatCompletion({ messages: userMsg }, { tier: "free" });
+      served.push(providerId);
+    }
+    expect(served).toEqual(["provider-2", "provider-3", "provider-4", "provider-5", "provider-2"]);
+  });
+
+  it("walks the whole free ring, then GPT as last resort, before giving up", async () => {
+    setEnv({ ...PRIMARY, ...FALLBACK, ...GROQ_POOL });
+    createMock.mockRejectedValue(quotaError());
+
+    await expect(
+      chatCompletion({ messages: userMsg }, { tier: "trial" })
+    ).rejects.toThrow(/All 5 configured AI provider\(s\) failed/);
+    // Gemini + 3 Groq keys + GPT last resort = 5 attempts.
+    expect(createMock).toHaveBeenCalledTimes(5);
+    // GPT is attempted LAST, after every free provider failed.
+    expect(createMock.mock.calls[4][0].model).toBe("gpt-4o-mini");
+  });
+
+  it("keeps the paid primary order stable and only rotates the pool", async () => {
+    setEnv({ ...PRIMARY, ...FALLBACK, ...GROQ_POOL });
+    createMock.mockImplementation(async (body: { model?: string }) => {
+      if (body.model === "gpt-4o-mini") throw quotaError();
+      return okCompletion("ok");
+    });
+
+    const served: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      const { providerId } = await chatCompletion({ messages: userMsg }, { tier: "standard" });
+      served.push(providerId);
+    }
+    // GPT is always tried first (and failing here), so Gemini serves each time.
+    expect(served).toEqual(["provider-2", "provider-2", "provider-2"]);
+    // Gemini never failed, so the Groq pool was never touched.
+    const groqCalls = createMock.mock.calls.filter((c) => String(c[0].model).startsWith("qwen/"));
+    expect(groqCalls).toHaveLength(0);
+  });
+
+  it("a trial tier reaches GPT only after every free provider failed", async () => {
+    setEnv({ ...PRIMARY, ...FALLBACK, ...GROQ_POOL });
+    createMock.mockImplementation(async (body: { model?: string }) => {
+      if (body.model === "gpt-4o-mini") return okCompletion("gpt last resort");
+      throw quotaError(); // Gemini + all Groq keys are down/over quota
+    });
+
+    const { completion, providerId } = await chatCompletion({ messages: userMsg }, { tier: "trial" });
+
+    expect(providerId).toBe("provider-1");
+    expect(completion.choices[0].message.content).toBe("gpt last resort");
+    // Gemini + 3 Groq keys failed first; GPT was the 5th and final attempt.
+    expect(createMock).toHaveBeenCalledTimes(5);
+    expect(createMock.mock.calls[4][0].model).toBe("gpt-4o-mini");
+  });
+
+  it("AI_TIER_FREE_LAST_RESORT=none keeps free traffic off OpenAI entirely", async () => {
+    setEnv({ ...PRIMARY, ...FALLBACK, ...GROQ_POOL, AI_TIER_FREE_LAST_RESORT: "none" });
+    createMock.mockRejectedValue(quotaError());
+
+    await expect(
+      chatCompletion({ messages: userMsg }, { tier: "trial" })
+    ).rejects.toThrow(/All 4 configured AI provider\(s\) failed/);
+    expect(createMock).toHaveBeenCalledTimes(4);
+    for (const call of createMock.mock.calls) {
+      expect(call[0].model).not.toBe("gpt-4o-mini");
+    }
+  });
+});
+
+describe("groq parameter adaptation", () => {
+  it("never sends OpenAI-only params to a groq provider", async () => {
+    setEnv({
+      AI_PROVIDER_1_TYPE: "groq",
+      AI_PROVIDER_1_API_KEY: "gsk-test-groq-only-not-a-real-key",
+      AI_PROVIDER_1_MODEL: "qwen/qwen3.8-27b",
+    });
+    createMock.mockResolvedValue(okCompletion("ok"));
+
+    await chatCompletion({
+      messages: userMsg,
+      tools: toolsFixture,
+      temperature: 0,
+      max_tokens: 400,
+    });
+
+    expect(ctorMock).toHaveBeenCalledWith(
+      expect.objectContaining({ baseURL: PROVIDER_BASE_URLS.groq })
+    );
+    const body = createMock.mock.calls[0][0];
+    expect(body.reasoning_effort).toBeUndefined();
+    expect(body.max_completion_tokens).toBeUndefined();
+    expect(body.temperature).toBe(0);
+    expect(body.max_tokens).toBe(400);
+  });
+});
+

@@ -79,7 +79,7 @@ export async function GET(request: Request) {
                 content: `Customer left a ${review.starRating}-star review. Here is what they said: "${review.comment}"`
               }
             ],
-          });
+          }, { tier: business.plan_type || "standard" });
 
           const aiReply = completion.choices[0].message.content;
 

@@ -38,6 +38,24 @@ function getMemoryCollection(name: string) {
         } else if ('$nin' in (val as any)) {
           const ninArr = (val as any).$nin;
           if (Array.isArray(ninArr) && ninArr.includes(doc[key])) return false;
+        } else if (
+          '$gt' in (val as any) ||
+          '$gte' in (val as any) ||
+          '$lt' in (val as any) ||
+          '$lte' in (val as any)
+        ) {
+          // Range operators. Needed by the reply outbox (due/backoff windows) and
+          // honoured by Astra itself, so the dev fallback must behave the same or
+          // queued work would look invisible locally while working in production.
+          const current = (key as string).includes('.')
+            ? (key as string).split('.').reduce((o: any, k) => (o == null ? o : o[k]), doc)
+            : doc[key];
+          if (current === undefined || current === null) return false;
+          const cmp = val as any;
+          if ('$gt' in cmp && !(current > cmp.$gt)) return false;
+          if ('$gte' in cmp && !(current >= cmp.$gte)) return false;
+          if ('$lt' in cmp && !(current < cmp.$lt)) return false;
+          if ('$lte' in cmp && !(current <= cmp.$lte)) return false;
         } else if ('$exists' in (val as any)) {
           const shouldExist = Boolean((val as any).$exists);
           const fieldVal = (key as string).includes('.')
@@ -264,6 +282,23 @@ export const incidentsCollection = new Proxy({} as any, {
 export const recoveryGuardCollection = new Proxy({} as any, {
   get: (_, prop) => {
     const col = getCollection('recovery_ai_guard');
+    const val = col[prop];
+    return typeof val === 'function' ? val.bind(col) : val;
+  },
+});
+
+/**
+ * Durable outbox for replies the AI could not produce (yet).
+ *
+ * The inbound message and its job are written BEFORE any model call, so an
+ * exhausted/rate-limited model DELAYS a reply instead of losing it; the
+ * `flush-pending-replies` cron completes the job once a provider is healthy.
+ * `_id` is derived from the provider's event id, so a retried webhook can never
+ * enqueue the same message twice.
+ */
+export const pendingRepliesCollection = new Proxy({} as any, {
+  get: (_, prop) => {
+    const col = getCollection('pending_replies');
     const val = col[prop];
     return typeof val === 'function' ? val.bind(col) : val;
   },

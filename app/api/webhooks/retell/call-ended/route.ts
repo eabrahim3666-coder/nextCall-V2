@@ -166,7 +166,7 @@ Output ONLY valid JSON.`
           { role: "user", content: transcript }
         ],
         response_format: { type: "json_object" }
-      });
+      }, { tier: plan });
 
       const aiResult = JSON.parse(completion.choices[0].message.content || "{}");
       summary = aiResult.summary || "Summary unavailable.";

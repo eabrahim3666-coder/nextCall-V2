@@ -13,10 +13,16 @@ chain.
 | Order | Provider | Endpoint | Notes |
 |-------|----------|----------|-------|
 | 1 | OpenAI (primary) | `https://api.openai.com/v1` | default |
-| 2 | Google Gemini (fallback) | `https://generativelanguage.googleapis.com/v1beta/openai/` | OpenAI-compatible endpoint |
+| 2 | FreeLLMAPI router (free-tier chain) | `AI_PROVIDER_2_BASE_URL` | walks its own health-aware chain |
 | 3+ | any future provider | derived from `TYPE` | add numbered env slots, no code change |
+| pool | Groq (rotating) | `https://api.groq.com/openai/v1/` | several keys, round-robin |
+| router | FreeLLMAPI (self-hosted) | `AI_PROVIDER_<n>_BASE_URL` | one endpoint in front of many free providers; see below |
 
-Supported `TYPE` values today: `openai`, `gemini`.
+Supported `TYPE` values today: `openai`, `gemini`, `groq`, `freellmapi`.
+
+> This deployment runs slots 1 (OpenAI, last resort), 2 (`auto:nextcall`) and
+> 3 (`auto:nextcallerrormodels`). `gemini` and `groq` remain supported types but
+> are no longer configured here — the router reaches those providers for us.
 
 ## Environment variables
 
@@ -26,11 +32,12 @@ AI_PROVIDER_1_TYPE=openai
 AI_PROVIDER_1_API_KEY=            # falls back to OPENAI_API_KEY when blank
 AI_PROVIDER_1_MODEL=gpt-6-luna
 
-# Provider 2 — FALLBACK (Google Gemini)
-AI_PROVIDER_2_TYPE=gemini
-AI_PROVIDER_2_API_KEY=            # your key from Google AI Studio
-AI_PROVIDER_2_MODEL=gemini-3.8-flash
-
+# Provider 2 — FREE ROUTER (FreeLLMAPI: free-tier chain)
+# Not a model id: the router resolves its own curated chain (auto:nextcall).
+AI_PROVIDER_2_TYPE=freellmapi
+AI_PROVIDER_2_BASE_URL=https://<your-router>.onrender.com/v1
+AI_PROVIDER_2_API_KEY=PASTE_YOUR_FREELLMAPI_KEY
+AI_PROVIDER_2_MODEL=auto:nextcall
 # Add more providers any time: AI_PROVIDER_3_TYPE / _API_KEY / _MODEL …
 ```
 
@@ -188,3 +195,83 @@ idempotency and webhook dedupe.
 ```bash
 npm test
 ```
+
+## Self-hosted router (FreeLLMAPI)
+
+`TYPE=freellmapi` adds an OpenAI-compatible router that pools many free
+providers behind one `/v1` endpoint and walks **its own** health-aware fallback
+chain internally. Two consequences:
+
+* **`BASE_URL` is mandatory** for this type — a self-hosted router has no
+  canonical host, so the endpoint is never guessed. A slot without it is
+  skipped with a one-time warning.
+* **Point the slot at a chain, not a model.** The router exposes curated chains
+  as model ids (`auto:nextcall`, `auto:nextcallerrormodels`), so the order lives
+  in the router's dashboard and can change without a deploy.
+
+```env
+AI_PROVIDER_2_TYPE=freellmapi
+AI_PROVIDER_2_BASE_URL=https://<your-router>.onrender.com/v1
+AI_PROVIDER_2_API_KEY=[redacted]
+AI_PROVIDER_2_MODEL=auto:nextcall
+```
+
+**Slots must stay contiguous.** The first missing `_TYPE` ends the scan, so a
+router slot is only reachable while every number below it is present. The layout
+this deployment ships:
+
+```env
+AI_PROVIDER_1_TYPE=openai        # gpt-6-luna — paid, last resort only
+AI_PROVIDER_2_...=freellmapi     # auto:nextcall            — free-tier traffic
+AI_PROVIDER_3_...=freellmapi     # auto:nextcallerrormodels — error diagnosis
+```
+
+### The `diag` ring
+
+Error diagnosis is infrastructure work, so it has its own ring (`AI_TIER_DIAG_*`)
+instead of competing with user traffic:
+
+```env
+AI_TIER_DIAG_PRIMARY=3        # router diagnosis chain (auto:nextcallerrormodels)
+AI_TIER_DIAG_POOL=none
+AI_TIER_DIAG_LAST_RESORT=1    # paid OpenAI only if everything else failed
+```
+
+`diagnoseWithGpt()` calls it with `tier: "diag"`, `temperature: 0`,
+`response_format: json_object`, a **60s** timeout and **1600** max tokens. The
+larger budget is deliberate: reasoning routes bill their thinking as completion
+tokens (a trivial ping spent 337 of them), so a 400-token cap truncates the JSON
+the diagnosis exists to produce.
+
+## Durable reply outbox (`lib/message-outbox.ts`)
+
+Inbound SMS/WhatsApp messages are written to the `pending_replies` collection
+**before** any model call. If every provider is exhausted the reply is deferred,
+never dropped:
+
+```
+pending --claim--> sending --send ok--> sent
+   ^                  |
+   +--backoff retry---+
+                      +--attempts exhausted--> dead (message still in history)
+```
+
+* `POST /api/webhooks/telnyx/sms-inbound` enqueues, then attempts inline, and
+  flushes that customer's older pending replies first so order is preserved.
+* `GET /api/cron/flush-pending-replies` (every 5 min, `.github/workflows/pending-replies.yml`)
+  finishes due jobs — so work completes as soon as a provider is healthy again.
+* One reply per inbound message: the `pending -> sending` claim is the only path
+  to a send. A process that dies mid-send is parked as `sent_unknown` and never
+  re-sent (a duplicate text is worse than a missing one).
+
+## Live smoke test
+
+Dashboard scores are not evidence. These hit the real rings and report which
+provider/model actually served the call:
+
+```bash
+$env:LIVE_SMOKE="1"; npx vitest run tests/live-routes.test.ts
+```
+
+They assert a schema-valid diagnosis on the `diag` ring and a non-empty reply on
+the `free` ring, and log latency plus the served model for every hop.

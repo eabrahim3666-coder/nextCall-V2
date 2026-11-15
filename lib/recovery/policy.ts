@@ -1,5 +1,5 @@
 import { normalizeError } from "./errors";
-import { getActionExecutor, RECOVERY_ACTIONS } from "./registry";
+import { MUTATING_OPERATIONS, getActionExecutor, RECOVERY_ACTIONS } from "./registry";
 import { CircuitSnapshot } from "./circuit-breaker";
 import {
   ErrorCategory,
@@ -136,6 +136,17 @@ export function evaluateRecoveryAction(
     );
   }
   pass("category");
+
+  // 6b. A read-only retry may never re-execute a mutating operation: a text that
+  //     already left the building cannot be un-sent, so the retry would duplicate
+  //     it. The action's description says as much, but prose is not enforcement.
+  if (action.readOnlyOnly && MUTATING_OPERATIONS.has(opts.operation)) {
+    return fail(
+      "mutating_operation",
+      `Action ${actionId} is read-only but ${opts.operation} can duplicate a side effect.`
+    );
+  }
+  pass("mutating_operation");
 
   // 7. Has the recovery budget been consumed?
   if (opts.recoveryAttempted) {

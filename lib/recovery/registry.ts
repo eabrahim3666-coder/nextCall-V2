@@ -25,20 +25,15 @@ export type RecoveryActionDef = {
   enabled: boolean;
   /** Whether executing the action requires a fresh provider round-trip. */
   requiresReexecution: boolean;
+  /**
+   * When true the action may only re-run operations that cannot duplicate a
+   * side effect (see MUTATING_OPERATIONS). The description alone used to be the
+   * only thing saying so — and the model is free to ignore prose.
+   */
+  readOnlyOnly?: boolean;
 };
 
 export const RECOVERY_ACTIONS: Record<string, RecoveryActionDef> = {
-  TWILIO_USE_SUBACCOUNT_AUTH: {
-    id: "TWILIO_USE_SUBACCOUNT_AUTH",
-    provider: "twilio",
-    description:
-      "Retry the operation using the business's own Twilio subaccount scope (master credentials + accountSid). Only triggers when the parent-scoped call fails with an authentication/authorization error.",
-    operations: ["create_tollfree_verification", "update_tollfree_verification"],
-    allowedCategories: ["AUTHENTICATION", "AUTHORIZATION"],
-    maxAttempts: 1,
-    enabled: true,
-    requiresReexecution: true,
-  },
   GOOGLE_REFRESH_OAUTH_TOKEN: {
     id: "GOOGLE_REFRESH_OAUTH_TOKEN",
     provider: "google",
@@ -60,8 +55,30 @@ export const RECOVERY_ACTIONS: Record<string, RecoveryActionDef> = {
     maxAttempts: 1,
     enabled: true,
     requiresReexecution: true,
+    readOnlyOnly: true,
   },
 };
+
+/**
+ * Operations whose re-execution can duplicate a real-world side effect (a text
+ * that already left the building, a calendar event, a charge). Recovery may only
+ * touch these through an action that is explicitly scoped to them — never
+ * through a generic read-only retry.
+ */
+export const MUTATING_OPERATIONS: ReadonlySet<string> = new Set([
+  "calendar_insert_event",
+  "reply_to_review",
+  "create_tollfree_verification",
+  "update_tollfree_verification",
+  "send_sms",
+  "send_whatsapp",
+  "send_email",
+  "register_phone_call",
+  "book_appointment",
+  "confirm_appointment",
+  "reschedule_appointment",
+  "cancel_appointment",
+]);
 
 const actionExecutors = new Map<string, RecoveryActionExecutor>();
 

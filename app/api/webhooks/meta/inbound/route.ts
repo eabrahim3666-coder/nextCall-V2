@@ -245,8 +245,8 @@ STRICT RULES:
 7. CONCISE: Keep replies under 4 sentences. Warm, human, professional.`
                 },
                 ...conversation.messages // Include chat history for context
-            ]
-        });
+            ],
+        }, { tier: "premium" }); // Meta DM auto-reply is Premium-only (checked above)
 
         // Parse the Enterprise JSON response
         let aiData;

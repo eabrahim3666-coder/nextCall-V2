@@ -139,11 +139,10 @@ class MemoryCircuitBreaker implements CircuitBreakerStore {
 
 const silentLogger: RecoveryLogger = { log: () => {} };
 
-function authTwilioError() {
+function authGoogleError() {
   return {
-    code: 20003,
     status: 401,
-    message: "Authentication Error - No Auth Token",
+    message: "Request had invalid authentication credentials (reason: authError)",
   };
 }
 
@@ -473,8 +472,8 @@ describe("hardening: AI diagnosis cache (H2)", () => {
     });
     await expect(
       executeWithRecovery({
-        provider: "twilio",
-        operation: "create_tollfree_verification",
+        provider: "google",
+        operation: "calendar_insert_event",
         execute,
         deps: { store, logger: silentLogger, disableAlerts: true, ai: { analyze }, aiGuard: guard },
       })
@@ -484,12 +483,12 @@ describe("hardening: AI diagnosis cache (H2)", () => {
     // exact key via normalizeError so the lookup matches.
     const normalized = normalizeError({
       error: secretErr,
-      provider: "twilio",
-      operation: "create_tollfree_verification",
+      provider: "google",
+      operation: "calendar_insert_event",
     });
     const key = computeDiagnosisCacheKey({
-      provider: "twilio",
-      operation: "create_tollfree_verification",
+      provider: "google",
+      operation: "calendar_insert_event",
       httpStatus: normalized.httpStatus,
       errorCode: normalized.errorCode,
       message: normalized.message,
@@ -687,23 +686,25 @@ describe("hardening: circuit breaker (H3)", () => {
       consecutiveFailures: 2,
       openedAt: new Date().toISOString(),
     });
-    const twilioExec = vi.fn(async () => ({ ok: false, detail: "subaccount failed" }));
-    registerRecoveryActionExecutor("TWILIO_USE_SUBACCOUNT_AUTH", twilioExec);
+    const replyExec = vi.fn(async () => ({ ok: false, detail: "refresh failed" }));
+    registerRecoveryActionExecutor("GOOGLE_REFRESH_OAUTH_TOKEN", replyExec);
     const execute = vi.fn(async () => {
-      throw authTwilioError();
+      throw authGoogleError();
     });
 
     await expect(
       executeWithRecovery({
-        provider: "twilio",
-        operation: "create_tollfree_verification",
+        provider: "google",
+        // Same action, DIFFERENT operation -> a different breaker key, so the open
+        // breaker saved above must not block this one.
+        operation: "reply_to_review",
         idempotent: true,
         execute,
         deps: { store, logger: silentLogger, disableAlerts: true, circuitBreaker: breaker },
       })
     ).rejects.toThrow(RecoveryError);
 
-    expect(twilioExec).toHaveBeenCalledTimes(1); // unaffected by the google breaker
+    expect(replyExec).toHaveBeenCalledTimes(1); // unaffected by the calendar breaker
   });
 
   it("15. breaker storage failure is fail-safe (action still runs, pipeline never breaks)", async () => {
@@ -753,8 +754,8 @@ describe("hardening: business vs technical failure (H4)", () => {
 
     await expect(
       executeWithRecovery({
-        provider: "twilio",
-        operation: "create_tollfree_verification",
+        provider: "google",
+        operation: "calendar_insert_event",
         idempotent: true,
         maxAttempts: 3,
         execute,
@@ -784,8 +785,8 @@ describe("hardening: business vs technical failure (H4)", () => {
     });
     await expect(
       executeWithRecovery({
-        provider: "twilio",
-        operation: "create_tollfree_verification",
+        provider: "google",
+        operation: "calendar_insert_event",
         idempotent: true,
         execute,
         deps: { store, logger: silentLogger, disableAlerts: true },
@@ -868,7 +869,7 @@ describe("hardening: policy audit trail (H6)", () => {
     delete process.env.RECOVERY_AI_DISABLED;
   });
 
-  it("21. an allowed evaluation reports all 10 checks passed", () => {
+  it("21. an allowed evaluation reports every check passed", () => {
     registerRecoveryActionExecutor("GOOGLE_REFRESH_OAUTH_TOKEN", googleRefreshExecutor);
     const v = evaluateRecoveryAction("GOOGLE_REFRESH_OAUTH_TOKEN", {
       provider: "google",
@@ -880,26 +881,28 @@ describe("hardening: policy audit trail (H6)", () => {
       error: normalizeError({ error: googleForbidden(), provider: "google", operation: "calendar_insert_event" }),
     });
     expect(v.allowed).toBe(true);
-    const names = ["registered", "enabled", "executor", "provider", "operation", "category", "budget", "not_repeated", "max_attempts", "circuit_breaker"];
+    const names = ["registered", "enabled", "executor", "provider", "operation", "category", "mutating_operation", "budget", "not_repeated", "max_attempts", "circuit_breaker"];
     expect(v.checks.map((c) => c.name)).toEqual(names);
     expect(v.checks.every((c) => c.passed)).toBe(true);
   });
 
   it("22. a blocked evaluation names the failing check and its reason", () => {
     registerRecoveryActionExecutor("GOOGLE_REFRESH_OAUTH_TOKEN", googleRefreshExecutor);
-    registerRecoveryActionExecutor("TWILIO_USE_SUBACCOUNT_AUTH", async () => ({ ok: true }));
-    const v = evaluateRecoveryAction("TWILIO_USE_SUBACCOUNT_AUTH", {
+    registerRecoveryActionExecutor("GOOGLE_REFRESH_OAUTH_TOKEN", async () => ({ ok: true }));
+    const v = evaluateRecoveryAction("GOOGLE_REFRESH_OAUTH_TOKEN", {
       provider: "google",
       operation: "calendar_insert_event",
-      category: "AUTHORIZATION",
+      // A category this action does not cover -> the category check is the one
+      // that must fail, and it must say so.
+      category: "VALIDATION",
       recoveryAttempted: false,
       previousActions: [],
       shared: {},
       error: normalizeError({ error: googleForbidden(), provider: "google", operation: "calendar_insert_event" }),
     });
     expect(v.allowed).toBe(false);
-    expect(v.checks.find((c) => c.name === "provider")?.passed).toBe(false);
-    expect(v.allowed === false ? v.reason : undefined).toContain("does not apply to provider google");
+    expect(v.checks.find((c) => c.name === "category")?.passed).toBe(false);
+    expect(v.allowed === false ? v.reason : undefined).toContain("does not apply to category");
   });
 
   it("23. policy evaluations are persisted on the incident", async () => {
@@ -1024,17 +1027,17 @@ describe("hardening: concurrency", () => {
 
   it("27. racing recovery attempts execute the recovery action exactly once", async () => {
     let actionRuns = 0;
-    registerRecoveryActionExecutor("TWILIO_USE_SUBACCOUNT_AUTH", async () => {
+    registerRecoveryActionExecutor("GOOGLE_REFRESH_OAUTH_TOKEN", async () => {
       actionRuns++;
       await new Promise((r) => setTimeout(r, 30));
       return { ok: false, detail: "subaccount failure" };
     });
     const execute = vi.fn(async () => {
-      throw authTwilioError();
+      throw authGoogleError();
     });
     const opts = {
-      provider: "twilio" as const,
-      operation: "create_tollfree_verification",
+      provider: "google" as const,
+      operation: "calendar_insert_event",
       idempotent: true,
       execute,
       deps: { store, logger: silentLogger, disableAlerts: true },
@@ -1471,9 +1474,11 @@ describe("hardening: anti-hammer scoped per recovery occurrence (H9)", () => {
     const retry = vi.fn(async () => ({ ok: true, detail: "retried" }));
     registerRecoveryActionExecutor("RETRY_ONCE_READ", retry);
     const run = vi.fn(async () => undefined);
+    // A READ operation: a generic retry is legal there, which is what this test
+    // needs (a mutating operation would now be refused by the readOnlyOnly check).
     const base = {
       provider: "google" as const,
-      operation: "calendar_insert_event",
+      operation: "list_business_reviews",
       recoveryAttempted: false,
       previousActions: [] as string[],
       shared: {} as Record<string, unknown>,
@@ -1482,12 +1487,12 @@ describe("hardening: anti-hammer scoped per recovery occurrence (H9)", () => {
     const authErr = normalizeError({
       error: Object.assign(new Error("refresh failed"), { status: 403 }),
       provider: "google",
-      operation: "calendar_insert_event",
+      operation: "list_business_reviews",
     });
     const netErr = normalizeError({
       error: Object.assign(new Error("socket reset"), { status: 503 }),
       provider: "google",
-      operation: "calendar_insert_event",
+      operation: "list_business_reviews",
     });
 
     const r1 = await executeValidatedAction(

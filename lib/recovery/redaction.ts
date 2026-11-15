@@ -21,9 +21,9 @@ const SECRET_PATTERNS: { name: string; re: RegExp }[] = [
     name: "JWT",
     re: /\beyJ[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+\b/g,
   },
-  // Twilio auth tokens (32 hex chars)
-  { name: "Twilio Auth Token", re: /\b[a-f0-9]{32}\b/gi },
-  // Twilio / provider SIDs (identifiable prefixes)
+  // 32-char hex tokens (API keys, legacy provider auth tokens)
+  { name: "32-char hex token", re: /\b[a-f0-9]{32}\b/gi },
+  // Provider SIDs (identifiable prefixes)
   { name: "Provider SID", re: /\b(AC|PN|MG|SM|BC|BU|HH|RA|CA|VA|WA|AP)[0-9a-f]{32}\b/gi },
   // Connection strings
   {

@@ -9,7 +9,7 @@ import { classifyError } from "./classifier";
 
 /**
  * Normalize any provider-specific error into a single redacted internal
- * representation. Handles Error objects, fetch/axios-style failures, Twilio
+ * representation. Handles Error objects, fetch/axios-style failures,
  * SDK errors, Google/Gaxios errors, OpenAI errors, DataAPI (Astra) errors and
  * plain provider response bodies.
  */
@@ -83,7 +83,6 @@ function pickProvider(err: unknown): Provider {
   const e = err as ProviderErrorShape;
   const msg = `${e?.message || ""} ${e?.name || ""} ${typeof e?.error === "string" ? e.error : ""}`.toLowerCase();
   if (/telnyx/i.test(msg)) return "telnyx";
-  if (e?.code !== undefined || /twilio/i.test(msg)) return "twilio";
   if (/gaxios|googleapis|google/i.test(msg)) return "google";
   if (/retell/i.test(msg)) return "retell";
   if (/openai|insufficient_quota|invalid_api_key/i.test(msg)) return "openai";

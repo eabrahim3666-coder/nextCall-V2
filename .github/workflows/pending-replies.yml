@@ -1,0 +1,14 @@
+name: Pending Reply Outbox
+
+on:
+  schedule:
+    # Every 5 minutes: the shortest interval GitHub Actions reliably honours.
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  flush:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Flush deferred AI replies
+        run: 'curl -sS -f --max-time 90 -H "Authorization=Bearer ${{ secrets.CRON_SECRET }}" "https://www.getnextcall.com/api/cron/flush-pending-replies"'

@@ -3,17 +3,21 @@ import type {
   ChatCompletion,
   ChatCompletionCreateParamsNonStreaming,
 } from "openai/resources/chat/completions";
-import { getProviders, type AiProvider } from "./config";
+import { getProviders, getTierRing, type AiChainKind, type AiProvider } from "./config";
 import { classifyAiError, isSafetyRefusal } from "./classify";
 import { redactMessage } from "@/lib/recovery/redaction";
 
 /**
  * The one shared backend AI client.
  *
- * Every AI workflow calls `chatCompletion()`. Providers are tried in the order
- * declared by AI_PROVIDER_n_* — OpenAI first, Gemini for fallback, then
- * whatever else is configured. Failover only happens for failures that another
- * provider could actually survive (see ./classify).
+ * Every AI workflow calls `chatCompletion()`. Providers are picked by the
+ * caller's plan tier: trial users get the free ring (Gemini + the rotating
+ * Groq pool, with OpenAI only as a FINAL last resort), everyone else the full
+ * ring (OpenAI, Gemini, then the Groq pool — see ./config). Within a
+ * ring, providers are tried in order, with the round-robin pool's start
+ * position advancing on every request; an error always moves to the next
+ * provider, and the ring wraps. Failover only happens for failures that
+ * another provider could actually survive (see ./classify).
  *
  * Safety properties:
  *   - Bounded: at most (providers × (1 + MAX_TRANSIENT_RETRIES)) calls. No loop.
@@ -52,6 +56,14 @@ export type AiChatOptions = {
    * Used to keep a multi-step tool loop on one provider.
    */
   providerId?: string;
+  /**
+   * The plan this request is served for ("trial" | "standard" | "premium").
+   * "trial"/"free" selects the free ring (OpenAI only as a last resort);
+   * "diag"/"error" selects the error-diagnosis ring (AI_TIER_DIAG_*);
+   * anything else — or an omitted/unknown value, for backward
+   * compatibility — selects the full paid ring.
+   */
+  tier?: string;
   timeoutMs?: number;
   maxTransientRetries?: number;
   /** Called with the id of the provider that actually served the request. */
@@ -106,8 +118,9 @@ function adaptParamsForProvider(
     return out;
   }
 
-  // Any non-OpenAI provider (Gemini, …): drop OpenAI-only knobs so the fallback
-  // is never rejected with a 400 for a parameter it has never heard of.
+  // Any non-OpenAI provider (Gemini, Groq, …): drop OpenAI-only knobs so
+  // the fallback is never rejected with a 400 for a parameter it has never
+  // heard of.
   delete out.reasoning_effort;
   delete out.store;
   delete out.max_completion_tokens;
@@ -156,6 +169,24 @@ function backoffMs(attempt: number): number {
   return Math.min(400 * 2 ** (attempt - 1), 4_000) + Math.floor(Math.random() * 200);
 }
 
+/**
+ * Which ring a tier maps to. Unknown/omitted tiers stay on the paid ring.
+ *
+ * "diag"/"error" selects the dedicated error-diagnosis ring (AI_TIER_DIAG_*),
+ * which leads with the self-hosted router: diagnosis is infrastructure work and
+ * must not compete with user-facing traffic for the same provider order.
+ */
+function chainKindForTier(tier?: string): AiChainKind {
+  const normalized = (tier || "").trim().toLowerCase();
+  if (normalized === "diag" || normalized === "error" || normalized === "errors") {
+    return "diag";
+  }
+  return normalized === "trial" || normalized === "free" ? "free" : "paid";
+}
+
+/** Round-robin cursor per ring (in-memory, per process — like the clients). */
+const rotationCounters = new Map<AiChainKind, number>();
+
 function lastChoiceFinishReason(completion: ChatCompletion): string | undefined {
   return completion.choices?.[0]?.finish_reason ?? undefined;
 }
@@ -165,7 +196,7 @@ function lastChoiceFinishReason(completion: ChatCompletion): string | undefined 
  *
  * @param params  Standard Chat Completions params (omit `model` — each provider
  *                injects its own configured model).
- * @param opts    Optional pin/timeout/retry overrides.
+ * @param opts    Optional pin/tier/timeout/retry overrides.
  * @throws AiProvidersUnavailableError when no provider is configured or all fail.
  */
 export async function chatCompletion(
@@ -173,9 +204,33 @@ export async function chatCompletion(
   opts: AiChatOptions = {}
 ): Promise<AiChatResult> {
   const allProviders = getProviders();
-  const chain = opts.providerId
-    ? allProviders.filter((p) => p.id === opts.providerId)
-    : allProviders;
+
+  let chain: AiProvider[];
+  let chainKind: AiChainKind | undefined;
+  if (opts.providerId) {
+    // Pinned call (multi-step tool loop): no tier logic, no failover.
+    chain = allProviders.filter((p) => p.id === opts.providerId);
+  } else {
+    chainKind = chainKindForTier(opts.tier);
+    const ring = getTierRing(chainKind);
+    const poolSize = ring.pool.length;
+    let start = 0;
+    if (poolSize > 0) {
+      start = (rotationCounters.get(chainKind) ?? 0) % poolSize;
+      rotationCounters.set(chainKind, (rotationCounters.get(chainKind) ?? 0) + 1);
+    }
+    // Rotate the pool's start position (round-robin) so traffic spreads
+    // evenly across the pool keys. The pool is rotated, not truncated, so an
+    // error walking the chain still reaches every provider exactly once.
+    // lastResort (OpenAI for the free ring) is fixed at the very end: it is
+    // only reached after every primary and pool provider failed.
+    chain = [
+      ...ring.primary,
+      ...ring.pool.slice(start),
+      ...ring.pool.slice(0, start),
+      ...ring.lastResort,
+    ];
+  }
 
   if (chain.length === 0) {
     throw new AiProvidersUnavailableError(
@@ -229,6 +284,7 @@ export async function chatCompletion(
           event: "ai_call_failed",
           providerId: provider.id,
           providerType: provider.type,
+          ring: chainKind,
           category: decision.category,
           reason: decision.reason,
           failover: decision.failover,
@@ -261,8 +317,9 @@ export async function chatCompletion(
   );
 }
 
-/** Test-only: drop memoized OpenAI clients. */
+/** Test-only: drop memoized OpenAI clients and the round-robin cursors. */
 export function resetAiClientForTests(): void {
   clients.clear();
+  rotationCounters.clear();
 }
 

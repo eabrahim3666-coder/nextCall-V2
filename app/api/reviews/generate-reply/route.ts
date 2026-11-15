@@ -24,8 +24,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Available on paid plans" }, { status: 403 });
     }
 
-    // 2. Ask the configured AI provider chain for the perfect SEO reply
-    // (OpenAI primary, Gemini fallback — see lib/ai/client.ts)
+    // 2. Ask the tier-aware AI provider chain for the perfect SEO reply
+    // (see lib/ai/client.ts)
     const { completion } = await chatCompletion({
       messages: [
         {
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
           content: `Customer left a ${review_stars}-star review. Here is what they said: "${review_text}"`
         }
       ],
-    });
+    }, { tier: business.plan_type || "standard" });
 
     const aiReply = completion.choices[0].message.content;
 

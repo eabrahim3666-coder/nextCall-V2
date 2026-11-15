@@ -2,7 +2,13 @@ import { NextResponse } from 'next/server';
 import { businessesCollection, conversationsCollection, claimWebhookEventOnce } from '@/lib/astra';
 import { verifyTelnyxWebhook } from '@/lib/security';
 import { isTrialExpired } from '@/lib/business';
-import { handleSmsMessage, sendSmsReply } from '@/lib/sms-chat';
+import { sendSmsReply } from '@/lib/sms-chat';
+import {
+  claimReply,
+  enqueuePendingReply,
+  flushPendingForCustomer,
+  processPendingReply,
+} from '@/lib/message-outbox';
 import { classifyOptOutKeyword, setCustomerOptedOut, clearCustomerOptOut } from '@/lib/sms-compliance';
 
 export const runtime = 'nodejs';
@@ -52,23 +58,6 @@ export async function POST(request: Request) {
 
     const from = rawFrom.replace('whatsapp:', '');
     const to = rawTo.replace('whatsapp:', '');
-
-    // Idempotency: Telnyx retries webhooks. Claim the provider's stable event
-    // id atomically, so a retry can never be processed twice (which would
-    // otherwise send a duplicate reply and could double-book).
-    const eventId = event.data.id || payload.id || '';
-    if (eventId) {
-      const claimed = await claimWebhookEventOnce(`telnyx:sms:${eventId}`, {
-        provider: 'telnyx',
-        event_id: eventId,
-        channel: 'SMS',
-        created_at: new Date().toISOString(),
-      });
-      if (!claimed) {
-        console.log(`[sms-inbound] duplicate event id ${eventId} — retry ignored`);
-        return NextResponse.json({ received: true, duplicate: true });
-      }
-    }
 
     // Search for the receiving number in the new 'telnyx_numbers' array OR the
     // legacy 'twilio_number'/'twilio_numbers' fields.
@@ -142,10 +131,76 @@ export async function POST(request: Request) {
       return NextResponse.json({ received: true });
     }
 
-    const { reply } = await handleSmsMessage({ from, to, body, channel, business });
-    await sendSmsReply({ from: to, to: from, reply, channel, business });
+    // Flush anything we still owe this customer BEFORE handling the new message,
+    // so replies keep their original order and a model that just came back
+    // online finishes its queued work immediately.
+    try {
+      await flushPendingForCustomer(business.business_id, from, channel);
+    } catch (e) {
+      console.error('Pending reply flush failed (continuing with the new message):', e);
+    }
 
-    return NextResponse.json({ received: true });
+    // Idempotency: Telnyx retries webhooks. Claim the provider's stable event
+    // id atomically, so a retry can never be processed twice (which would
+    // otherwise send a duplicate reply and could double-book).
+    const eventId = event.data.id || payload.id || '';
+    if (eventId) {
+      const claimed = await claimWebhookEventOnce(`telnyx:sms:${eventId}`, {
+        provider: 'telnyx',
+        event_id: eventId,
+        channel: 'SMS',
+        created_at: new Date().toISOString(),
+      });
+      if (!claimed) {
+        console.log(`[sms-inbound] duplicate event id ${eventId} — retry ignored`);
+        return NextResponse.json({ received: true, duplicate: true });
+      }
+    }
+
+    // Persist the customer's message to the durable outbox BEFORE the model is
+    // called. From here on the message cannot be lost: if every AI provider is
+    // exhausted the reply is simply deferred, and the retry worker (plus the
+    // next inbound message) completes it.
+    const eventKey = eventId || `${to}:${from}:${payload.id || body.slice(0, 64)}`;
+    let jobId: string | null = null;
+    try {
+      const { id } = await enqueuePendingReply({
+        eventKey,
+        businessId: business.business_id,
+        channel,
+        customerPhone: from,
+        businessNumber: to,
+        body,
+      });
+      jobId = id;
+    } catch (e) {
+      // Storage blip: fall through and try to answer inline rather than dropping
+      // the message outright. The next webhook retry will re-attempt the enqueue.
+      console.error('Outbox enqueue failed — attempting an inline reply:', e);
+    }
+
+    if (!jobId) {
+      try {
+        const { reply } = await (await import('@/lib/sms-chat')).handleSmsMessage({ from, to, body, channel, business });
+        await sendSmsReply({ from: to, to: from, reply, channel, business });
+      } catch (e) {
+        console.error('Inline SMS reply failed with no outbox record:', e);
+      }
+      return NextResponse.json({ received: true });
+    }
+
+    const job = await claimReply(jobId);
+    if (!job) {
+      // Already sent, or claimed by the retry worker — nothing left to do here.
+      return NextResponse.json({ received: true, queued: true });
+    }
+
+    const outcome = await processPendingReply(job);
+
+    return NextResponse.json({
+      received: true,
+      ...(outcome === 'sent' ? {} : { deferred: true }),
+    });
   } catch (error) {
     console.error('SMS inbound error:', error);
     return NextResponse.json({ received: true });

@@ -124,7 +124,9 @@ function tools() {
     ];
 }
 
-export async function handleSmsMessage(options: HandleSmsOptions): Promise<{ reply: string }> {
+export async function handleSmsMessage(
+    options: HandleSmsOptions
+): Promise<{ reply: string; providerId?: string }> {
     const { from, to, body, channel, business } = options;
     const businessId = business.business_id;
 
@@ -172,7 +174,11 @@ export async function handleSmsMessage(options: HandleSmsOptions): Promise<{ rep
     for (let i = 0; i < 3; i++) {
         const { completion, providerId } = await chatCompletion(
             { messages, tools: tools(), tool_choice: "auto" },
-            pinnedProviderId ? { providerId: pinnedProviderId } : undefined
+            // Pin the tool loop to one provider; otherwise route by the
+            // business's plan (trial -> free ring: Gemini + Groq, never OpenAI).
+            pinnedProviderId
+                ? { providerId: pinnedProviderId }
+                : { tier: business.plan_type || "standard" }
         );
         pinnedProviderId = providerId;
 
@@ -293,21 +299,40 @@ export async function handleSmsMessage(options: HandleSmsOptions): Promise<{ rep
         created_at: new Date().toISOString(),
     });
 
-    return { reply };
+    // The provider that served the interaction is reported back so callers (the
+    // outbox) can log which model actually answered.
+    return { reply, providerId: pinnedProviderId };
 }
 
-export async function sendSmsReply(options: { from: string; to: string; reply: string; channel: "SMS" | "WhatsApp"; business: Record<string, any> }): Promise<void> {
+/**
+ * Outcome of a reply send. It is returned (never swallowed) because the outbox
+ * must know whether the text actually left the building: a silent failure used
+ * to lose the reply for good.
+ */
+export type SmsReplyResult = { ok: boolean; reason?: string };
+
+export async function sendSmsReply(options: { from: string; to: string; reply: string; channel: "SMS" | "WhatsApp"; business: Record<string, any> }): Promise<SmsReplyResult> {
     const { from, to, reply, channel, business } = options;
 
     // Outbound business SMS is gated until the business's toll-free number is
     // approved by Twilio (Toll-Free Verification). The send also runs through
     // the business's own subaccount (master-scope sends fail with error 21660).
-    const result = await sendBusinessSms(business, { to, body: reply, channel });
+    let result: { ok: boolean; reason?: string };
+    try {
+        result = await sendBusinessSms(business, { to, body: reply, channel });
+    } catch (err) {
+        // A thrown send is a FAILED send, not an exception the caller can ignore.
+        console.error(`[sms-chat] send threw for ${to}:`, err);
+        return { ok: false, reason: "send_threw" };
+    }
+
     if (!result.ok) {
         if (result.reason === "not_approved") {
             console.log(`[sms-chat] reply not sent to ${to} — business SMS not yet verified`);
+        } else {
+            console.error(`[sms-chat] reply not sent to ${to} — reason: ${result.reason || "unknown"}`);
         }
-        return;
+        return { ok: false, reason: result.reason || "unknown" };
     }
 
     await conversationsCollection.insertOne({
@@ -318,4 +343,6 @@ export async function sendSmsReply(options: { from: string; to: string; reply: s
         direction: "outbound",
         created_at: new Date().toISOString(),
     });
+
+    return { ok: true };
 }

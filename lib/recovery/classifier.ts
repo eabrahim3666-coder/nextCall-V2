@@ -5,39 +5,8 @@ import { ClusterableError, ErrorCategory, Provider } from "./types";
  *
  * GPT is NEVER consulted for errors that fall into one of the categories
  * classified here. Provider-specific code maps are only included where the
- * mappings are reliable (Twilio official error codes, Google HTTP semantics).
+ * mappings are reliable (Google HTTP semantics).
  */
-
-const TWILIO_CODE_MAP: Record<string, ErrorCategory> = {
-  // Authentication / authorization
-  "20003": "AUTHENTICATION", // Authentication Error - No Auth Token
-  "20103": "AUTHORIZATION", // Subaccount not authorized for requested action
-  "60002": "AUTHORIZATION", // Account not authorized
-  "21660": "AUTHORIZATION", // From number not valid/message-capable for this scope
-  "30007": "AUTHORIZATION", // Carrier blocked
-  "30008": "AUTHORIZATION", // Carrier blocked (do not retry)
-  "30010": "AUTHORIZATION", // Carrier blocked content
-  // Rate limits
-  "20429": "RATE_LIMIT",
-  "14101": "RATE_LIMIT",
-  "40004": "RATE_LIMIT", // Frequency cap / subaccount quota
-  // Network / timeout
-  "11200": "NETWORK",
-  "11201": "NETWORK",
-  "13224": "NETWORK",
-  "11205": "TIMEOUT",
-  "11206": "TIMEOUT",
-  "12400": "NETWORK",
-  "12401": "NETWORK",
-  "12402": "NETWORK",
-  // Validation / duplicates
-  "21559": "VALIDATION",
-  "21401": "VALIDATION",
-  "21404": "VALIDATION",
-  "21450": "VALIDATION",
-  "61002": "VALIDATION", // TFV: invalid number
-  "61001": "DUPLICATE", // TFV: verification already exists for number
-};
 
 function classifyByHttpStatus(status: number): ErrorCategory {
   if (status === 429) return "RATE_LIMIT";
@@ -94,9 +63,6 @@ export function classifyError(err: ClusterableError): ErrorCategory {
   const provider = err.provider || "unknown";
   const code = err.errorCode;
 
-  if (provider === "twilio" && code && TWILIO_CODE_MAP[code]) {
-    return TWILIO_CODE_MAP[code];
-  }
   if (provider === "google") {
     return classifyGoogle(err);
   }
