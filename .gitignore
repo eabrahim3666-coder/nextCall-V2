@@ -54,3 +54,7 @@ next-env.d.ts
 # source zips (extract, don't commit)
 /ai-network-animation-v2.zip
 *.zip
+
+# local scratch + debug logs
+/.scratch/
+/debug.log
