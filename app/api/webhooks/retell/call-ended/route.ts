@@ -9,6 +9,7 @@ import { notifyActivity, type Activity } from '@/lib/pusher';
 import { executeWithRecovery } from '@/lib/recovery/engine';
 import { registerOperationExecutor, registerRecoveryActionExecutor } from '@/lib/recovery/registry';
 import { zonedTimeToUtc, businessTimezone } from '@/lib/timezone';
+import { recordCallerProfile } from '@/lib/caller-context';
 
 // Recovery integration: a 401/403 from the Calendar API refreshes the OAuth
 // token explicitly (the business's refresh token is stored on the business doc)
@@ -136,6 +137,7 @@ export async function POST(request: Request) {
     let sentiment = "Neutral";
     let leadQuality = "warm";
     let appointmentBooked = false;
+    let appointmentRequested = false;
     let customerEmail = null;
     let customerName = null;
     let isEmergency = false;
@@ -161,6 +163,7 @@ export async function POST(request: Request) {
 9. Appointment duration in minutes if mentioned, or 60 by default.
 10. Quote given: true if a price, estimate, or price range was discussed with the customer (e.g., "$89 diagnostic", "$150-300 depending on the part"), false otherwise
 11. Quote details: if a quote was given, a short string of the exact price or range discussed (e.g., "$150-300"), otherwise null
+12. Appointment requested: true if the caller asked to book/reschedule or started giving a date or time, EVEN IF the call ended before the appointment was confirmed; false otherwise
 Output ONLY valid JSON.`
           },
           { role: "user", content: transcript }
@@ -173,6 +176,9 @@ Output ONLY valid JSON.`
       sentiment = aiResult.sentiment || "Neutral";
       leadQuality = aiResult.lead_quality || "warm";
       appointmentBooked = aiResult.appointment_booked || false;
+      // A dropped call (balance exhausted, carrier drop) never confirms the
+      // appointment — but the intent is what the next call must resume from.
+      appointmentRequested = Boolean(aiResult.appointment_requested) || appointmentBooked;
       customerEmail = aiResult.customer_email || null;
       customerName = aiResult.customer_name || null;
       isEmergency = aiResult.is_emergency || false;
@@ -196,8 +202,11 @@ Output ONLY valid JSON.`
       sentiment: sentiment,
       lead_quality: leadQuality,
       appointment_booked: appointmentBooked,
+      appointment_requested: appointmentRequested,
       is_emergency: isEmergency,
       appointment_date_time: appointmentDateTimeStr,
+      disconnection_reason: body.disconnection_reason || null,
+      returning_caller: metadata.returning_caller === "true",
       call_duration: callDuration,
       call_duration_minutes: callDurationMin,
       call_source: metadata.call_source || "unknown",
@@ -213,6 +222,25 @@ Output ONLY valid JSON.`
     };
 
     await callsCollection.insertOne(callRecord);
+
+    // 3b. Refresh the caller profile used by the NEXT inbound call. This is
+    // what lets a caller whose line dropped mid-booking be recognized by name
+    // and resume instead of starting over. Failures are logged, never thrown:
+    // billing/calendar/notifications below must still run.
+    await recordCallerProfile({
+      businessId: String(businessId),
+      phone: String(body.phone_number || ""),
+      name: customerName,
+      call: {
+        call_id: callId,
+        at: callRecord.created_at,
+        summary,
+        appointment_booked: appointmentBooked,
+        appointment_requested: appointmentRequested,
+        appointment_date_time: appointmentDateTimeStr,
+        lead_quality: leadQuality,
+      },
+    });
 
     // 4. Update business minutes + call count (Atomic increment prevents race conditions)
     await businessesCollection.updateOne(

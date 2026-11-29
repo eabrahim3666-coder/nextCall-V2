@@ -4,6 +4,8 @@ import { verifyTexmlFetchSecret } from '@/lib/security';
 import { isTrialExpired } from '@/lib/business';
 import retellClient from '@/lib/retell';
 import { sendTelegramMessage } from '@/lib/telegram';
+import { loadCallerMemory, composeGreeting } from '@/lib/caller-context';
+import { businessTimezone } from '@/lib/timezone';
 
 export const runtime = 'nodejs';
 
@@ -106,6 +108,17 @@ export async function POST(request: Request, ctx: RouteContext<'/api/webhooks/te
       return new NextResponse(limitTexml, { headers: { 'Content-Type': 'text/xml' } });
     }
 
+    // ============ RETURNING-CALLER MEMORY ============
+    // A call can drop mid-booking (balance exhausted, carrier drop, dead
+    // battery). Look up the last calls from this number before Retell answers,
+    // and inject what we already know into the prompt/greeting. Bounded and
+    // fail-open: a slow or broken lookup must never delay or drop the call.
+    const callerMemory = await loadCallerMemory({
+      businessId: business.business_id,
+      phone: callerNumber,
+      timeZone: businessTimezone(business),
+    });
+
     // ============ RETELL REGISTER CALL (dial-to-SIP method) ============
     // Register the call with Retell to get a call_id, then dial it into Retell's
     // SIP server. Dynamic variables are injected into the Retell LLM prompt.
@@ -120,6 +133,8 @@ export async function POST(request: Request, ctx: RouteContext<'/api/webhooks/te
         call_source: telnyxNumber,
         owner_phone: business.owner_phone || "",
         telnyx_call_sid: callSid,
+        returning_caller: callerMemory.isReturning ? "true" : "false",
+        unfinished_booking: callerMemory.unfinishedBooking ? "true" : "false",
       },
       retell_llm_dynamic_variables: {
         business_name: business.business_name || "",
@@ -129,11 +144,18 @@ export async function POST(request: Request, ctx: RouteContext<'/api/webhooks/te
         business_id: business.business_id || "",
         customer_phone: callerNumber,
         knowledge_base: business.knowledge_base_text || "",
-        greeting: business.greeting_text || "",
+        greeting: composeGreeting(business.greeting_text || "", callerMemory.greetingAddon),
         greeting_tone: business.greeting_tone || "friendly",
         routing_rules: JSON.stringify(business.routing_rules || {}),
         call_source: telnyxNumber,
         emergency_definition: business.emergency_definition || "a life-threatening situation or severe property damage",
+        // Returning-caller memory. Empty strings for first-time callers, so a
+        // prompt that references them simply renders nothing.
+        is_returning_caller: callerMemory.isReturning ? "true" : "false",
+        caller_name: callerMemory.callerName || "",
+        caller_history: callerMemory.historyText,
+        caller_unfinished_booking: callerMemory.unfinishedBooking ? "true" : "false",
+        caller_upcoming_appointment: callerMemory.upcomingAppointmentText || "",
         // Kept as twilio_call_sid for Retell prompt/pattern continuity.
         twilio_call_sid: callSid,
       },

@@ -279,6 +279,20 @@ export const incidentsCollection = new Proxy({} as any, {
   },
 });
 
+/**
+ * One document per (business, caller phone) — the returning-caller memory the
+ * inbound voice webhook reads before the call is registered with Retell.
+ * Keyed by `_id` so the lookup is a single point read (no scan of `calls`)
+ * on the call-answer path, where every millisecond is audible.
+ */
+export const callerProfilesCollection = new Proxy({} as any, {
+  get: (_, prop) => {
+    const col = getCollection('caller_profiles');
+    const val = col[prop];
+    return typeof val === 'function' ? val.bind(col) : val;
+  },
+});
+
 export const recoveryGuardCollection = new Proxy({} as any, {
   get: (_, prop) => {
     const col = getCollection('recovery_ai_guard');
