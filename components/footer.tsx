@@ -129,7 +129,12 @@ function Footer() {
                   About
                 </a>
               </li>
-              <li className="footer-line" style={{ "--fd": "1240ms" } as React.CSSProperties}>
+              <li className="footer-line" style={{ "--fd": "1210ms" } as React.CSSProperties}>
+ <Link href="/partners" className="text-sm text-zinc-400 transition-colors hover:text-white">
+ Partner Program
+ </Link>
+ </li>
+ <li className="footer-line" style={{ "--fd": "1240ms" } as React.CSSProperties}>
                 <a href="#ask" className="text-sm text-zinc-400 transition-colors hover:text-white">
                   Contact
                 </a>
@@ -156,7 +161,12 @@ function Footer() {
                   Terms of Service
                 </Link>
               </li>
-              <li className="footer-line" style={{ "--fd": "1480ms" } as React.CSSProperties}>
+              <li className="footer-line" style={{ "--fd": "1440ms" } as React.CSSProperties}>
+ <Link href="/partners/terms" className="text-sm text-zinc-400 transition-colors hover:text-white">
+ Partner Terms
+ </Link>
+ </li>
+ <li className="footer-line" style={{ "--fd": "1480ms" } as React.CSSProperties}>
                 <Link href="/pricing-policy" className="text-sm text-zinc-400 transition-colors hover:text-white">
                   Pricing
                 </Link>
