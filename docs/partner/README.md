@@ -1,8 +1,8 @@
 # NextCall Partner Program
 
-> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete. External payout/legal gates are still pending.
+> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete. External payout/legal gates are still pending.
 > **Branch:** `feature/partner-program-v1`
-> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply` when the program flag is on. Terms are still draft.
+> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; admin review at `/admin/partners/applications`. Terms are still draft.
 
 ## Canonical documents
 
@@ -16,6 +16,7 @@
 | [M01-FOUNDATION.md](./M01-FOUNDATION.md) | Collections, IDs, money, settings, flags, audit base |
 | [M02-PUBLIC-SITE.md](./M02-PUBLIC-SITE.md) | Public `/partners` and `/partners/terms` pages, SEO, access, checks |
 | [M03-APPLICATION.md](./M03-APPLICATION.md) | Clerk-authenticated application, validation, duplicates, terms acceptance |
+| [M04-ADMIN-REVIEW.md](./M04-ADMIN-REVIEW.md) | Protected admin queue, approve/reject, partner creation, audit |
 
 ## M00 exit criteria
 
@@ -41,15 +42,16 @@ The feature flags are off by default and are not changed by this module.
 | M01 | Foundation, data model, settings, flags, audit base | ✅ complete |
 | M02 | Public partner site | ✅ complete |
 | M03 | Application and terms acceptance | ✅ complete |
-| M04 | Admin approval and audit | next |
-| M05–M17 | Partner access through QA/launch | not started |
+| M04 | Admin approval and audit | ✅ complete |
+| M05 | Partner access and profile | next |
+| M06–M17 | Dashboard through QA/launch | not started |
 
 ## Quick verification
 
 ```bash
-node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts
+node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts
 node node_modules/typescript/bin/tsc --noEmit
-node node_modules/eslint/bin/eslint.js app/partners components/partners lib/partner tests/partner-application.test.ts --max-warnings=0
+node node_modules/eslint/bin/eslint.js app/partners app/admin/partners app/api/admin/partners components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts --max-warnings=0
 node node_modules/next/dist/bin/next build
 ```
 
@@ -60,9 +62,14 @@ Route checks:
 | off | `/partners`, `/partners/terms`, `/partners/apply` | `200` without auth; apply shows opening-soon state |
 | on | `/partners/apply` signed out | `307` to `/sign-in?redirect_url=%2Fpartners%2Fapply` |
 | on | `/partners/apply` signed in | Application form, or status card if an application exists |
+| any | `/admin/partners/applications` signed out | `307` to Clerk sign-in, no queue data |
+| any | `/admin/partners/applications` as admin | Queue with search, status filter, and counts |
+| any | `POST /api/admin/partners/applications/[id]` signed out | Redirect/`401`, no mutation |
 
-The signed-in submit smoke test needs the local Astra database awake. See
-[M03-APPLICATION.md](./M03-APPLICATION.md) for the full checklist.
+The signed-in submit and approve/reject smoke tests need the local Astra database awake.
+See [M03-APPLICATION.md](./M03-APPLICATION.md) and
+[M04-ADMIN-REVIEW.md](./M04-ADMIN-REVIEW.md) for the full checklists. Email delivery is
+not implemented yet; it is deferred to M15.
 
 Collection setup (safe to re-run):
 
@@ -77,7 +84,7 @@ are separated by an `entity` field. See
 
 ## Next module
 
-M04 — admin approval and audit. Add the protected admin queue, review actions,
-status transitions, rejection reasons, and `partner_audit_logs` writes. M03 only
-creates append-only `pending` applications; it does not approve anyone or create a
-partner record.
+M05 — partner access and profile. Add partner-only access after approval, the partner
+profile/read view, and the minimum access gate that later dashboard work depends on.
+M04 deliberately does not create a partner login state beyond the approved Clerk user
+and partner record.

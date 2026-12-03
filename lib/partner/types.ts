@@ -229,7 +229,8 @@ export type PartnerSettingsDoc = {
 
 export type PartnerAuditLogDoc = {
   _id: string;
-  audit_id: string;
+  entity: 'partner_audit';
+audit_id: string;
   actor: string;
   action: PartnerAuditAction;
   target: string;

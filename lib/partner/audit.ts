@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { withRetry } from '@/lib/astra';
-import { PARTNER_AUDIT_ACTIONS, type PartnerAuditAction } from './constants';
+import { PARTNER_AUDIT_ACTIONS, PARTNER_ENTITIES, type PartnerAuditAction } from './constants';
 import { newAuditId } from './ids';
 import { getPartnerCollection } from './store';
 import type { PartnerAuditLogDoc } from './types';
@@ -34,7 +34,8 @@ export async function recordPartnerAudit(input: PartnerAuditInput): Promise<Part
   const id = newAuditId();
   const doc: PartnerAuditLogDoc = {
     _id: id,
-    audit_id: id,
+    entity: PARTNER_ENTITIES.auditLogs,
+audit_id: id,
     actor,
     action: input.action,
     target,
