@@ -69,8 +69,9 @@ export type PartnerDoc = {
   code: string;
   payout_provider: 'payoneer_manual';
   payout_email: string;
+payout_email_key?: string;
   payout_destination_masked?: string;
-  payout_method_verified_at?: string;
+  payout_method_verified_at?: string | null;
   tax_form_type?: TaxFormType;
   tax_form_status?: TaxFormStatus;
   terms_version: string;

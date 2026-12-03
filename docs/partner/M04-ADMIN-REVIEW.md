@@ -78,7 +78,8 @@ Partner profile snapshot includes the current policy settings:
 - `payout_provider: 'payoneer_manual'`
 - `tax_form_status: 'missing'` (forms are collected later by M15)
 
-The full payout email stays admin-only. Partner-facing surfaces use
+The full payout email is visible only to the authenticated partner who owns the
+account and to admins. Admin-facing and audit surfaces use
 `payout_destination_masked` such as `a***@example.com`. No customer names, emails,
 phone numbers, calls, recordings, or transcripts are read or displayed by M04.
 

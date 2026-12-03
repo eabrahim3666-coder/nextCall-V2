@@ -92,6 +92,7 @@ export function buildPartnerProfileFromApplication(
     code,
     payout_provider: 'payoneer_manual',
     payout_email: application.payout_email,
+ payout_email_key: application.payout_email,
     payout_destination_masked: maskPayoutEmail(application.payout_email),
     tax_form_type: application.tax_form_type,
     tax_form_status: 'missing',

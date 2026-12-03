@@ -205,14 +205,14 @@ function ApplicationStatus({ application }: { application: PartnerApplicationDoc
       : 'Application received.';
 
   const summary = approved
-    ? 'Your application has been approved. We will email your partner code and referral link to the contact address below.'
+    ? 'Your application has been approved. Open your partner dashboard to view your partner code and keep your payout details current.'
     : rejected
       ? 'We were not able to approve this application. If you have a question about the decision, contact us using the reference below.'
       : 'Your application is in the review queue. We review every application by hand, so there is no instant decision.';
 
   const nextSteps = approved
     ? [
-        'Watch your inbox for your partner code and referral link.',
+        'Open your partner dashboard to view your partner code.',
         'Keep your Payoneer email and tax details up to date.',
         'Always disclose that you may earn a commission when you promote NextCall.',
       ]
@@ -283,6 +283,16 @@ function ApplicationStatus({ application }: { application: PartnerApplicationDoc
               </li>
             ))}
           </ul>
+
+ {approved && (
+ <Link
+ href="/partner"
+ className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-black transition-colors hover:bg-zinc-100"
+ >
+ Open partner dashboard
+ <ArrowRight className="size-3.5" aria-hidden />
+ </Link>
+ )}
           <p className="mt-5 border-t border-white/[0.07] pt-4 text-[11px] leading-relaxed text-zinc-600">
             Need to correct something? Email{' '}
             <a
