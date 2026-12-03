@@ -1,0 +1,242 @@
+import type {
+  PartnerAuditAction,
+  PartnerStatus,
+  PartnerType,
+} from './constants';
+
+export type PartnerFeatureFlags = {
+  program_enabled: boolean;
+  payouts_enabled: boolean;
+  manual_adjustment_reason_required: boolean;
+};
+
+export type PartnerAttributionModel = 'first_touch';
+export type PartnerAttributionSource = 'referral_link' | 'partner_code' | 'admin_override';
+export type FeeStatus = 'known' | 'fee_pending';
+export type CommissionStatus = 'pending' | 'available' | 'reversed';
+export type PayoutStatus =
+  | 'requested'
+  | 'approved'
+  | 'processing'
+  | 'paid'
+  | 'rejected'
+  | 'failed';
+export type PayoutItemStatus = 'allocated' | 'paid' | 'released';
+export type TaxFormType = 'W-9' | 'W-8BEN' | 'W-8BEN-E';
+export type TaxFormStatus = 'missing' | 'submitted' | 'verified';
+
+/** One application per submission; admins may allow a re-apply after rejection. */
+export type PartnerApplicationDoc = {
+  _id: string;
+  application_id: string;
+  clerk_user_id: string;
+  type: PartnerType;
+  business_name: string;
+  email: string;
+  country: string;
+  website?: string;
+  social?: string;
+  audience?: string;
+  promotion_plan?: string;
+  payout_email?: string;
+  tax_form_type?: TaxFormType;
+  terms_version: string;
+  status: 'pending' | 'approved' | 'rejected';
+  review_notes?: string;
+  reviewed_by?: string;
+  reviewed_at?: string;
+  created_at: string;
+  updated_at: string;
+  [key: string]: unknown;
+};
+
+export type PartnerDoc = {
+  _id: string;
+  partner_id: string;
+  clerk_user_id: string;
+  type: PartnerType;
+  business_name: string;
+  email: string;
+  country: string;
+  status: PartnerStatus;
+  code: string;
+  payout_provider: 'payoneer_manual';
+  payout_email: string;
+  payout_destination_masked?: string;
+  payout_method_verified_at?: string;
+  tax_form_type?: TaxFormType;
+  tax_form_status?: TaxFormStatus;
+  terms_version: string;
+  terms_accepted_at: string;
+  rate_bps: number;
+  attribution_model: PartnerAttributionModel;
+  attribution_window_days: number;
+  hold_days: number;
+  min_payout_cents: number;
+  commission_policy_version: string;
+  approved_at?: string;
+  rejected_at?: string;
+  rejected_reason?: string;
+  suspended_at?: string;
+  suspension_reason?: string;
+  flags?: Partial<PartnerFeatureFlags>;
+  created_at: string;
+  updated_at: string;
+  [key: string]: unknown;
+};
+
+export type PartnerClickDoc = {
+  _id: string;
+  click_id: string;
+  partner_id: string;
+  code: string;
+  path: string;
+  referrer?: string;
+  country?: string;
+  ip_hash?: string;
+  ua_hash?: string;
+  created_at: string;
+  [key: string]: unknown;
+};
+
+export type PartnerAttributionDoc = {
+  _id: string;
+  attribution_id: string;
+  business_id: string;
+  partner_id: string;
+  code: string;
+  source: PartnerAttributionSource;
+  model: PartnerAttributionModel;
+  attributed_at: string;
+  expires_at: string;
+  status: 'active' | 'expired' | 'invalid';
+  invalid_reason?: string;
+  [key: string]: unknown;
+};
+
+export type PartnerSubscriptionDoc = {
+  _id: string;
+  subscription_id: string;
+  partner_id: string;
+  business_id: string;
+  attribution_id: string;
+  created_at: string;
+  [key: string]: unknown;
+};
+
+export type PartnerCommissionDoc = {
+  _id: string;
+  commission_id: string;
+  partner_id: string;
+  business_id: string;
+  transaction_id: string;
+  subscription_id?: string;
+  kind: 'subscription' | 'renewal';
+  gross_cents: number;
+  tax_cents: number;
+  paddle_fee_cents: number | null;
+  eligible_cents: number | null;
+  rate_bps: number;
+  commission_cents: number | null;
+  currency_code: string;
+  fx_rate?: number;
+  commission_policy_version: string;
+  fee_status: FeeStatus;
+  status: CommissionStatus;
+  earned_at: string;
+  available_at?: string;
+  reversed_at?: string;
+  reversed_by?: string;
+  reversal_reason?: string;
+  [key: string]: unknown;
+};
+
+export type PartnerPayoutDoc = {
+  _id: string;
+  payout_id: string;
+  partner_id: string;
+  amount_cents: number;
+  currency_code: string;
+  provider: 'payoneer_manual';
+  status: PayoutStatus;
+  destination_masked: string;
+  requested_at: string;
+  approved_at?: string;
+  processing_at?: string;
+  paid_at?: string;
+  rejected_at?: string;
+  failed_at?: string;
+  reference?: string;
+  idempotency_key: string;
+  notes?: string;
+  [key: string]: unknown;
+};
+
+export type PartnerPayoutItemDoc = {
+  _id: string;
+  payout_item_id: string;
+  payout_id: string;
+  commission_id: string;
+  amount_cents: number;
+  currency_code: string;
+  status: PayoutItemStatus;
+  created_at: string;
+  [key: string]: unknown;
+};
+
+export type PartnerStatementDoc = {
+  _id: string;
+  statement_id: string;
+  partner_id: string;
+  period: string;
+  gross_cents: number;
+  tax_cents: number;
+  paddle_fee_cents: number;
+  eligible_cents: number;
+  commission_cents: number;
+  paid_cents: number;
+  currency_code: string;
+  status: 'draft' | 'issued' | 'paid';
+  url?: string;
+  created_at: string;
+  [key: string]: unknown;
+};
+
+export type PartnerSettingsDoc = {
+  _id: 'settings';
+  base_rate_bps: number;
+  attribution_model: PartnerAttributionModel;
+  attribution_window_days: number;
+  hold_days: number;
+  min_payout_cents: number;
+  payout_cadence: 'monthly';
+  payout_provider: 'payoneer_manual';
+  commission_policy_version: string;
+  terms_version: string;
+  default_currency: string;
+  updated_by?: string;
+  updated_at: string;
+  [key: string]: unknown;
+};
+
+export type PartnerAuditLogDoc = {
+  _id: string;
+  audit_id: string;
+  actor: string;
+  action: PartnerAuditAction;
+  target: string;
+  before?: Record<string, unknown> | null;
+  after?: Record<string, unknown> | null;
+  reason: string;
+  ip_hash?: string;
+  created_at: string;
+  [key: string]: unknown;
+};
+
+export type PartnerCodeReservationDoc = {
+  _id: string;
+  code: string;
+  partner_id: string;
+  created_at: string;
+  [key: string]: unknown;
+};

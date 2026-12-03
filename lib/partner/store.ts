@@ -1,0 +1,103 @@
+import 'server-only';
+
+import { getCollection, withRetry } from '@/lib/astra';
+import {
+  PARTNER_COLLECTIONS,
+  PARTNER_DEFAULT_SETTINGS_ID,
+  type PartnerCollectionKey,
+} from './constants';
+import { codeReservationIdFor, isValidPartnerCode, normalizePartnerCode } from './ids';
+import { buildDefaultPartnerSettings } from './policy';
+import type { PartnerCodeReservationDoc, PartnerDoc, PartnerSettingsDoc } from './types';
+
+export function getPartnerCollection(key: PartnerCollectionKey): any {
+  return getCollection(PARTNER_COLLECTIONS[key]);
+}
+
+export async function getPartnerSettings(): Promise<PartnerSettingsDoc> {
+  const found = (await withRetry(() =>
+    getPartnerCollection('settings').findOne({ _id: PARTNER_DEFAULT_SETTINGS_ID })
+  )) as PartnerSettingsDoc | null;
+  const defaults = buildDefaultPartnerSettings();
+  return found ? { ...defaults, ...found } : defaults;
+}
+
+export async function savePartnerSettings(
+  patch: Partial<Omit<PartnerSettingsDoc, '_id' | 'updated_at'>>,
+  actor: string
+): Promise<PartnerSettingsDoc> {
+  if (!actor.trim()) throw new Error('Settings actor is required');
+  const now = new Date().toISOString();
+  const update = {
+    ...patch,
+    _id: PARTNER_DEFAULT_SETTINGS_ID,
+    updated_by: actor.trim(),
+    updated_at: now,
+  };
+  await withRetry(() =>
+    getPartnerCollection('settings').updateOne(
+      { _id: PARTNER_DEFAULT_SETTINGS_ID },
+      { $set: update },
+      { upsert: true }
+    )
+  );
+  return getPartnerSettings();
+}
+
+function isDuplicateKeyError(err: unknown): boolean {
+  const error = err as { name?: string; message?: string };
+  const message = String(error?.message ?? '').toLowerCase();
+  return (
+    error?.name === 'DuplicateKeyError' ||
+    message.includes('already exists') ||
+    message.includes('duplicate') ||
+    message.includes('unique') ||
+    message.includes('conflict')
+  );
+}
+
+/**
+ * Partner code uniqueness cannot be enforced by an index in Astra collections
+ * (only `_id` is unique), so reserve the code as a deterministic `_id`.
+ * Returns false when another application/partner already owns the code.
+ */
+export async function reservePartnerCode(code: string, partnerId: string): Promise<boolean> {
+  const normalized = normalizePartnerCode(code);
+  if (!isValidPartnerCode(normalized)) throw new Error('Invalid partner code');
+  const doc: PartnerCodeReservationDoc = {
+    _id: codeReservationIdFor(normalized),
+    code: normalized,
+    partner_id: partnerId.trim(),
+    created_at: new Date().toISOString(),
+  };
+  if (!doc.partner_id) throw new Error('Partner id is required');
+  try {
+    await withRetry(() => getPartnerCollection('codeReservations').insertOne(doc));
+    return true;
+  } catch (err) {
+    if (isDuplicateKeyError(err)) return false;
+    throw err;
+  }
+}
+
+export async function releasePartnerCode(code: string, partnerId: string): Promise<void> {
+  if (!partnerId.trim()) throw new Error('Partner id is required');
+  await withRetry(() =>
+    getPartnerCollection('codeReservations').deleteOne({
+      _id: codeReservationIdFor(code),
+      partner_id: partnerId.trim(),
+    })
+  );
+}
+
+export async function getPartnerByClerkUserId(clerkUserId: string): Promise<PartnerDoc | null> {
+  return (await withRetry(() =>
+    getPartnerCollection('partners').findOne({ clerk_user_id: clerkUserId.trim() })
+  )) as PartnerDoc | null;
+}
+
+export async function getPartnerByCode(code: string): Promise<PartnerDoc | null> {
+  return (await withRetry(() =>
+    getPartnerCollection('partners').findOne({ code: normalizePartnerCode(code), status: 'approved' })
+  )) as PartnerDoc | null;
+}

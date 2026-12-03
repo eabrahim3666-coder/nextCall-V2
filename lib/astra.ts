@@ -212,7 +212,7 @@ if (process.env.ASTRA_DB_APPLICATION_TOKEN && process.env.ASTRA_DB_ID) {
   );
 }
 
-function getCollection(name: string): any {
+export function getCollection(name: string): any {
   if (realDb) {
     try {
       return realDb.collection(name);
