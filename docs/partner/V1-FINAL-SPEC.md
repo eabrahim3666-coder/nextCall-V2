@@ -100,6 +100,11 @@ If `totals.fee` is null: set `fee_status = fee_pending`; do not finalize payout 
 
 ## 5. Data model
 
+All logical document types below live in the single physical Astra collection
+`partner_program` and carry an `entity` discriminator. Every query must filter
+on `entity`; the shared collection exists because Astra's 100-index cap makes
+separate indexed collections impossible. See `M01-FOUNDATION.md`.
+
 ### `partners`
 
 ```text

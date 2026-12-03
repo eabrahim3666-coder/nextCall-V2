@@ -1,21 +1,39 @@
-/** Collection names owned by the partner program. Keep these in one place —
+/** Single physical Astra collection shared by the partner program.
  *  scripts and future admin tooling import the same map. */
+export const PARTNER_COLLECTION = 'partner_program';
+
 export const PARTNER_COLLECTIONS = {
-  partners: 'partners',
-  applications: 'partner_applications',
-  clicks: 'partner_clicks',
-  attributions: 'partner_attributions',
-  subscriptions: 'partner_subscriptions',
-  commissions: 'partner_commissions',
-  payouts: 'partner_payouts',
-  payoutItems: 'partner_payout_items',
-  statements: 'partner_statements',
-  settings: 'partner_settings',
-  auditLogs: 'partner_audit_logs',
-  codeReservations: 'partner_code_reservations',
+  partners: PARTNER_COLLECTION,
+  applications: PARTNER_COLLECTION,
+  clicks: PARTNER_COLLECTION,
+  attributions: PARTNER_COLLECTION,
+  subscriptions: PARTNER_COLLECTION,
+  commissions: PARTNER_COLLECTION,
+  payouts: PARTNER_COLLECTION,
+  payoutItems: PARTNER_COLLECTION,
+  statements: PARTNER_COLLECTION,
+  settings: PARTNER_COLLECTION,
+  auditLogs: PARTNER_COLLECTION,
+  codeReservations: PARTNER_COLLECTION,
+} as const;
+
+export const PARTNER_ENTITIES = {
+ partners: 'partner',
+ applications: 'partner_application',
+ clicks: 'partner_click',
+ attributions: 'partner_attribution',
+ subscriptions: 'partner_subscription',
+ commissions: 'partner_commission',
+ payouts: 'partner_payout',
+ payoutItems: 'partner_payout_item',
+ statements: 'partner_statement',
+ settings: 'partner_settings',
+ auditLogs: 'partner_audit',
+ codeReservations: 'partner_code_reservation',
 } as const;
 
 export type PartnerCollectionKey = keyof typeof PARTNER_COLLECTIONS;
+export type PartnerEntity = (typeof PARTNER_ENTITIES)[PartnerCollectionKey];
 
 export const PARTNER_PROGRAM_FLAG = 'PARTNER_PROGRAM_ENABLED';
 export const PARTNER_PAYOUTS_FLAG = 'PARTNER_PAYOUTS_ENABLED';

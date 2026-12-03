@@ -3,6 +3,7 @@ import {
   PARTNER_ATTRIBUTION_WINDOW_DAYS,
   PARTNER_BASE_RATE_BPS,
   PARTNER_DEFAULT_CURRENCY,
+  PARTNER_ENTITIES,
   PARTNER_HOLD_DAYS,
   PARTNER_MIN_PAYOUT_CENTS,
   PARTNER_PAYOUT_CADENCE,
@@ -74,6 +75,7 @@ export function meetsMinimumPayout(
 export function buildDefaultPartnerSettings(now: Date = new Date()): PartnerSettingsDoc {
   return {
     _id: 'settings',
+    entity: PARTNER_ENTITIES.settings,
     base_rate_bps: PARTNER_BASE_RATE_BPS,
     attribution_model: PARTNER_ATTRIBUTION_MODEL,
     attribution_window_days: PARTNER_ATTRIBUTION_WINDOW_DAYS,

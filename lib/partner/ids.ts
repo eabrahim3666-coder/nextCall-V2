@@ -37,6 +37,26 @@ export function newApplicationId(): string {
   return newId('papp');
 }
 
+/**
+ * Deterministic per-user attempt key. The first insert wins, so two concurrent
+ * submissions cannot create two open applications for the same Clerk account.
+ */
+export function applicationDocIdFor(clerkUserId: string, attempt: number): string {
+  const id = clerkUserId.trim();
+  if (!id) throw new Error('Clerk user id is required');
+  if (!Number.isInteger(attempt) || attempt < 1) {
+    throw new Error('Application attempt must be a positive integer');
+  }
+  return `papp:${id}:${attempt}`;
+}
+
+/** Short, stable reference for support without exposing the full internal id. */
+export function applicationReferenceFor(applicationId: string): string {
+  const suffix = applicationId.trim().split(':').pop() ?? '';
+  if (!suffix) throw new Error('Application id is required');
+  return `APP-${suffix.slice(-8).toUpperCase()}`;
+}
+
 export function newClickId(): string {
   return newId('pclick');
 }

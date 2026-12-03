@@ -22,29 +22,42 @@
 The client-safe barrel is `lib/partner/index.ts`. Server-only modules (`flags.ts`,
 `store.ts`, `audit.ts`) intentionally are **not** re-exported from it.
 
-## Collections and uniqueness
+## Storage layout and uniqueness
+
+Astra's collection API always allocates eight internal indexes per indexed
+collection, and a database is capped at 100 indexes. Twelve separate indexed
+collections would need 108 indexes before any engineer-defined index. V1
+therefore stores every partner document in one physical collection,
+`partner_program`, and distinguishes logical types with an `entity` field.
 
 Astra collections only enforce uniqueness on `_id`. V1 therefore uses
 deterministic `_id`s where duplicates would be dangerous. No correctness rule
 depends on a secondary index.
 
-| Collection | `_id` | Rule |
-|---|---|---|
-| `partners` | `partner:{clerk_user_id}` | one partner per Clerk user |
-| `partner_applications` | `papp:{uuid}` | append-only application history |
-| `partner_clicks` | `pclick:{uuid}` | append-only, no personal customer data |
-| `partner_attributions` | `pattr:{business_id}` | one first-touch attribution per business |
-| `partner_subscriptions` | `psub:{subscription_id}` | one link per Paddle subscription |
-| `partner_commissions` | `pcomm:{transaction_id}` | one commission per finalized transaction |
-| `partner_payouts` | `ppayout:{uuid}` | one payout request per record |
-| `partner_payout_items` | `ppitem:{payout_id}:{commission_id}` | a commission cannot be allocated twice |
-| `partner_statements` | `pstmt:{partner_id}:{YYYY-MM}` | one statement per partner/month |
-| `partner_settings` | `settings` | singleton policy document |
-| `partner_audit_logs` | `paudit:{uuid}` | append-only; no update/delete helper |
-| `partner_code_reservations` | `code:{CODE}` | atomic partner-code uniqueness |
+| Logical type | `entity` | `_id` | Rule |
+|---|---|---|---|
+| `partners` | `partner` | `partner:{clerk_user_id}` | one partner per Clerk user |
+| `partner_applications` | `partner_application` | `papp:{uuid}` | append-only application history |
+| `partner_clicks` | `partner_click` | `pclick:{uuid}` | append-only, no personal customer data |
+| `partner_attributions` | `partner_attribution` | `pattr:{business_id}` | one first-touch attribution per business |
+| `partner_subscriptions` | `partner_subscription` | `psub:{subscription_id}` | one link per Paddle subscription |
+| `partner_commissions` | `partner_commission` | `pcomm:{transaction_id}` | one commission per finalized transaction |
+| `partner_payouts` | `partner_payout` | `ppayout:{uuid}` | one payout request per record |
+| `partner_payout_items` | `partner_payout_item` | `ppitem:{payout_id}:{commission_id}` | a commission cannot be allocated twice |
+| `partner_statements` | `partner_statement` | `pstmt:{partner_id}:{YYYY-MM}` | one statement per partner/month |
+| `partner_settings` | `partner_settings` | `settings` | singleton policy document |
+| `partner_audit_logs` | `partner_audit` | `paudit:{uuid}` | append-only; no update/delete helper |
+| `partner_code_reservations` | `partner_code_reservation` | `code:{CODE}` | atomic partner-code uniqueness |
 
-`/scripts/init-partner-collections.mjs` creates all twelve collections with
-`defaultId: { type: 'string' }`. It is idempotent and supports `--dry-run`:
+Every query and every write on the shared collection must include the matching
+`entity` value. The `PARTNER_COLLECTIONS` map intentionally points all logical
+keys at `partner_program`; `PARTNER_ENTITIES` holds the discriminator values.
+
+`scripts/init-partner-collections.mjs` creates `partner_program` with
+`defaultId: { type: 'uuid' }` and one shared index allow-list. The physical
+collection costs nine indexes, and growing the allow-list does not add more.
+Astra accepts application-supplied deterministic string `_id`s even with a
+uuid default. The script is idempotent and supports `--dry-run`:
 
 ```bash
 npm run partners:init -- --dry-run

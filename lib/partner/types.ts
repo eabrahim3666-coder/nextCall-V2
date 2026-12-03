@@ -24,24 +24,31 @@ export type PayoutStatus =
 export type PayoutItemStatus = 'allocated' | 'paid' | 'released';
 export type TaxFormType = 'W-9' | 'W-8BEN' | 'W-8BEN-E';
 export type TaxFormStatus = 'missing' | 'submitted' | 'verified';
+export type PartnerApplicationStatus = 'pending' | 'approved' | 'rejected';
 
 /** One application per submission; admins may allow a re-apply after rejection. */
 export type PartnerApplicationDoc = {
   _id: string;
-  application_id: string;
+  entity: 'partner_application';
+ application_id: string;
   clerk_user_id: string;
   type: PartnerType;
   business_name: string;
+  /** Lowercase comparison key; never shown to the applicant. */
+  business_name_key: string;
   email: string;
+  /** Lowercase comparison key used for duplicate-contact checks. */
+  email_key: string;
   country: string;
-  website?: string;
+  website: string;
   social?: string;
-  audience?: string;
-  promotion_plan?: string;
-  payout_email?: string;
-  tax_form_type?: TaxFormType;
+  audience: string;
+  promotion_plan: string;
+  payout_email: string;
+  tax_form_type: TaxFormType;
   terms_version: string;
-  status: 'pending' | 'approved' | 'rejected';
+  terms_accepted_at: string;
+  status: PartnerApplicationStatus;
   review_notes?: string;
   reviewed_by?: string;
   reviewed_at?: string;
@@ -204,6 +211,7 @@ export type PartnerStatementDoc = {
 
 export type PartnerSettingsDoc = {
   _id: 'settings';
+ entity: 'partner_settings';
   base_rate_bps: number;
   attribution_model: PartnerAttributionModel;
   attribution_window_days: number;

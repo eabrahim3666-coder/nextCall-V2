@@ -4,6 +4,7 @@ import { getCollection, withRetry } from '@/lib/astra';
 import {
   PARTNER_COLLECTIONS,
   PARTNER_DEFAULT_SETTINGS_ID,
+  PARTNER_ENTITIES,
   type PartnerCollectionKey,
 } from './constants';
 import { codeReservationIdFor, isValidPartnerCode, normalizePartnerCode } from './ids';
@@ -31,6 +32,7 @@ export async function savePartnerSettings(
   const update = {
     ...patch,
     _id: PARTNER_DEFAULT_SETTINGS_ID,
+    entity: PARTNER_ENTITIES.settings,
     updated_by: actor.trim(),
     updated_at: now,
   };
@@ -44,7 +46,7 @@ export async function savePartnerSettings(
   return getPartnerSettings();
 }
 
-function isDuplicateKeyError(err: unknown): boolean {
+export function isDuplicateKeyError(err: unknown): boolean {
   const error = err as { name?: string; message?: string };
   const message = String(error?.message ?? '').toLowerCase();
   return (
@@ -66,6 +68,7 @@ export async function reservePartnerCode(code: string, partnerId: string): Promi
   if (!isValidPartnerCode(normalized)) throw new Error('Invalid partner code');
   const doc: PartnerCodeReservationDoc = {
     _id: codeReservationIdFor(normalized),
+    entity: PARTNER_ENTITIES.codeReservations,
     code: normalized,
     partner_id: partnerId.trim(),
     created_at: new Date().toISOString(),
@@ -92,12 +95,19 @@ export async function releasePartnerCode(code: string, partnerId: string): Promi
 
 export async function getPartnerByClerkUserId(clerkUserId: string): Promise<PartnerDoc | null> {
   return (await withRetry(() =>
-    getPartnerCollection('partners').findOne({ clerk_user_id: clerkUserId.trim() })
+    getPartnerCollection('partners').findOne({
+      entity: PARTNER_ENTITIES.partners,
+      clerk_user_id: clerkUserId.trim(),
+    })
   )) as PartnerDoc | null;
 }
 
 export async function getPartnerByCode(code: string): Promise<PartnerDoc | null> {
   return (await withRetry(() =>
-    getPartnerCollection('partners').findOne({ code: normalizePartnerCode(code), status: 'approved' })
+    getPartnerCollection('partners').findOne({
+      entity: PARTNER_ENTITIES.partners,
+      code: normalizePartnerCode(code),
+      status: 'approved',
+    })
   )) as PartnerDoc | null;
 }
