@@ -15,15 +15,19 @@ import {
   type PaddleAdjustmentEventTotals,
 } from './ledger';
 import { addCents } from './money';
-import { getPartnerCollection, isDuplicateKeyError } from './store';
-import type { PartnerCommissionDoc, PartnerCommissionReversalDoc } from './types';
+import { commissionReleaseBlocked, partnerCanReleaseCommissions } from './risk';
+import { getPartnerById, getPartnerCollection, isDuplicateKeyError } from './store';
+import type { PartnerCommissionDoc, PartnerCommissionReversalDoc, PartnerDoc } from './types';
 
 export const PARTNER_COMMISSION_RELEASE_BATCH = 200;
 export const PARTNER_COMMISSION_RELEASE_MAX_BATCH = 500;
+/** A blocked partner can leave many due rows at the front of the sorted queue. */
+export const PARTNER_COMMISSION_RELEASE_SCAN_MAX = 5000;
 
 export type PartnerCommissionReleaseOutcome = {
   scanned: number;
   released: number;
+  truncated: boolean;
 };
 
 export type PaddlePartnerAdjustmentEvent = PaddleAdjustmentEventTotals & {
@@ -118,34 +122,76 @@ export async function releasePartnerCommissions(
     throw new Error('Release batch size is invalid');
   }
   const nowIso = now.toISOString();
-  const rows = (await withRetry(() =>
-    getPartnerCollection('commissions')
-      .find(
-        {
-          entity: PARTNER_ENTITIES.commissions,
-          status: 'pending',
-          fee_status: 'known',
-          available_at: { $lte: nowIso },
-        },
-        { sort: { available_at: 1 }, limit }
-      )
-      .toArray()
-  )) as PartnerCommissionDoc[];
+  const scanMax = Math.max(limit, PARTNER_COMMISSION_RELEASE_SCAN_MAX);
+  const partnerCache = new Map<string, PartnerDoc | null>();
 
+  let scanned = 0;
   let released = 0;
-  for (const commission of rows) {
-    const update = buildPartnerCommissionReleaseUpdate(commission, now);
-    if (!update) continue;
-    const result = await withRetry(() =>
-      getPartnerCollection('commissions').updateOne(
-        { _id: commission._id, status: 'pending', fee_status: 'known' },
-        { $set: update }
-      )
-    );
-    if ((result as { matchedCount?: number } | null)?.matchedCount === 1) released += 1;
+  let truncated = false;
+  // Blocked rows stay pending, so a plain LIMIT could let a held partner consume
+  // the whole batch forever. Walk the sorted queue and page past rows that remain.
+  let skip = 0;
+  while (released < limit) {
+    const remainingBudget = scanMax - scanned;
+    if (remainingBudget <= 0) {
+      truncated = true;
+      break;
+    }
+    const pageLimit = Math.min(limit, remainingBudget);
+    const rows = (await withRetry(() =>
+      getPartnerCollection('commissions')
+        .find(
+          {
+            entity: PARTNER_ENTITIES.commissions,
+            status: 'pending',
+            fee_status: 'known',
+            available_at: { $lte: nowIso },
+          },
+          { sort: { available_at: 1 }, limit: pageLimit, skip }
+        )
+        .toArray()
+    )) as PartnerCommissionDoc[];
+    if (rows.length === 0) break;
+    scanned += rows.length;
+
+    let skipped = 0;
+    for (const commission of rows) {
+      let didRelease = false;
+      if (!commissionReleaseBlocked(commission)) {
+        const partnerId =
+          typeof commission.partner_id === 'string' ? commission.partner_id.trim() : '';
+        if (partnerId) {
+          let partner = partnerCache.get(partnerId);
+          if (partner === undefined) {
+            partner = await getPartnerById(partnerId);
+            partnerCache.set(partnerId, partner);
+          }
+          // Fail closed: a missing or suspended partner never releases money.
+          if (partner && partnerCanReleaseCommissions(partner)) {
+            const update = buildPartnerCommissionReleaseUpdate(commission, now);
+            if (update) {
+              const result = await withRetry(() =>
+                getPartnerCollection('commissions').updateOne(
+                  { _id: commission._id, status: 'pending', fee_status: 'known' },
+                  { $set: update }
+                )
+              );
+              didRelease =
+                ((result as { matchedCount?: number } | null)?.matchedCount ?? 0) === 1;
+            }
+          }
+        }
+      }
+      if (didRelease) released += 1;
+      else skipped += 1;
+    }
+
+    if (released >= limit || rows.length < pageLimit) break;
+    // Rows that did release leave the filter; only still-pending rows need skipping.
+    skip += skipped;
   }
 
-  return { scanned: rows.length, released };
+  return { scanned, released, truncated };
 }
 
 async function insertReversal(

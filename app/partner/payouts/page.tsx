@@ -7,6 +7,7 @@ import { isPartnerPayoutsEnabled, isPartnerProgramEnabled } from '@/lib/partner/
 import { formatCents } from '@/lib/partner/money';
 import { getPartnerPayoutPageData } from '@/lib/partner/payout-store';
 import { partnerPayoutStatusLabel } from '@/lib/partner/payouts';
+import { partnerPayoutBlock, partnerPayoutBlockNotice } from '@/lib/partner/risk';
 import { payoutVerificationState } from '@/lib/partner/profile';
 import { getPartnerByClerkUserId } from '@/lib/partner/store';
 import type { PartnerDoc, PayoutStatus } from '@/lib/partner/types';
@@ -122,7 +123,10 @@ export default async function PartnerPayoutsPage() {
   const { balance, openPayout, rows } = data;
   const verified = payoutVerificationState(partner.payout_method_verified_at) === 'verified';
   const hasEmail = Boolean(partner.payout_email?.trim());
+  const block = partnerPayoutBlock(partner);
+  const blockNotice = partnerPayoutBlockNotice(block);
   const canRequest =
+    !block &&
     !openPayout &&
     !data.partial &&
     data.payoutItemsAvailable &&
@@ -164,6 +168,12 @@ export default async function PartnerPayoutsPage() {
           <div className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-xs leading-relaxed text-amber-100">
             Payout balances could not be fully verified, so new requests are paused. Refresh in
             a moment or contact support if this continues.
+          </div>
+        ) : null}
+
+        {blockNotice ? (
+          <div className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-xs leading-relaxed text-amber-100">
+            {blockNotice}
           </div>
         ) : null}
 

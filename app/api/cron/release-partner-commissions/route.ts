@@ -30,6 +30,7 @@ export async function GET(request: Request) {
       success: true,
       scanned: result.scanned,
       released: result.released,
+      truncated: result.truncated,
     });
   } catch (error) {
     console.error('Partner commission hold release failed:', error);

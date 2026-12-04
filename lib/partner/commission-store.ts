@@ -15,6 +15,7 @@ import {
 import { PARTNER_ENTITIES } from './constants';
 import { attributionIdFor, commissionIdFor, subscriptionIdFor } from './ids';
 import { isSelfPartnerReferral } from './attribution';
+import { partnerCanEarnCommissions } from './risk';
 import {
   getPartnerByCode,
   getPartnerById,
@@ -64,6 +65,7 @@ export type PartnerCommissionSkipReason =
   | 'missing_identity'
   | 'invalid_subscription_link'
   | 'partner_not_eligible'
+  | 'partner_suspended'
   | 'self_referral'
   | 'attribution_mismatch';
 
@@ -290,6 +292,11 @@ export async function recordPartnerCommissionFromPaddle(
   if (!businessId) return { status: 'skipped', reason: 'missing_identity' };
   if (isSelfPartnerReferral(partner.clerk_user_id, businessId)) {
     return { status: 'skipped', reason: 'self_referral' };
+  }
+  // Suspension must stop renewals too, not only brand-new referrals. Returning
+  // a settled skip keeps Paddle retries idempotent and leaves old snapshots intact.
+  if (!partnerCanEarnCommissions(partner)) {
+    return { status: 'skipped', reason: 'partner_suspended' };
   }
 
   const business = await businessesCollection.findOne({ business_id: businessId });

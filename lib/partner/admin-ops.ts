@@ -13,6 +13,7 @@ import {
   type PartnerPayoutBalance,
 } from './payouts';
 import { payoutVerificationState } from './profile';
+import { partnerPayoutBlock, partnerRiskSnapshot } from './risk';
 import { maskPayoutEmail } from './review';
 import type {
   PartnerAttributionModel,
@@ -60,6 +61,11 @@ export type AdminPartnerDirectoryRow = {
   createdAt: string;
   approvedAt: string | null;
   suspendedAt: string | null;
+  reinstatedAt: string | null;
+  riskStatus: 'clear' | 'review' | 'payout_hold';
+  riskReason: string;
+  riskUpdatedAt: string | null;
+  payoutBlocked: boolean;
   financialsAvailable: boolean;
 };
 
@@ -135,6 +141,7 @@ export function buildAdminPartnerDirectoryRow(input: {
     typeof partner.payout_destination_masked === 'string' && partner.payout_destination_masked.trim()
       ? partner.payout_destination_masked.trim()
       : '';
+  const risk = partnerRiskSnapshot(partner);
 
   return {
     partnerId: typeof partner.partner_id === 'string' ? partner.partner_id.trim() : '',
@@ -172,6 +179,11 @@ export function buildAdminPartnerDirectoryRow(input: {
     createdAt: validIso(partner.created_at) ?? '',
     approvedAt: validIso(partner.approved_at),
     suspendedAt: validIso(partner.suspended_at),
+    reinstatedAt: validIso(partner.reinstated_at),
+    riskStatus: risk.state,
+    riskReason: risk.reason,
+    riskUpdatedAt: risk.updatedAt,
+    payoutBlocked: partnerPayoutBlock(partner) !== null,
     financialsAvailable: input.financialsAvailable,
   };
 }
@@ -375,6 +387,8 @@ export function buildAdminPartnerCsv(rows: readonly AdminPartnerDirectoryRow[]):
       'country',
       'type',
       'status',
+      'risk_status',
+      'payout_blocked',
       'code',
       'rate_percent',
       'attribution_model',
@@ -399,6 +413,7 @@ export function buildAdminPartnerCsv(rows: readonly AdminPartnerDirectoryRow[]):
       'financials_available',
       'last_earned_at',
       'approved_at',
+      'reinstated_at',
       'created_at',
     ],
     rows.map((row) => {
@@ -410,6 +425,8 @@ export function buildAdminPartnerCsv(rows: readonly AdminPartnerDirectoryRow[]):
         row.country,
         row.type,
         row.status,
+        row.riskStatus,
+        row.payoutBlocked,
         row.code,
         formatAdminRatePercent(row.rateBps),
         row.attributionModel,
@@ -434,6 +451,7 @@ export function buildAdminPartnerCsv(rows: readonly AdminPartnerDirectoryRow[]):
         row.financialsAvailable,
         adminCsvDateTime(row.lastEarnedAt),
         adminCsvDateTime(row.approvedAt),
+        adminCsvDateTime(row.reinstatedAt),
         adminCsvDateTime(row.createdAt),
       ];
     })
@@ -454,6 +472,9 @@ export function buildAdminCommissionCsv(rows: readonly AdminCommissionRow[]): st
       'kind',
       'status',
       'status_label',
+      'risk_status',
+      'partner_status',
+      'partner_risk_status',
       'fee_status',
       'gross_cents',
       'tax_cents',
@@ -472,6 +493,9 @@ export function buildAdminCommissionCsv(rows: readonly AdminCommissionRow[]): st
       'earned_at',
       'available_at',
       'reversed_at',
+      'voided_at',
+      'voided_by',
+      'void_reason',
       'payout_references',
       'payoneer_references',
     ],
@@ -487,6 +511,9 @@ export function buildAdminCommissionCsv(rows: readonly AdminCommissionRow[]): st
       row.kind,
       row.status,
       row.statusLabel,
+      row.riskStatus,
+      row.partnerStatus ?? '',
+      row.partnerRiskStatus,
       row.feeStatus,
       row.grossCents,
       row.taxCents,
@@ -505,6 +532,9 @@ export function buildAdminCommissionCsv(rows: readonly AdminCommissionRow[]): st
       adminCsvDateTime(row.earnedAt),
       adminCsvDateTime(row.availableAt),
       adminCsvDateTime(row.reversedAt),
+      adminCsvDateTime(row.voidedAt),
+      row.voidedBy,
+      row.voidReason,
       row.payoutLinks.map((link) => link.reference).join('; '),
       row.payoutLinks
         .map((link) => link.payoneerReference)

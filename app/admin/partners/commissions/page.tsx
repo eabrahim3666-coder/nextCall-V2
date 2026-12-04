@@ -251,6 +251,17 @@ export default async function AdminPartnerCommissionsPage({
                     <td className="px-4 py-3.5">
                       <span className={`inline-flex rounded-full border px-2.5 py-1 text-[10px] font-medium ${STATUS_BADGES[row.status]}`}>{row.statusLabel}</span>
                       <p className="mt-1 text-[10px] text-neutral-600">{row.kind} · {FEE_LABELS[row.feeStatus]}</p>
+                      {row.riskStatus === 'review' ? (
+                        <p className="mt-1 text-[10px] font-medium text-amber-300">Review hold</p>
+                      ) : null}
+                      {row.voidedAt ? (
+                        <p className="mt-1 text-[10px] font-medium text-rose-300">Manual void</p>
+                      ) : null}
+                      {row.partnerStatus && row.partnerStatus !== 'approved' ? (
+                        <p className="mt-1 text-[10px] text-neutral-500">Partner {row.partnerStatus}</p>
+                      ) : row.partnerRiskStatus !== 'clear' ? (
+                        <p className="mt-1 text-[10px] text-amber-300/80">Partner risk hold</p>
+                      ) : null}
                     </td>
                     <td className="px-4 py-3.5 text-right text-zinc-300 whitespace-nowrap">{money(row.grossCents, row.currencyCode, false)}</td>
                     <td className="px-4 py-3.5 text-right text-neutral-400 whitespace-nowrap">{money(row.taxCents, row.currencyCode, false)}</td>

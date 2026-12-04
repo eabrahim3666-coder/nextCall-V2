@@ -1,14 +1,17 @@
-import { PARTNER_DEFAULT_CURRENCY } from './constants';
+import { PARTNER_DEFAULT_CURRENCY, type PartnerStatus } from './constants';
 import { partnerLedgerStatusLabel, partnerStatementPeriod } from './earnings';
 import { netPartnerCommissionCents, reversedPartnerCommissionCents } from './ledger';
 import { payoutReferenceFor } from './payouts';
+import { commissionRiskSnapshot, partnerRiskSnapshot } from './risk';
 import type {
+  CommissionRiskState,
   CommissionStatus,
   FeeStatus,
   PartnerCommissionDoc,
   PartnerDoc,
   PartnerPayoutDoc,
   PartnerPayoutItemDoc,
+  PartnerRiskState,
   PayoutItemStatus,
   PayoutStatus,
 } from './types';
@@ -52,6 +55,14 @@ export type AdminCommissionRow = {
   earnedAt: string;
   availableAt: string | null;
   reversedAt: string | null;
+  voidedAt: string | null;
+  voidedBy: string;
+  voidReason: string;
+  riskStatus: CommissionRiskState;
+  riskReason: string;
+  riskUpdatedAt: string | null;
+  partnerStatus: PartnerStatus | null;
+  partnerRiskStatus: PartnerRiskState;
   payoutLinks: AdminCommissionPayoutLink[];
 };
 
@@ -93,8 +104,12 @@ function currency(value: unknown): string {
   return code || PARTNER_DEFAULT_CURRENCY;
 }
 
-function commissionStatusLabel(status: CommissionStatus, feeStatus: FeeStatus): string {
-  return partnerLedgerStatusLabel({ status, feeStatus });
+function commissionStatusLabel(
+  status: CommissionStatus,
+  feeStatus: FeeStatus,
+  voidedAt: string | null
+): string {
+  return partnerLedgerStatusLabel({ status, feeStatus, voidedAt });
 }
 
 export function buildAdminCommissionRow(input: {
@@ -110,6 +125,8 @@ export function buildAdminCommissionRow(input: {
   const commissionCents = knownFee ? safeCents(commission.commission_cents) : null;
   const netCommissionCents = knownFee ? netPartnerCommissionCents(commission) : null;
   const reversedCommissionCents = safeCents(reversedPartnerCommissionCents(commission)) ?? 0;
+  const voidedAt = validIso(commission.voided_at);
+  const risk = commissionRiskSnapshot(commission);
 
   const payoutsById = new Map<string, PartnerPayoutDoc>();
   for (const payout of input.payouts ?? []) {
@@ -157,7 +174,7 @@ export function buildAdminCommissionRow(input: {
     subscriptionId: text(commission.subscription_id),
     kind: commission.kind === 'renewal' ? 'renewal' : 'subscription',
     status: commission.status,
-    statusLabel: commissionStatusLabel(commission.status, commission.fee_status),
+    statusLabel: commissionStatusLabel(commission.status, commission.fee_status, voidedAt),
     feeStatus: commission.fee_status,
     grossCents: safeCents(commission.gross_cents) ?? 0,
     taxCents: safeCents(commission.tax_cents) ?? 0,
@@ -176,6 +193,14 @@ export function buildAdminCommissionRow(input: {
     earnedAt: validIso(commission.earned_at) ?? '',
     availableAt: validIso(commission.available_at),
     reversedAt: validIso(commission.reversed_at),
+    voidedAt,
+    voidedBy: text(commission.voided_by),
+    voidReason: text(commission.void_reason),
+    riskStatus: risk.state,
+    riskReason: risk.reason,
+    riskUpdatedAt: risk.updatedAt,
+    partnerStatus: partner?.status ?? null,
+    partnerRiskStatus: partner ? partnerRiskSnapshot(partner).state : 'clear',
     payoutLinks,
   };
 }

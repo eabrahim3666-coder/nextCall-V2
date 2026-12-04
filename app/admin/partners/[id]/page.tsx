@@ -9,6 +9,7 @@ import { payoutVerificationState } from '@/lib/partner/profile';
 import { partnerPayoutStatusLabel } from '@/lib/partner/payouts';
 import type { PartnerStatus } from '@/lib/partner/constants';
 import type { CommissionStatus, PayoutStatus, TaxFormStatus } from '@/lib/partner/types';
+import { PartnerRiskPanel } from './_components/PartnerRiskPanel';
 
 export const dynamic = 'force-dynamic';
 
@@ -152,6 +153,12 @@ export default async function AdminPartnerDetailPage({ params }: Params) {
           >
             Application
           </Link>
+          <Link
+            href={`/admin/partners/audit?q=${encodeURIComponent(partner.partner_id)}`}
+            className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/[0.06] hover:text-white"
+          >
+            Audit history
+          </Link>
         </div>
       </div>
 
@@ -161,6 +168,17 @@ export default async function AdminPartnerDetailPage({ params }: Params) {
           may make these figures incomplete; retry before releasing money.
         </div>
       )}
+
+      <PartnerRiskPanel
+        partnerId={partner.partner_id}
+        status={partner.status}
+        riskStatus={row.riskStatus}
+        riskReason={row.riskReason}
+        riskUpdatedAt={row.riskUpdatedAt}
+        suspendedAt={partner.suspended_at ?? null}
+        suspensionReason={partner.suspension_reason ?? null}
+        reinstatedAt={partner.reinstated_at ?? null}
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
@@ -191,6 +209,7 @@ export default async function AdminPartnerDetailPage({ params }: Params) {
             <Field label="Approved" value={formatDate(partner.approved_at)} />
             {partner.suspended_at ? <Field label="Suspended" value={formatDateTime(partner.suspended_at)} /> : null}
             {partner.suspension_reason ? <Field label="Suspension note" value={partner.suspension_reason} /> : null}
+            {partner.reinstated_at ? <Field label="Reinstated" value={formatDateTime(partner.reinstated_at)} /> : null}
           </div>
         </section>
 

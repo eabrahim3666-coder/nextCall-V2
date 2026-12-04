@@ -8,6 +8,7 @@ import { payoutGuardIdFor } from './ids';
 import { buildPartnerPayoutDisplayRows, payoutReferenceFor, validatePartnerPayoutAction, validatePartnerPayoutAllocationSet, type PartnerPayoutAdminAction, type PartnerPayoutDisplayRow } from './payouts';
 import { payoutVerificationState, validatePartnerPayoutEmail } from './profile';
 import { maskPayoutEmail, normalizeReviewReason } from './review';
+import { partnerPayoutBlock } from './risk';
 import { getPartnerById, getPartnerCollection } from './store';
 import type { PartnerCommissionDoc, PartnerDoc, PartnerPayoutDoc, PartnerPayoutItemDoc } from './types';
 
@@ -304,6 +305,13 @@ export async function transitionPartnerPayout(input: {
     const partner = await getPartnerById(payout.partner_id);
     if (!partner || partner.status !== 'approved') {
       throw new PartnerPayoutAdminError('The partner account is not active.', 409);
+    }
+    const riskBlock = partnerPayoutBlock(partner);
+    if (riskBlock) {
+      throw new PartnerPayoutAdminError(
+        'The partner has a risk hold. Reject or fail the payout, or clear the hold before paying.',
+        409
+      );
     }
     if (
       !partner.payout_email ||

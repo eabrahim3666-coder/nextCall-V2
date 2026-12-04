@@ -27,6 +27,7 @@ import {
   type PartnerPayoutDisplayRow,
 } from './payouts';
 import { maskPayoutEmail } from './review';
+import { partnerPayoutBlock, partnerPayoutBlockNotice } from './risk';
 import { getPartnerByClerkUserId, getPartnerCollection } from './store';
 import type {
   PartnerDoc,
@@ -147,6 +148,14 @@ export async function requestPartnerPayout(input: {
 
   const partner = await getPartnerByClerkUserId(clerkUserId);
   if (!partner) throw new PartnerPayoutRequestError('Partner account not found.', 404);
+
+  const blocked = partnerPayoutBlock(partner);
+  if (blocked) {
+    throw new PartnerPayoutRequestError(
+      partnerPayoutBlockNotice(blocked) ?? 'Payout requests are not available right now.',
+      403
+    );
+  }
 
   const [commissions, payouts] = await Promise.all([
     fetchPartnerCommissionRows(partner.partner_id),

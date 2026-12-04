@@ -12,6 +12,7 @@ import type {
   PayoutItemStatus,
   PayoutStatus,
 } from '@/lib/partner/types';
+import { CommissionRiskPanel } from './_components/CommissionRiskPanel';
 
 export const dynamic = 'force-dynamic';
 
@@ -150,6 +151,9 @@ export default async function AdminCommissionDetailPage({ params }: Params) {
           <Link href={commissionHref} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/[0.06] hover:text-white">
             More commissions →
           </Link>
+          <Link href={`/admin/partners/audit?q=${encodeURIComponent(row.commissionId)}`} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-neutral-300 transition-colors hover:bg-white/[0.06] hover:text-white">
+            Audit history →
+          </Link>
         </div>
       </div>
 
@@ -159,6 +163,19 @@ export default async function AdminCommissionDetailPage({ params }: Params) {
           this is not a complete settlement record; retry before using it to release money.
         </div>
       )}
+
+      <CommissionRiskPanel
+        commissionId={row.commissionId}
+        status={row.status}
+        riskStatus={row.riskStatus}
+        riskReason={row.riskReason}
+        riskUpdatedAt={row.riskUpdatedAt}
+        voidedAt={row.voidedAt}
+        voidedBy={row.voidedBy}
+        voidReason={row.voidReason}
+        hasPaidAllocations={row.paidCents > 0}
+        hasOpenAllocation={row.allocatedCents > 0}
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {summaryCards.map((card) => (

@@ -250,6 +250,14 @@ export default async function AdminPartnersPage({
                         <span className={`inline-flex rounded-full border px-2.5 py-1 text-[10px] font-medium ${STATUS_BADGES[row.status]}`}>
                           {STATUS_LABELS[row.status]}
                         </span>
+                        {row.riskStatus === 'review' ? (
+                          <p className="mt-1 text-[10px] font-medium text-amber-300">Risk review</p>
+                        ) : row.riskStatus === 'payout_hold' ? (
+                          <p className="mt-1 text-[10px] font-medium text-rose-300">Payout hold</p>
+                        ) : null}
+                        {row.reinstatedAt && row.status === 'approved' ? (
+                          <p className="mt-1 text-[10px] text-neutral-500">Reinstated</p>
+                        ) : null}
                       </td>
                       <td className="px-4 py-3.5">
                         <span className={`inline-flex rounded-full border px-2.5 py-1 text-[10px] font-medium ${payoutBadge.className}`}>

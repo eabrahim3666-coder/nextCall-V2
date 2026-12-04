@@ -27,6 +27,8 @@ export type PartnerLedgerRow = {
   currencyCode: string;
   earnedAt: string;
   availableAt: string | null;
+  /** Manual admin void; partner-safe label only, never the internal reason. */
+  voidedAt?: string | null;
   /** UTC YYYY-MM, or null when the Paddle earned date is malformed. */
   period: string | null;
 };
@@ -117,7 +119,10 @@ export function partnerStatementPeriodLabel(period: string): string {
   }).format(date);
 }
 
-export function partnerLedgerStatusLabel(row: Pick<PartnerLedgerRow, 'status' | 'feeStatus'>): string {
+export function partnerLedgerStatusLabel(
+  row: Pick<PartnerLedgerRow, 'status' | 'feeStatus' | 'voidedAt'>
+): string {
+  if (row.voidedAt) return 'Voided';
   if (row.status === 'available') return 'Available';
   if (row.status === 'reversed') return 'Reversed';
   if (row.feeStatus === 'fee_pending') return 'Fee pending';
@@ -156,6 +161,7 @@ export function buildPartnerLedgerRows(
         currencyCode: normalizedCurrency(commission.currency_code),
         earnedAt,
         availableAt: typeof commission.available_at === 'string' ? commission.available_at : null,
+        voidedAt: typeof commission.voided_at === 'string' ? commission.voided_at : null,
         period: partnerStatementPeriod(earnedAt),
       };
     })

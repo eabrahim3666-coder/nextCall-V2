@@ -14,6 +14,10 @@ export type PartnerAttributionModel = 'first_touch';
 export type PartnerAttributionSource = 'referral_link' | 'partner_code' | 'admin_override';
 export type FeeStatus = 'known' | 'fee_pending';
 export type CommissionStatus = 'pending' | 'available' | 'reversed';
+/** Manual fraud review is separate from the financial commission lifecycle. */
+export type CommissionRiskState = 'clear' | 'review';
+/** A payout hold does not stop referral tracking; suspension does. */
+export type PartnerRiskState = 'clear' | 'review' | 'payout_hold';
 export type PayoutStatus =
   | 'requested'
   | 'approved'
@@ -87,6 +91,11 @@ payout_email_key?: string;
   rejected_reason?: string;
   suspended_at?: string;
   suspension_reason?: string;
+  reinstated_at?: string;
+  risk_status?: PartnerRiskState;
+  risk_reason?: string;
+  risk_updated_at?: string;
+  risk_updated_by?: string;
   flags?: Partial<PartnerFeatureFlags>;
   created_at: string;
   updated_at: string;
@@ -164,6 +173,14 @@ export type PartnerCommissionDoc = {
   reversed_at?: string;
   reversed_by?: string;
   reversal_reason?: string;
+  /** A manual void uses the reversed financial state but keeps its own marker. */
+  voided_at?: string;
+  voided_by?: string;
+  void_reason?: string;
+  risk_status?: CommissionRiskState;
+  risk_reason?: string;
+  risk_updated_at?: string;
+  risk_updated_by?: string;
   [key: string]: unknown;
 };
 

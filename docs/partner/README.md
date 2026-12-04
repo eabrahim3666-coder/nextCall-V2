@@ -1,8 +1,8 @@
 # NextCall Partner Program
 
-> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete; M12 payout requests and allocation complete; M13 admin console complete. External payout/legal gates are still pending.
+> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete; M12 payout requests and allocation complete; M13 admin console complete; M14 fraud, risk, and append-only audit complete. External payout/legal gates are still pending.
 > **Branch:** `feature/partner-program-v1`
-> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; partner payout requests at `/partner/payouts`; admin review at `/admin/partners/applications`; admin partner directory and detail at `/admin/partners` and `/admin/partners/[id]`; admin commission browser at `/admin/partners/commissions`; admin payout queue and detail at `/admin/partners/payouts`; admin program settings at `/admin/partners/settings`. Terms are still draft.
+> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; partner payout requests at `/partner/payouts`; admin review at `/admin/partners/applications`; admin partner directory and detail at `/admin/partners` and `/admin/partners/[id]`; admin commission browser at `/admin/partners/commissions`; admin payout queue and detail at `/admin/partners/payouts`; admin audit viewer at `/admin/partners/audit`; admin program settings at `/admin/partners/settings`. Terms are still draft.
 
 ## Canonical documents
 
@@ -26,6 +26,7 @@
 | [M11-EARNINGS-STATEMENTS.md](./M11-EARNINGS-STATEMENTS.md) | Partner-safe totals, transaction ledger, CSV export, closed UTC monthly statements |
 | [M12-PAYOUT-REQUESTS.md](./M12-PAYOUT-REQUESTS.md) | Payout requests, reservation lock, allocation, admin transitions, manual Payoneer reference |
 | [M13-ADMIN-CONSOLE.md](./M13-ADMIN-CONSOLE.md) | Admin directory, partner detail, commission browser, CSV exports, editable settings, fail-closed money reads |
+| [M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md) | Partner and commission risk states, suspension, manual void, mandatory reasons, bounded append-only audit viewer |
 
 ## M00 exit criteria
 
@@ -61,14 +62,15 @@ The feature flags are off by default and are not changed by this module.
 | M11 | Earnings, ledger, CSV, and monthly statements | ✅ complete |
 | M12 | Payout requests, allocation, admin decisions, manual Payoneer reference | ✅ complete |
 | M13 | Admin directory, partner and commission detail, CSV exports, settings editor | ✅ complete |
-| M14–M17 | QA, notifications, launch hardening, and launch | not started |
+| M14 | Risk review, payout holds, suspension, manual void, mandatory reasons, append-only audit | ✅ complete |
+| M15–M17 | Notifications, marketing assets, QA and launch | not started |
 
 ## Quick verification
 
 ```bash
-node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-payouts.test.ts tests/partner-admin.test.ts
+node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-payouts.test.ts tests/partner-admin.test.ts tests/partner-risk.test.ts
 node node_modules/typescript/bin/tsc --noEmit
-node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts --max-warnings=0
+node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-risk.test.ts --max-warnings=0
 node node_modules/next/dist/bin/next build
 ```
 
@@ -119,6 +121,15 @@ Route checks:
 | any | `POST /api/admin/partners/payouts/[id]` signed out | Remote/`401`, no transition |
 | any | `POST /api/admin/partners/payouts/[id]` as admin | Legal transition with mandatory reason/reference, item update, guard release on terminal, and audit |
 | any | `POST /api/admin/partners/[id]/payout-method` as admin | Verification timestamp and masked audit only |
+| any | `/admin/partners/audit` signed out | `307` to Clerk sign-in, no audit rows |
+| any | `/admin/partners/audit` as admin | Newest 500 audit rows, action filter, in-memory search, limit warning |
+| any | `POST /api/admin/partners/[id]/risk` signed out | `401`, no risk change and no audit |
+| any | Partner risk action with a reason under 10 characters | `400`, no state change and no audit |
+| any | Suspend an approved partner | Status `suspended`; initial and renewal commissions skip; audit row written |
+| any | Review an available commission | Status `pending`, release blocked, audit row written |
+| any | Void a commission reserved in an open payout | `409`, no change; reject or fail the payout first |
+| any | Void an unpaid commission | `reversed` with `Voided` label; original gross/tax/fee snapshot unchanged |
+| any | Admin payout approve while partner risk is not clear | `409`; reject and fail remain available |
 | any | `/admin/partners` as admin | Searchable directory, global counts, masked destinations, payable summary |
 | any | `/admin/partners` when a financial scan is incomplete | Payable summary and per-partner money show `—`; no optimistic zero |
 | any | `/admin/partners/[id]` as admin | Profile, payout state, policy snapshot, commissions, and payout history |
@@ -137,8 +148,9 @@ local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
 [M09-CHECKOUT-COMMISSION.md](./M09-CHECKOUT-COMMISSION.md),
 [M10-COMMISSION-LEDGER.md](./M10-COMMISSION-LEDGER.md),
 [M11-EARNINGS-STATEMENTS.md](./M11-EARNINGS-STATEMENTS.md),
-[M12-PAYOUT-REQUESTS.md](./M12-PAYOUT-REQUESTS.md), and
-[M13-ADMIN-CONSOLE.md](./M13-ADMIN-CONSOLE.md) for the full checklists.
+[M12-PAYOUT-REQUESTS.md](./M12-PAYOUT-REQUESTS.md),
+[M13-ADMIN-CONSOLE.md](./M13-ADMIN-CONSOLE.md), and
+[M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md) for the full checklists.
 Email delivery is not implemented yet; it is deferred to M15.
 
 Collection setup (safe to re-run):
@@ -154,9 +166,8 @@ are separated by an `entity` field. See
 
 ## Next module
 
-M14 — the next launch-hardening module, beginning with end-to-end QA of the completed
-partner flow. M13 now provides a searchable admin directory, partner detail with
-immutable commission snapshots, an internal commission browser, reconciled CSV exports,
-and an audited editor for the future rate and minimum payout. Financial reads fail closed
-instead of showing partial totals. Both feature flags remain off until the external gates
-clear.
+M15 — email and notifications. The completed flow supports application decisions, payout
+updates, closed-month statements, terms changes, and tax reminders, but it does not send
+email yet. M14 now provides the risk and audit controls that make those notifications safe
+to add: a suspended partner stops earning, a risk hold stops payouts, and every manual
+change is attributable. Both feature flags remain off until the external gates clear.

@@ -6,6 +6,7 @@ import { formatCents } from '@/lib/partner/money';
 import { partnerPayoutStatusLabel, payoutReferenceFor, payoutTimelineDates } from '@/lib/partner/payouts';
 import { payoutVerificationState } from '@/lib/partner/profile';
 import { maskPayoutEmail } from '@/lib/partner/review';
+import { partnerPayoutBlock } from '@/lib/partner/risk';
 import type { PayoutItemStatus, PayoutStatus } from '@/lib/partner/types';
 import { PartnerPayoutActionPanel } from '../_components/PartnerPayoutActionPanel';
 
@@ -60,6 +61,11 @@ export default async function AdminPartnerPayoutDetailPage({
     partner?.payout_destination_masked?.trim() || maskPayoutEmail(partner?.payout_email || '');
   const destinationChanged = currentDestination !== payout.destination_masked;
   const payoutMethodVerified = payoutVerificationState(partner?.payout_method_verified_at) === 'verified';
+  const riskBlock = partner ? partnerPayoutBlock(partner) : 'inactive';
+  const openForAction =
+    payout.status === 'requested' ||
+    payout.status === 'approved' ||
+    payout.status === 'processing';
   const timeline = payoutTimelineDates(display);
 
   return (
@@ -92,6 +98,18 @@ export default async function AdminPartnerPayoutDetailPage({
             <p>The partner&apos;s current Payoneer destination differs from this request snapshot. Verify the current destination before sending money.</p>
           ) : null}
           {!payoutMethodVerified ? <p>The partner&apos;s current payout method is not verified. Do not send money.</p> : null}
+        </div>
+      ) : null}
+
+      {riskBlock && openForAction ? (
+        <div className="rounded-2xl border border-rose-400/25 bg-rose-400/[0.06] px-4 py-3 text-xs leading-relaxed text-rose-100">
+          <p className="font-semibold">This partner cannot move money right now.</p>
+          <p className="mt-1">
+            The partner is {riskBlock === 'inactive' ? 'not approved' : riskBlock === 'review' ? 'under risk review' : 'on payout hold'}. Approve, process, and paid actions are blocked. Reject or fail this request to release the allocated commissions, or clear the hold first.
+          </p>
+          <Link href={`/admin/partners/audit?q=${encodeURIComponent(payout.partner_id)}`} className="mt-2 inline-flex text-[11px] text-rose-200 underline underline-offset-2">
+            Review risk audit history →
+          </Link>
         </div>
       ) : null}
 
