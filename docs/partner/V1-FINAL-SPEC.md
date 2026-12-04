@@ -148,10 +148,22 @@ commission_id, partner_id, business_id, transaction_id, subscription_id,
 kind, gross_cents, tax_cents, paddle_fee_cents, eligible_cents,
 rate_bps, commission_cents, currency_code, fx_rate,
 commission_policy_version, fee_status, status, earned_at, available_at,
-reversed_by, reversed_at
+reversed_commission_cents, reversed_gross_cents, reversed_by, reversed_at, updated_at
 ```
 
 Status: `pending`, `available`, `reversed`. Allocation/paid amounts are derived from `partner_payout_items`; the commission amount/rate snapshot is immutable.
+
+### `partner_commission_reversals`
+
+```text
+reversal_id, commission_id, partner_id, business_id, transaction_id,
+adjustment_id, action, refunded_gross_cents, cumulative_refunded_gross_cents,
+amount_cents, currency_code, status = applied, created_at
+```
+
+One append-only row per Paddle adjustment id. The cumulative reversal is also
+mirrored on the commission as `reversed_commission_cents`; partial refunds keep
+the commission `pending` or `available` and reduce its net balance.
 
 ### `partner_payouts`
 

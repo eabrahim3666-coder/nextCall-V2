@@ -157,9 +157,38 @@ export type PartnerCommissionDoc = {
   status: CommissionStatus;
   earned_at: string;
   available_at?: string;
+  /** Cumulative reversed commission, never greater than commission_cents. */
+  reversed_commission_cents?: number;
+  /** Cumulative refunded gross, used when a fee arrives after a partial refund. */
+  reversed_gross_cents?: number;
   reversed_at?: string;
   reversed_by?: string;
   reversal_reason?: string;
+  [key: string]: unknown;
+};
+
+/**
+ * Append-only refund/chargeback ledger. One row per Paddle adjustment, so a
+ * replayed webhook can never reverse the same money twice. Commission snapshot
+ * fields (gross, tax, fee, rate, commission) are never edited by a reversal.
+ */
+export type PartnerCommissionReversalDoc = {
+  _id: string;
+  entity: 'partner_commission_reversal';
+  reversal_id: string;
+  commission_id: string;
+  partner_id: string;
+  business_id: string;
+  transaction_id: string;
+  subscription_id?: string;
+  adjustment_id: string;
+  action: 'refund' | 'chargeback';
+  refunded_gross_cents: number;
+  cumulative_refunded_gross_cents: number;
+  amount_cents: number;
+  currency_code: string;
+  status: 'applied';
+  created_at: string;
   [key: string]: unknown;
 };
 

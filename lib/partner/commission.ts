@@ -10,7 +10,7 @@ import {
   normalizePartnerCode,
   subscriptionIdFor,
 } from './ids';
-import { computeCommissionCents, parseAmountToCents } from './money';
+import { computeCommissionCents, computeProportionalReversalCents, parseAmountToCents } from './money';
 import { commissionAvailableAt } from './policy';
 import type { FeeStatus, PartnerCommissionDoc, PartnerSubscriptionDoc } from './types';
 
@@ -68,6 +68,8 @@ export type PartnerCommissionFeeCorrection = {
   paddle_fee_cents: number;
   eligible_cents: number;
   commission_cents: number;
+  reversed_commission_cents: number;
+  status: 'pending' | 'reversed';
   fee_status: 'known';
   available_at: string;
   updated_at: string;
@@ -224,7 +226,10 @@ export function buildPartnerCommission(input: {
     commission_policy_version: readText(input.policyVersion) || PARTNER_POLICY_VERSION,
     fee_status: feeStatus,
     status: 'pending',
+    reversed_commission_cents: 0,
+    reversed_gross_cents: 0,
     earned_at: earnedAtIso,
+    updated_at: earnedAtIso,
     ...(calculation
       ? { available_at: commissionAvailableAt(earnedAtIso) }
       : {}),
@@ -259,6 +264,20 @@ export function buildPartnerCommissionFeeCorrection(input: {
     rateBps: input.commission.rate_bps,
   });
   const now = readDate(input.now, 'Correction time');
+  const priorReversedGross = input.commission.reversed_gross_cents;
+  const cumulativeRefundedGrossCents =
+    typeof priorReversedGross === 'number' &&
+    Number.isSafeInteger(priorReversedGross) &&
+    priorReversedGross > 0
+      ? priorReversedGross
+      : 0;
+  const reversedCents = cumulativeRefundedGrossCents
+    ? computeProportionalReversalCents({
+        commissionCents: calculation.commissionCents,
+        refundedGrossCents: cumulativeRefundedGrossCents,
+        originalGrossCents: input.grossCents,
+      })
+    : 0;
 
   return {
     gross_cents: input.grossCents,
@@ -266,6 +285,8 @@ export function buildPartnerCommissionFeeCorrection(input: {
     paddle_fee_cents: input.paddleFeeCents,
     eligible_cents: calculation.eligibleCents,
     commission_cents: calculation.commissionCents,
+    reversed_commission_cents: reversedCents,
+    status: reversedCents >= calculation.commissionCents ? 'reversed' : 'pending',
     fee_status: 'known',
     available_at: commissionAvailableAt(input.commission.earned_at),
     updated_at: now.toISOString(),

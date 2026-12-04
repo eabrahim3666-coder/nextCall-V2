@@ -5,6 +5,7 @@ import { hasValidSecret, escapeHtml } from '@/lib/security';
 import { sendTelegramMessage } from '@/lib/telegram';
 import { TRIAL_DURATION_MS } from '@/lib/business';
 import { getActivePartnerAttribution } from '@/lib/partner/attribution-store';
+import { applyPartnerAdjustmentFromPaddle } from '@/lib/partner/ledger-store';
 import {
   correctPartnerCommissionFromPaddle,
   linkPartnerSubscriptionFromPaddle,
@@ -16,6 +17,9 @@ type PaddleEventData = {
   id?: string;
   transaction_id?: string;
   subscription_id?: string;
+  action?: string;
+  status?: string;
+  reason?: string;
   customer_id?: string;
   custom_data?: {
     business_name?: string;
@@ -35,6 +39,13 @@ type PaddleEventData = {
     tax?: string | number | null;
     fee?: string | number | null;
   };
+  details?: {
+    totals?: {
+      total?: string | number | null;
+      tax?: string | number | null;
+      fee?: string | number | null;
+    } | null;
+  } | null;
   currency_code?: string;
   billed_at?: string;
 };
@@ -375,6 +386,34 @@ export async function POST(request: Request) {
         );
         await webhookEventsCollection.deleteOne({ _id: eventKey });
         return NextResponse.json({ error: "Subscription update failed; retry pending" }, { status: 500 });
+      }
+    }
+
+    if (eventName === 'adjustment.created' || eventName === 'adjustment.updated') {
+      try {
+        const reversal = await applyPartnerAdjustmentFromPaddle(payload.data);
+        if (
+          reversal.status === 'skipped' &&
+          (reversal.reason === 'missing_adjustment' ||
+            reversal.reason === 'missing_transaction' ||
+            reversal.reason === 'missing_amount')
+        ) {
+          await sendTelegramMessage(
+            `⚠️ <b>Partner refund reversal needs review</b>\n` +
+              `<b>Event:</b> ${escapeHtml(eventId)}\n` +
+              `<b>Reason:</b> ${escapeHtml(reversal.reason)}\n` +
+              `The commission ledger was not changed.`
+          );
+        }
+      } catch (error) {
+        console.error("Error applying partner adjustment:", error);
+        await sendTelegramMessage(
+          `🚨 <b>Partner refund reversal failed</b>\n` +
+            `<b>Event:</b> ${escapeHtml(eventId)}\n` +
+            `<b>Error:</b> ${escapeHtml(error instanceof Error ? error.message : String(error)).slice(0, 300)}`
+        );
+        await webhookEventsCollection.deleteOne({ _id: eventKey });
+        return NextResponse.json({ error: "Refund reversal failed; retry pending" }, { status: 500 });
       }
     }
 

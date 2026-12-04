@@ -1,4 +1,5 @@
 import { PARTNER_DEFAULT_CURRENCY } from './constants';
+import { netPartnerCommissionCents, reversedPartnerCommissionCents } from './ledger';
 import type {
   CommissionStatus,
   PartnerCommissionDoc,
@@ -78,13 +79,12 @@ export function summarizePartnerCommissions(
   let currencyCode = PARTNER_DEFAULT_CURRENCY;
 
   for (const commission of commissions) {
-    const amount = safeCents(commission.commission_cents);
     if (commission.commission_cents === null || commission.commission_cents === undefined) {
       feePendingCount += 1;
     }
-    if (commission.status === 'pending') pendingCents += amount;
-    if (commission.status === 'available') availableCents += amount;
-    if (commission.status === 'reversed') reversedCents += amount;
+    if (commission.status === 'pending') pendingCents += netPartnerCommissionCents(commission);
+    if (commission.status === 'available') availableCents += netPartnerCommissionCents(commission);
+    reversedCents += reversedPartnerCommissionCents(commission);
     if (typeof commission.currency_code === 'string' && commission.currency_code.trim()) {
       currencyCode = commission.currency_code.trim().toUpperCase();
     }

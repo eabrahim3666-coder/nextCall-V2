@@ -82,6 +82,13 @@ export function commissionIdFor(transactionId: string): string {
   return `pcomm:${id}`;
 }
 
+/** One ledger row per Paddle adjustment id, so webhook retries are no-ops. */
+export function commissionReversalIdFor(adjustmentId: string): string {
+  const id = adjustmentId.trim();
+  if (!id) throw new Error('Paddle adjustment id is required');
+  return `preversal:${id}`;
+}
+
 export function newPayoutId(): string {
   return newId('ppayout');
 }
