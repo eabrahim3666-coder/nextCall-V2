@@ -22,6 +22,11 @@ import {
 } from '@/lib/partner/dashboard';
 import { formatCents } from '@/lib/partner/money';
 import { payoutVerificationState } from '@/lib/partner/profile';
+import {
+  buildPartnerReferralLink,
+  PARTNER_REFERRAL_FALLBACK_ORIGIN,
+  partnerReferralPathFor,
+} from '@/lib/partner/referral';
 import type { PartnerDoc } from '@/lib/partner/types';
 import { CopyPartnerCode } from './CopyPartnerCode';
 
@@ -54,6 +59,21 @@ function formatCount(value: number | null): string {
 function formatMoney(cents: number | null, currencyCode = 'USD'): string {
   if (cents === null) return '—';
   return formatCents(cents, currencyCode);
+}
+
+function referralLinkFor(code: string): string {
+  const configured = process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (configured) {
+    try {
+      return buildPartnerReferralLink(configured, code);
+    } catch {
+      // A malformed deploy URL must not break the partner dashboard.
+    }
+  }
+  return new URL(
+    partnerReferralPathFor(code),
+    PARTNER_REFERRAL_FALLBACK_ORIGIN
+  ).toString();
 }
 
 function commissionStatusLabel(item: PartnerDashboardActivity): string {
@@ -222,6 +242,7 @@ export function PartnerDashboard({
   const openPayout = data.payouts?.openPayout ?? null;
   const availableCents = data.commissions?.availableCents ?? null;
   const minPayoutCents = partner.min_payout_cents;
+  const referralLink = referralLinkFor(partner.code);
 
   let payoutHeadline: string;
   let payoutAmount: string;
@@ -331,15 +352,18 @@ export function PartnerDashboard({
           </div>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="flex-1 rounded-2xl border border-white/[0.08] bg-black/20 px-5 py-4">
+            <div className="min-w-0 flex-1 rounded-2xl border border-white/[0.08] bg-black/20 px-5 py-4">
               <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500">
-                Partner code
+                Referral link
               </p>
-              <p className="mt-1 font-mono text-2xl font-semibold tracking-[0.18em] text-white">
-                {partner.code}
+              <p className="mt-1 break-all font-mono text-[13px] font-medium leading-relaxed text-white">
+                {referralLink}
+              </p>
+              <p className="mt-2 text-[10px] text-zinc-500">
+                Partner code <span className="font-mono tracking-[0.12em] text-zinc-300">{partner.code}</span>
               </p>
             </div>
-            <CopyPartnerCode code={partner.code} />
+            <CopyPartnerCode code={partner.code} value={referralLink} label="Copy link" />
           </div>
 
           <dl className="mt-5 grid grid-cols-3 gap-3">
@@ -364,8 +388,9 @@ export function PartnerDashboard({
           </dl>
 
           <p className="mt-5 text-[11px] leading-relaxed text-zinc-500">
-            Clicks and referred businesses appear here as activity is recorded. Always disclose
-            that you may earn a commission when you share your code.
+            Share your referral link with new businesses. The first click starts a 90-day
+            first-touch window, and later clicks do not replace it. Always disclose that you may
+            earn a commission when you share the link.
           </p>
         </section>
 

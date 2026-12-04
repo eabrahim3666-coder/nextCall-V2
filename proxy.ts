@@ -6,7 +6,8 @@ const isPublicRoute = createRouteMatcher([
   "/sign-in",           // Clerk sign-in page (auth.protect() redirect target)
   "/partners", // Public partner program landing page
  "/partners/terms", // Public partner program terms
- "/partners/apply", // Public entry point; M03 enforces sign-in on the page
+  "/partners/apply", // Public entry point; M03 enforces sign-in on the page
+  "/r/(.*)",            // Public referral redirect; M07 records the click
   "/privacy",           // Public legal page
   "/terms",             // Public legal page
   "/pricing-policy",    // Public pricing policy page (Required for Paddle)

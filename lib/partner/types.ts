@@ -95,6 +95,7 @@ payout_email_key?: string;
 
 export type PartnerClickDoc = {
   _id: string;
+  entity: 'partner_click';
   click_id: string;
   partner_id: string;
   code: string;
