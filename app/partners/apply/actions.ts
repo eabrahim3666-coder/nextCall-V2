@@ -16,6 +16,7 @@ import {
   listPartnerApplicationsForUser,
 } from '@/lib/partner/applications';
 import { isPartnerProgramEnabled } from '@/lib/partner/flags';
+import { queueApplicationReceivedNotification } from '@/lib/partner/notification-store';
 
 const APPLY_PATH = '/partners/apply';
 const RATE_LIMIT_MAX = 5;
@@ -115,6 +116,8 @@ export async function submitPartnerApplication(
       'An application is already being submitted for this account. Refresh the page to check its status.'
     );
   }
+
+  await queueApplicationReceivedNotification(created);
 
   revalidatePath(APPLY_PATH);
   redirect(APPLY_PATH);

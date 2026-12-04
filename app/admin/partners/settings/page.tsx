@@ -129,6 +129,16 @@ export default async function AdminPartnerSettingsPage() {
             {flags.payouts_enabled ? 'on' : 'off'}. Partners cannot request payouts while off.
             These kill switches are environment flags, not editable settings.
           </p>
+          <p className={`rounded-xl border px-3 py-2.5 text-[11px] leading-relaxed ${
+            flags.emails_enabled
+              ? 'border-emerald-400/20 bg-emerald-400/[0.06] text-emerald-200'
+              : 'border-amber-400/20 bg-amber-400/[0.06] text-amber-100'
+          }`}>
+            <span className="font-semibold">PARTNER_EMAILS_ENABLED</span> is{' '}
+            {flags.emails_enabled ? 'on' : 'off'}. Messages may still be queued, but the
+            sender will not deliver them until this flag is on. Delivery also requires the
+            partner program flag and a configured Resend key.
+          </p>
         </div>
       </div>
 

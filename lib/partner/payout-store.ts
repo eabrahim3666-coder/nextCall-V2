@@ -14,6 +14,7 @@ import {
 } from './earnings-store';
 import { payoutGuardIdFor, payoutItemIdFor, newPayoutId } from './ids';
 import { formatCents } from './money';
+import { queuePayoutStatusNotification } from './notification-store';
 import {
   allocatePartnerPayout,
   buildPartnerPayoutDisplayRows,
@@ -290,6 +291,13 @@ export async function requestPartnerPayout(input: {
       500
     );
   }
+
+  await queuePayoutStatusNotification({
+    partner,
+    payout,
+    type: 'payout.requested',
+    now: new Date(requestedAt),
+  });
 
   return { payout, items };
 }

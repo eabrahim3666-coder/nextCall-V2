@@ -30,6 +30,9 @@ export const ADMIN_AUDIT_ACTION_LABELS: Record<PartnerAuditAction, string> = {
   'settings.update': 'Settings updated',
   'code.change': 'Partner code changed',
   'payout_method.change': 'Payout method changed',
+  'notification.retry': 'Notification retry queued',
+  'notification.terms_broadcast': 'Terms update notifications queued',
+  'notification.tax_reminder': 'Tax reminder queued',
 };
 
 export type AdminAuditRow = {

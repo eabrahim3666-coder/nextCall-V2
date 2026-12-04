@@ -1,5 +1,7 @@
 import type {
   PartnerAuditAction,
+  PartnerNotificationStatus,
+  PartnerNotificationType,
   PartnerStatus,
   PartnerType,
 } from './constants';
@@ -7,6 +9,7 @@ import type {
 export type PartnerFeatureFlags = {
   program_enabled: boolean;
   payouts_enabled: boolean;
+  emails_enabled: boolean;
   manual_adjustment_reason_required: boolean;
 };
 
@@ -253,6 +256,37 @@ export type PartnerPayoutGuardDoc = {
   partner_id: string;
   payout_id: string;
   created_at: string;
+  [key: string]: unknown;
+};
+
+/**
+ * Rendered transactional email in the partner outbox. The content is stored at
+ * enqueue time so a template deploy cannot change a message after an event.
+ * One deterministic _id per event keeps retries and concurrent hooks idempotent.
+ */
+export type PartnerNotificationDoc = {
+  _id: string;
+  entity: 'partner_notification';
+  notification_id: string;
+  type: PartnerNotificationType;
+  event_key: string;
+  partner_id?: string;
+  application_id?: string;
+  recipient_email: string;
+  recipient_masked: string;
+  subject: string;
+  html: string;
+  text: string;
+  status: PartnerNotificationStatus;
+  attempts: number;
+  next_attempt_at: string;
+  expires_at: string;
+  last_error?: string | null;
+  provider_message_id?: string | null;
+  sent_at?: string;
+  claim_token?: string | null;
+  created_at: string;
+  updated_at: string;
   [key: string]: unknown;
 };
 

@@ -1,8 +1,8 @@
 # NextCall Partner Program
 
-> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete; M12 payout requests and allocation complete; M13 admin console complete; M14 fraud, risk, and append-only audit complete. External payout/legal gates are still pending.
+> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete; M12 payout requests and allocation complete; M13 admin console complete; M14 fraud, risk, and append-only audit complete; M15 transactional partner email and durable outbox complete. External payout/legal gates are still pending.
 > **Branch:** `feature/partner-program-v1`
-> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; partner payout requests at `/partner/payouts`; admin review at `/admin/partners/applications`; admin partner directory and detail at `/admin/partners` and `/admin/partners/[id]`; admin commission browser at `/admin/partners/commissions`; admin payout queue and detail at `/admin/partners/payouts`; admin audit viewer at `/admin/partners/audit`; admin program settings at `/admin/partners/settings`. Terms are still draft.
+> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; partner payout requests at `/partner/payouts`; admin review at `/admin/partners/applications`; admin partner directory and detail at `/admin/partners` and `/admin/partners/[id]`; admin commission browser at `/admin/partners/commissions`; admin payout queue and detail at `/admin/partners/payouts`; admin audit viewer at `/admin/partners/audit`; admin partner email inbox at `/admin/partners/notifications`; admin program settings at `/admin/partners/settings`. Terms are still draft.
 
 ## Canonical documents
 
@@ -27,6 +27,7 @@
 | [M12-PAYOUT-REQUESTS.md](./M12-PAYOUT-REQUESTS.md) | Payout requests, reservation lock, allocation, admin transitions, manual Payoneer reference |
 | [M13-ADMIN-CONSOLE.md](./M13-ADMIN-CONSOLE.md) | Admin directory, partner detail, commission browser, CSV exports, editable settings, fail-closed money reads |
 | [M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md) | Partner and commission risk states, suspension, manual void, mandatory reasons, bounded append-only audit viewer |
+| [M15-EMAILS.md](./M15-EMAILS.md) | Durable partner email outbox, application/payout/statement/terms/tax messages, retries, admin inbox |
 
 ## M00 exit criteria
 
@@ -63,14 +64,15 @@ The feature flags are off by default and are not changed by this module.
 | M12 | Payout requests, allocation, admin decisions, manual Payoneer reference | ✅ complete |
 | M13 | Admin directory, partner and commission detail, CSV exports, settings editor | ✅ complete |
 | M14 | Risk review, payout holds, suspension, manual void, mandatory reasons, append-only audit | ✅ complete |
-| M15–M17 | Notifications, marketing assets, QA and launch | not started |
+| M15 | Transactional email outbox, application/payout/statement/terms/tax messages, admin inbox and retries | ✅ complete |
+| M16–M17 | Marketing assets, QA and launch | not started |
 
 ## Quick verification
 
 ```bash
-node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-payouts.test.ts tests/partner-admin.test.ts tests/partner-risk.test.ts
+node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-payouts.test.ts tests/partner-admin.test.ts tests/partner-risk.test.ts tests/partner-notifications.test.ts
 node node_modules/typescript/bin/tsc --noEmit
-node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-risk.test.ts --max-warnings=0
+node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/admin/partners/notifications app/api/cron/partner-notifications app/api/cron/partner-statements app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-risk.test.ts tests/partner-notifications.test.ts --max-warnings=0
 node node_modules/next/dist/bin/next build
 ```
 
@@ -123,6 +125,17 @@ Route checks:
 | any | `POST /api/admin/partners/[id]/payout-method` as admin | Verification timestamp and masked audit only |
 | any | `/admin/partners/audit` signed out | `307` to Clerk sign-in, no audit rows |
 | any | `/admin/partners/audit` as admin | Newest 500 audit rows, action filter, in-memory search, limit warning |
+| any | `/admin/partners/notifications` signed out | `307` to Clerk sign-in, no email rows |
+| any | `/admin/partners/notifications` as admin | Counts, newest 200 messages, status filter, masked recipients, failed-only retry controls |
+| any | `GET /api/cron/partner-notifications` without the cron secret | `401`; no send and no status change |
+| off | `GET /api/cron/partner-notifications` with the cron secret | `200` with a disabled reason; no send |
+| any | Application insert succeeds | One `application.received` row; flags off means no provider send |
+| any | Approve or reject an application | One decision row after the audit; deterministic event key prevents duplicates |
+| any | Request a payout or complete a terminal payout transition | One matching payout row; non-terminal statuses send nothing |
+| any | `GET /api/cron/partner-statements` with the cron secret | Queues the previous UTC month once per approved partner with statement rows |
+| any | `POST /api/admin/partners/notifications/[id]/retry` for a non-failed row | `409`, no status change and no audit |
+| any | Terms broadcast with a reason under 10 characters | `400`, no rows and no audit |
+| any | Tax reminder for a verified tax form | `409`, no row and no audit |
 | any | `POST /api/admin/partners/[id]/risk` signed out | `401`, no risk change and no audit |
 | any | Partner risk action with a reason under 10 characters | `400`, no state change and no audit |
 | any | Suspend an approved partner | Status `suspended`; initial and renewal commissions skip; audit row written |
@@ -150,8 +163,8 @@ local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
 [M11-EARNINGS-STATEMENTS.md](./M11-EARNINGS-STATEMENTS.md),
 [M12-PAYOUT-REQUESTS.md](./M12-PAYOUT-REQUESTS.md),
 [M13-ADMIN-CONSOLE.md](./M13-ADMIN-CONSOLE.md), and
-[M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md) for the full checklists.
-Email delivery is not implemented yet; it is deferred to M15.
+[M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md), and [M15-EMAILS.md](./M15-EMAILS.md) for the full checklists.
+Partner email is implemented but disabled until `PARTNER_EMAILS_ENABLED` is turned on. Delivery also requires a configured Resend key and the program flag.
 
 Collection setup (safe to re-run):
 
@@ -164,10 +177,20 @@ All partner document types share the one physical `partner_program` collection a
 are separated by an `entity` field. See
 [M01-FOUNDATION.md](./M01-FOUNDATION.md#storage-layout-and-uniqueness).
 
+## Email delivery
+
+M15 adds a durable outbox, not a direct send. Application, payout, statement, terms, and
+tax events write a notification document first; `/api/cron/partner-notifications` delivers
+it later. `/api/cron/partner-statements` queues the previous UTC month on the 1st. Operators
+can inspect and retry failures at `/admin/partners/notifications`. See
+[M15-EMAILS.md](./M15-EMAILS.md) for environment variables, the Astra allow-list migration,
+cron examples, and the incident runbook.
+
+`PARTNER_PROGRAM_ENABLED`, `PARTNER_PAYOUTS_ENABLED`, and `PARTNER_EMAILS_ENABLED` remain
+off until the external gates clear.
+
 ## Next module
 
-M15 — email and notifications. The completed flow supports application decisions, payout
-updates, closed-month statements, terms changes, and tax reminders, but it does not send
-email yet. M14 now provides the risk and audit controls that make those notifications safe
-to add: a suspended partner stops earning, a risk hold stops payouts, and every manual
-change is attributable. Both feature flags remain off until the external gates clear.
+M16 — marketing and partner assets. The partner-facing program, payout, statement, and
+notification flows are complete through M15. M16 covers the partner-facing asset kit, email
+copy review, and promotional material; M17 covers end-to-end QA and launch.

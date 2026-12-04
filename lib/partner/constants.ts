@@ -14,6 +14,7 @@ export const PARTNER_COLLECTIONS = {
   payoutItems: PARTNER_COLLECTION,
   payoutGuards: PARTNER_COLLECTION,
   statements: PARTNER_COLLECTION,
+  notifications: PARTNER_COLLECTION,
   settings: PARTNER_COLLECTION,
   auditLogs: PARTNER_COLLECTION,
   codeReservations: PARTNER_COLLECTION,
@@ -31,6 +32,7 @@ export const PARTNER_ENTITIES = {
  payoutItems: 'partner_payout_item',
  payoutGuards: 'partner_payout_guard',
  statements: 'partner_statement',
+ notifications: 'partner_notification',
  settings: 'partner_settings',
  auditLogs: 'partner_audit',
  codeReservations: 'partner_code_reservation',
@@ -41,6 +43,7 @@ export type PartnerEntity = (typeof PARTNER_ENTITIES)[PartnerCollectionKey];
 
 export const PARTNER_PROGRAM_FLAG = 'PARTNER_PROGRAM_ENABLED';
 export const PARTNER_PAYOUTS_FLAG = 'PARTNER_PAYOUTS_ENABLED';
+export const PARTNER_EMAILS_FLAG = 'PARTNER_EMAILS_ENABLED';
 
 export const PARTNER_POLICY_VERSION = 'v1';
 export const PARTNER_TERMS_VERSION = 'v1';
@@ -54,6 +57,28 @@ export const PARTNER_PAYOUT_PROVIDER = 'payoneer_manual';
 export const PARTNER_PAYOUT_CADENCE = 'monthly';
 export const PARTNER_DEFAULT_CURRENCY = 'USD';
 export const PARTNER_DEFAULT_SETTINGS_ID = 'settings';
+
+export const PARTNER_NOTIFICATION_TYPES = [
+  'application.received',
+  'application.approved',
+  'application.rejected',
+  'payout.requested',
+  'payout.paid',
+  'payout.rejected',
+  'payout.failed',
+  'statement.ready',
+  'terms.updated',
+  'tax.reminder',
+] as const;
+
+export const PARTNER_NOTIFICATION_STATUSES = [
+  'queued',
+  'sending',
+  'sent',
+  'sent_unknown',
+  'failed',
+  'skipped',
+] as const;
 
 export const PARTNER_STATUSES = ['pending', 'approved', 'rejected', 'suspended'] as const;
 export const PARTNER_TYPES = ['affiliate'] as const;
@@ -76,8 +101,13 @@ export const PARTNER_AUDIT_ACTIONS = [
   'settings.update',
   'code.change',
   'payout_method.change',
+  'notification.retry',
+  'notification.terms_broadcast',
+  'notification.tax_reminder',
 ] as const;
 
 export type PartnerStatus = (typeof PARTNER_STATUSES)[number];
 export type PartnerType = (typeof PARTNER_TYPES)[number];
+export type PartnerNotificationType = (typeof PARTNER_NOTIFICATION_TYPES)[number];
+export type PartnerNotificationStatus = (typeof PARTNER_NOTIFICATION_STATUSES)[number];
 export type PartnerAuditAction = (typeof PARTNER_AUDIT_ACTIONS)[number];

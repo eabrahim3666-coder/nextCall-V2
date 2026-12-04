@@ -10,6 +10,7 @@ import {
   newId,
 } from './ids';
 import { recordPartnerAudit } from './audit';
+import { queueApplicationDecisionNotification } from './notification-store';
 import {
   buildPartnerProfileFromApplication,
   normalizeReviewReason,
@@ -331,6 +332,12 @@ export async function approvePartnerApplication(
     );
   }
 
+  await queueApplicationDecisionNotification({
+    application: updated,
+    partner,
+    approved: true,
+  });
+
   return { application: updated, partner };
 }
 
@@ -363,6 +370,12 @@ export async function rejectPartnerApplication(
       500
     );
   }
+
+  await queueApplicationDecisionNotification({
+    application: updated,
+    partner: null,
+    approved: false,
+  });
 
   return { application: updated };
 }

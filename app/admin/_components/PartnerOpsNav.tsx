@@ -8,6 +8,7 @@ const ITEMS = [
   { label: 'Applications', href: '/admin/partners/applications', exact: false },
   { label: 'Commissions', href: '/admin/partners/commissions', exact: false },
   { label: 'Payouts', href: '/admin/partners/payouts', exact: false },
+  { label: 'Emails', href: '/admin/partners/notifications', exact: false },
   { label: 'Audit', href: '/admin/partners/audit', exact: false },
   { label: 'Settings', href: '/admin/partners/settings', exact: false },
 ] as const;

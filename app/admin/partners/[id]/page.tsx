@@ -10,6 +10,7 @@ import { partnerPayoutStatusLabel } from '@/lib/partner/payouts';
 import type { PartnerStatus } from '@/lib/partner/constants';
 import type { CommissionStatus, PayoutStatus, TaxFormStatus } from '@/lib/partner/types';
 import { PartnerRiskPanel } from './_components/PartnerRiskPanel';
+import { TaxReminderPanel } from './_components/TaxReminderPanel';
 
 export const dynamic = 'force-dynamic';
 
@@ -179,6 +180,14 @@ export default async function AdminPartnerDetailPage({ params }: Params) {
         suspensionReason={partner.suspension_reason ?? null}
         reinstatedAt={partner.reinstated_at ?? null}
       />
+
+      {partner.status === 'approved' && partner.tax_form_status !== 'verified' ? (
+        <TaxReminderPanel
+          partnerId={partner.partner_id}
+          recipient={partner.email}
+          taxFormType={partner.tax_form_type ?? null}
+        />
+      ) : null}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[

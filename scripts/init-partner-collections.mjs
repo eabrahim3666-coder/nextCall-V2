@@ -10,7 +10,8 @@
  * API always allocates eight internal indexes per indexed collection and the
  * keyspace is limited to 100 indexes; twelve separate indexed collections are
  * impossible. One collection with an `entity` discriminator keeps all logical
- * document types while using nine indexes total. Application code supplies
+ * document types while using a shared index set that stays far below the cap.
+ * Application code supplies
  * deterministic string `_id`s, which Astra accepts even though the collection's
  * default id type is `uuid`.
  *
@@ -50,6 +51,10 @@ const ALLOWED_FIELDS = [
   'available_at',
   'expires_at',
   'requested_at',
+  'notification_id',
+  'event_key',
+  'next_attempt_at',
+  'sent_at',
 ];
 
 const root = process.cwd();

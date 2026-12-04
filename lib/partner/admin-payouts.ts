@@ -2,6 +2,7 @@ import 'server-only';
 
 import { withRetry } from '@/lib/astra';
 import { recordPartnerAudit } from './audit';
+import { queuePayoutStatusNotification } from './notification-store';
 import { PARTNER_ENTITIES, PARTNER_DEFAULT_CURRENCY, type PartnerAuditAction } from './constants';
 import { fetchPartnerCommissionRows } from './earnings-store';
 import { payoutGuardIdFor } from './ids';
@@ -413,7 +414,35 @@ export async function transitionPartnerPayout(input: {
 
   const updated = await findPayout(payout.payout_id);
   const updatedItems = await fetchItemsForPayouts([payout.payout_id]);
-  return { payout: updated ?? { ...payout, ...update, status: validation.targetStatus } as PartnerPayoutDoc, items: updatedItems };
+  const finalPayout =
+    updated ?? ({ ...payout, ...update, status: validation.targetStatus } as PartnerPayoutDoc);
+
+  const status = validation.targetStatus;
+  if (status === 'paid' || status === 'rejected' || status === 'failed') {
+    const notificationType =
+      status === 'paid'
+        ? 'payout.paid'
+        : status === 'rejected'
+          ? 'payout.rejected'
+          : 'payout.failed';
+    try {
+      const partner = await getPartnerById(payout.partner_id);
+      if (partner) {
+        await queuePayoutStatusNotification({
+          partner,
+          payout: finalPayout,
+          type: notificationType,
+          now: new Date(now),
+        });
+      } else {
+        console.error('Payout status notification skipped: partner not found.', payout.partner_id);
+      }
+    } catch (error) {
+      console.error('Payout status notification failed:', error);
+    }
+  }
+
+  return { payout: finalPayout, items: updatedItems };
 }
 
 export async function verifyPartnerPayoutMethod(input: {
