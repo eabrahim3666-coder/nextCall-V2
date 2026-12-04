@@ -2,6 +2,7 @@ export * from './application';
 export * from './attribution';
 export * from './commission';
 export * from './constants';
+export * from './earnings';
 export * from './ids';
 export * from './ledger';
 export * from './money';

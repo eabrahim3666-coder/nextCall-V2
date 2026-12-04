@@ -1,8 +1,8 @@
 # NextCall Partner Program
 
-> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete. External payout/legal gates are still pending.
+> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete. External payout/legal gates are still pending.
 > **Branch:** `feature/partner-program-v1`
-> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; admin review at `/admin/partners/applications`. Terms are still draft.
+> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; admin review at `/admin/partners/applications`. Terms are still draft.
 
 ## Canonical documents
 
@@ -23,6 +23,7 @@
 | [M08-SIGNUP-ATTRIBUTION.md](./M08-SIGNUP-ATTRIBUTION.md) | Signup attribution, first-touch, 90-day window, existing/self blocks, bonus conflict |
 | [M09-CHECKOUT-COMMISSION.md](./M09-CHECKOUT-COMMISSION.md) | Checkout partner identity, subscription link, immutable commission snapshot, fee correction |
 | [M10-COMMISSION-LEDGER.md](./M10-COMMISSION-LEDGER.md) | 30-day hold release, refund/chargeback reversal, negative carry-forward |
+| [M11-EARNINGS-STATEMENTS.md](./M11-EARNINGS-STATEMENTS.md) | Partner-safe totals, transaction ledger, CSV export, closed UTC monthly statements |
 
 ## M00 exit criteria
 
@@ -55,14 +56,15 @@ The feature flags are off by default and are not changed by this module.
 | M08 | Signup attribution | ✅ complete |
 | M09 | Checkout and commission | ✅ complete |
 | M10 | Commission ledger, holds, and refunds | ✅ complete |
-| M11–M17 | Statements through QA/launch | not started |
+| M11 | Earnings, ledger, CSV, and monthly statements | ✅ complete |
+| M12–M17 | Payout requests through QA/launch | not started |
 
 ## Quick verification
 
 ```bash
-node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts
+node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts
 node node_modules/typescript/bin/tsc --noEmit
-node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts --max-warnings=0
+node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts --max-warnings=0
 node node_modules/next/dist/bin/next build
 ```
 
@@ -94,6 +96,14 @@ Route checks:
 | any | Paddle `transaction.updated` with a missing fee | Corrects only the `fee_pending` snapshot; never duplicates |
 | any | Paddle `adjustment.created` / `adjustment.updated` approved refund | One `partner_commission_reversal`; proportional or full reversal; replay is a no-op |
 | any | `GET /api/cron/release-partner-commissions` with valid `CRON_SECRET` | Releases only known-fee commissions past `available_at`; no-op when the program flag is off; unauthorized returns `401` |
+| any | `/partner/earnings` signed out | `307` to Clerk sign-in with `/partner/earnings` return URL |
+| off | `/partner/earnings` signed in | Paused state, no earnings |
+| on | `/partner/earnings` as pending/rejected applicant | Redirect to `/partner` |
+| on | `/partner/earnings` as approved partner | Pending, available, reversed, paid, customer-payment totals plus ledger and closed statements |
+| on | `/partner/earnings/statements/YYYY-MM` as approved partner | Closed-month statement; `404` for the current or an unknown month |
+| on | `GET /api/partner/earnings/export` as approved partner | `200` CSV with no tax, Paddle fee, or customer PII |
+| on | `GET /api/partner/earnings/export?period=YYYY-MM` | Closed-month CSV; `400` for a malformed period and `404` for an open/unknown month |
+| any | `GET /api/partner/earnings/export` signed out | `307`/`401`, no CSV |
 
 The signed-in submit, approve/reject, payout-email, and dashboard smoke tests need the
 local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
@@ -102,8 +112,9 @@ local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
 [M06-PARTNER-DASHBOARD.md](./M06-PARTNER-DASHBOARD.md),
 [M07-REFERRAL-LINKS.md](./M07-REFERRAL-LINKS.md),
 [M08-SIGNUP-ATTRIBUTION.md](./M08-SIGNUP-ATTRIBUTION.md),
-[M09-CHECKOUT-COMMISSION.md](./M09-CHECKOUT-COMMISSION.md), and
-[M10-COMMISSION-LEDGER.md](./M10-COMMISSION-LEDGER.md) for the full checklists.
+[M09-CHECKOUT-COMMISSION.md](./M09-CHECKOUT-COMMISSION.md),
+[M10-COMMISSION-LEDGER.md](./M10-COMMISSION-LEDGER.md), and
+[M11-EARNINGS-STATEMENTS.md](./M11-EARNINGS-STATEMENTS.md) for the full checklists.
 Email delivery is not implemented yet; it is deferred to M15.
 
 Collection setup (safe to re-run):
@@ -119,6 +130,7 @@ are separated by an `entity` field. See
 
 ## Next module
 
-M11 — earnings and statements. Add partner-safe totals, a transaction ledger,
-CSV export, and the monthly statement. M10 makes released commissions correct;
-M12 will add payout requests and allocation against the payable balance.
+M12 — payout requests and allocation. Add partner requests against the payable
+balance, admin review, allocation of available commissions, rejected-request
+handling, and the negative carry-forward guard. M11 now exposes the immutable
+ledger and closed-month statements without Paddle fee or tax detail.

@@ -222,6 +222,13 @@ function EarningsSummary({
         Commission is based on eligible revenue after refunds. Tax and processing fees are not
         shown in this view.
       </p>
+      <Link
+        href="/partner/earnings"
+        className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-zinc-300 transition-colors hover:text-white"
+      >
+        Earnings & statements
+        <ArrowRight className="size-3.5" aria-hidden />
+      </Link>
     </section>
   );
 }
