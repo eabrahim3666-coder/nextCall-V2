@@ -169,6 +169,24 @@ export default async function AdminPartnerApplicationDetailPage({ params }: Para
           />
 
           {partner && application.status === 'approved' ? (
+            <Link
+              href={`/admin/partners/${encodeURIComponent(partner.partner_id)}`}
+              className="block rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] p-5 transition-colors hover:bg-emerald-500/[0.1]"
+            >
+              <p className="text-[10px] uppercase tracking-wider text-emerald-300/80">
+                Approved partner
+              </p>
+              <p className="mt-1 text-sm font-semibold text-white">
+                Open partner record →
+              </p>
+              <p className="mt-1 text-[11px] leading-relaxed text-emerald-100/60">
+                View immutable commission snapshots, payout history, and the current
+                payout destination state.
+              </p>
+            </Link>
+          ) : null}
+
+          {partner && application.status === 'approved' ? (
             <PartnerPayoutMethodPanel
               partnerId={partner.partner_id}
               payoutEmail={partner.payout_email}

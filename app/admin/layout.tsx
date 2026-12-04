@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { conversationsCollection } from "@/lib/astra";
 import { countPendingPartnerApplications } from "@/lib/partner/admin-applications";
+import { PartnerOpsNav } from "./_components/PartnerOpsNav";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
     const { userId } = await auth();
@@ -36,17 +37,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                 </div>
 
                 <div className="flex items-center gap-4">
-                    <Link href="/admin/partners/applications" className="relative inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 px-3 py-1.5 text-xs font-medium hover:bg-emerald-500/20 transition-colors">
- Partner applications
- {pendingApplications > 0 && (
- <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 border border-[#0a0a0a] text-black text-[9px] font-bold flex items-center justify-center">
- {pendingApplications > 99 ? "99+" : pendingApplications}
- </span>
- )}
- </Link>
- <Link href="/admin/partners/payouts" className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-300 px-3 py-1.5 text-xs font-medium hover:bg-sky-500/20 transition-colors">
- Partner payouts
- </Link>
+                    <Link href="/admin/partners" className="relative inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 px-3 py-1.5 text-xs font-medium hover:bg-emerald-500/20 transition-colors">
+                        Partner ops
+                        {pendingApplications > 0 && (
+                            <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 border border-[#0a0a0a] text-black text-[9px] font-bold flex items-center justify-center">
+                                {pendingApplications > 99 ? "99+" : pendingApplications}
+                            </span>
+                        )}
+                    </Link>
  <Link href="/admin/chat" className="relative inline-flex items-center gap-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 px-3 py-1.5 text-xs font-medium hover:bg-indigo-500/20 transition-colors">
                         <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
                         Support Chat
@@ -64,6 +62,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                     </span>
                 </div>
             </nav>
+
+            <PartnerOpsNav pendingApplications={pendingApplications} />
 
             <main className="p-6 min-h-[calc(100vh-56px)]">
                 {children}

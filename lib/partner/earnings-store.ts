@@ -47,17 +47,22 @@ export async function fetchPartnerCommissionRows(
         .toArray()
     )) as PartnerCommissionDoc[];
 
-    let added = 0;
+    let duplicateSeen = false;
     for (const row of rows) {
       const id = String(row._id ?? row.commission_id ?? '');
-      if (id && !byId.has(id)) {
+      if (!id) continue;
+      if (byId.has(id)) {
+        duplicateSeen = true;
+      } else {
         byId.set(id, row);
-        added += 1;
       }
     }
-    if (rows.length < PAGE_SIZE || added === 0) break;
+    if (duplicateSeen) {
+      throw new Error('Partner commission scan returned duplicate rows; refusing incomplete totals');
+    }
+    if (rows.length < PAGE_SIZE) break;
     if (page === MAX_PAGES - 1) {
-      console.warn('Partner earnings commission scan hit the page cap');
+      throw new Error('Partner commission scan hit the page cap; refusing incomplete totals');
     }
   }
   return [...byId.values()];
@@ -75,17 +80,22 @@ export async function fetchPartnerPayoutRows(partnerId: string): Promise<Partner
         .toArray()
     )) as PartnerPayoutDoc[];
 
-    let added = 0;
+    let duplicateSeen = false;
     for (const row of rows) {
       const id = String(row._id ?? row.payout_id ?? '');
-      if (id && !byId.has(id)) {
+      if (!id) continue;
+      if (byId.has(id)) {
+        duplicateSeen = true;
+      } else {
         byId.set(id, row);
-        added += 1;
       }
     }
-    if (rows.length < PAGE_SIZE || added === 0) break;
+    if (duplicateSeen) {
+      throw new Error('Partner payout scan returned duplicate rows; refusing incomplete totals');
+    }
+    if (rows.length < PAGE_SIZE) break;
     if (page === MAX_PAGES - 1) {
-      console.warn('Partner earnings payout scan hit the page cap');
+      throw new Error('Partner payout scan hit the page cap; refusing incomplete totals');
     }
   }
   return [...byId.values()];
@@ -112,6 +122,9 @@ export async function fetchPartnerPayoutItems(
         )
         .toArray()
     )) as PartnerPayoutItemDoc[];
+    if (rows.length >= 5000) {
+      throw new Error('Partner payout-item scan hit the page cap; refusing incomplete totals');
+    }
     for (const row of rows) {
       const id = String(row._id ?? row.payout_item_id ?? '');
       if (id) byId.set(id, row);
