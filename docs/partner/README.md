@@ -1,8 +1,8 @@
 # NextCall Partner Program
 
-> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete. External payout/legal gates are still pending.
+> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete. External payout/legal gates are still pending.
 > **Branch:** `feature/partner-program-v1`
-> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; approved partner dashboard at `/partner`; admin review at `/admin/partners/applications`. Terms are still draft.
+> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; admin review at `/admin/partners/applications`. Terms are still draft.
 
 ## Canonical documents
 
@@ -18,6 +18,7 @@
 | [M03-APPLICATION.md](./M03-APPLICATION.md) | Clerk-authenticated application, validation, duplicates, terms acceptance |
 | [M04-ADMIN-REVIEW.md](./M04-ADMIN-REVIEW.md) | Protected admin queue, approve/reject, partner creation, audit |
 | [M05-PARTNER-ACCESS.md](./M05-PARTNER-ACCESS.md) | Partner gate, status states, read-only profile, Payoneer email, audit |
+| [M06-PARTNER-DASHBOARD.md](./M06-PARTNER-DASHBOARD.md) | Approved-partner overview, referral/earnings metrics, next-payout placeholder |
 
 ## M00 exit criteria
 
@@ -45,15 +46,15 @@ The feature flags are off by default and are not changed by this module.
 | M03 | Application and terms acceptance | ✅ complete |
 | M04 | Admin approval and audit | ✅ complete |
 | M05 | Partner access and profile | ✅ complete |
-| M06 | Partner dashboard | next |
+| M06 | Partner dashboard | ✅ complete |
 | M07–M17 | Links through QA/launch | not started |
 
 ## Quick verification
 
 ```bash
-node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts
+node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts
 node node_modules/typescript/bin/tsc --noEmit
-node node_modules/eslint/bin/eslint.js app/partners app/partner app/admin/partners app/api/partner app/api/admin/partners components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts --max-warnings=0
+node node_modules/eslint/bin/eslint.js app/partners app/partner app/admin/partners app/api/partner app/api/admin/partners components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts --max-warnings=0
 node node_modules/next/dist/bin/next build
 ```
 
@@ -67,7 +68,7 @@ Route checks:
 | any | `/partner` signed out | `307` to Clerk sign-in with `/partner` return URL |
 | off | `/partner` signed in | Paused state, no partner data |
 | on | `/partner` as pending/rejected applicant | Status state with reference and support link |
-| on | `/partner` as approved partner | Overview with code, profile, payout verification |
+| on | `/partner` as approved partner | Dashboard with clicks, referrals, earnings, recent activity, and next payout |
 | on | `/partner/settings` as non-approved user | Redirect to `/partner` |
 | any | `/admin/partners/applications` signed out | `307` to Clerk sign-in, no queue data |
 | any | `/admin/partners/applications` as admin | Queue with search, status filter, and counts |
@@ -75,11 +76,12 @@ Route checks:
 | on | `POST /api/partner/payout-method` as approved partner | `200` and masked audit, or `400` for invalid email |
 | any | `POST /api/admin/partners/applications/[id]` signed out | Redirect/`401`, no mutation |
 
-The signed-in submit, approve/reject, and payout-email smoke tests need the local Astra
-database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
-[M04-ADMIN-REVIEW.md](./M04-ADMIN-REVIEW.md), and
-[M05-PARTNER-ACCESS.md](./M05-PARTNER-ACCESS.md) for the full checklists. Email delivery
-is not implemented yet; it is deferred to M15.
+The signed-in submit, approve/reject, payout-email, and dashboard smoke tests need the
+local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
+[M04-ADMIN-REVIEW.md](./M04-ADMIN-REVIEW.md),
+[M05-PARTNER-ACCESS.md](./M05-PARTNER-ACCESS.md), and
+[M06-PARTNER-DASHBOARD.md](./M06-PARTNER-DASHBOARD.md) for the full checklists. Email
+delivery is not implemented yet; it is deferred to M15.
 
 Collection setup (safe to re-run):
 
@@ -94,6 +96,6 @@ are separated by an `entity` field. See
 
 ## Next module
 
-M06 — partner dashboard. Build the approved-partner overview metrics, referral summary,
-recent activity, and next-payout placeholder on top of the M05 access gate. Keep customer
-identity hidden and show only business-level data allowed by the visibility rules.
+M07 — referral links and click tracking. Add partner-code link creation, `/r/[code]`
+click capture, and the click records that feed the M06 dashboard counts. Keep tracking
+privacy-safe and do not expose customer identity.

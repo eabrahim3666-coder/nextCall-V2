@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Partner Dashboard — NextCall',
-  description: 'Manage your NextCall partner profile and payout details.',
+  description: 'Review your NextCall referral activity, commission earnings, and payout details.',
   robots: { index: false, follow: false },
 };
 
