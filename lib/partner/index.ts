@@ -1,5 +1,6 @@
 export * from './application';
 export * from './attribution';
+export * from './commission';
 export * from './constants';
 export * from './ids';
 export * from './money';

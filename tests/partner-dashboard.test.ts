@@ -11,6 +11,7 @@ import type { PartnerCommissionDoc, PartnerPayoutDoc } from '../lib/partner/type
 function commission(overrides: Partial<PartnerCommissionDoc> = {}): PartnerCommissionDoc {
   return {
     _id: 'pcomm:txn_1',
+    entity: 'partner_commission',
     commission_id: 'pcomm:txn_1',
     partner_id: 'partner:1',
     business_id: 'user_1',

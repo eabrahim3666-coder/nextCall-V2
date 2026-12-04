@@ -1,11 +1,33 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
+import { getActivePartnerAttribution } from '@/lib/partner/attribution-store';
+import { getPartnerByCode } from '@/lib/partner/store';
 
 export async function POST(request: Request) {
   try {
     const { userId } = await auth();
     if (!userId) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    // Resolve the partner server-side from the stored first-touch attribution.
+    // Client-supplied query values are never trusted for commission identity.
+    let partnerFields: { partner_id: string; partner_code: string } | null = null;
+    try {
+      const attribution = await getActivePartnerAttribution(userId);
+      if (attribution) {
+        const partner = await getPartnerByCode(attribution.code);
+        if (partner && partner.partner_id === attribution.partner_id) {
+          partnerFields = {
+            partner_id: partner.partner_id,
+            partner_code: partner.code,
+          };
+        }
+      }
+    } catch (error) {
+      // A lookup failure must not block checkout; the payment is still valid.
+      // It is logged so a missing commission can be reconciled manually.
+      console.error('Partner attribution lookup failed during checkout:', error);
     }
 
     const body = await request.json();
@@ -40,7 +62,8 @@ export async function POST(request: Request) {
           clerk_user_id: userId, // Security Fix: Use the secure server-side userId, not the client value
           business_name: body.business_name || "New Business",
           plan: body.plan,
-          ...(body.ref ? { ref: body.ref } : {})
+          ...(body.ref ? { ref: body.ref } : {}),
+          ...(partnerFields ?? {})
         }
       })
     });

@@ -126,6 +126,7 @@ export type PartnerAttributionDoc = {
 
 export type PartnerSubscriptionDoc = {
   _id: string;
+  entity: 'partner_subscription';
   subscription_id: string;
   partner_id: string;
   business_id: string;
@@ -136,6 +137,7 @@ export type PartnerSubscriptionDoc = {
 
 export type PartnerCommissionDoc = {
   _id: string;
+  entity: 'partner_commission';
   commission_id: string;
   partner_id: string;
   business_id: string;

@@ -5,6 +5,11 @@ import { hasValidSecret, escapeHtml } from '@/lib/security';
 import { sendTelegramMessage } from '@/lib/telegram';
 import { TRIAL_DURATION_MS } from '@/lib/business';
 import { getActivePartnerAttribution } from '@/lib/partner/attribution-store';
+import {
+  correctPartnerCommissionFromPaddle,
+  linkPartnerSubscriptionFromPaddle,
+  recordPartnerCommissionFromPaddle,
+} from '@/lib/partner/commission-store';
 import { provisionTelnyxNumber, isProvisioned } from '@/lib/telnyx-provision';
 
 type PaddleEventData = {
@@ -20,7 +25,18 @@ type PaddleEventData = {
     service_area?: string;
     ref?: string | null;
     plan?: string;
+    partner_id?: string;
+    partner_code?: string;
+    purpose?: string;
+    minutes_added?: string | number;
   };
+  totals?: {
+    total?: string | number | null;
+    tax?: string | number | null;
+    fee?: string | number | null;
+  };
+  currency_code?: string;
+  billed_at?: string;
 };
 
 function generateReferralCode(businessName: string) {
@@ -282,6 +298,20 @@ export async function POST(request: Request) {
     } else if (eventName === 'subscription.created' || eventName === 'subscription.activated' || eventName === 'transaction.completed') {
       try {
         await activateBusinessFromPaddleData(payload.data);
+
+        if (eventName === 'transaction.completed') {
+          const commission = await recordPartnerCommissionFromPaddle(payload.data);
+          if (commission.status === 'skipped' && commission.reason !== 'excluded_purpose' && commission.reason !== 'excluded_plan' && commission.reason !== 'missing_subscription') {
+            await sendTelegramMessage(
+              `⚠️ <b>Partner commission not created</b>\n` +
+              `<b>Event:</b> ${escapeHtml(eventId)}\n` +
+              `<b>Reason:</b> ${escapeHtml(commission.reason)}\n` +
+              `Review the partner attribution and transaction manually.`
+            );
+          }
+        } else {
+          await linkPartnerSubscriptionFromPaddle(payload.data);
+        }
       } catch (error) {
         console.error("Error during automated onboarding:", error);
         await sendTelegramMessage(
@@ -345,6 +375,21 @@ export async function POST(request: Request) {
         );
         await webhookEventsCollection.deleteOne({ _id: eventKey });
         return NextResponse.json({ error: "Subscription update failed; retry pending" }, { status: 500 });
+      }
+    }
+
+    if (eventName === 'transaction.updated') {
+      try {
+        await correctPartnerCommissionFromPaddle(payload.data);
+      } catch (error) {
+        console.error("Error correcting partner commission:", error);
+        await sendTelegramMessage(
+          `🚨 <b>Paddle commission correction failed</b>\n` +
+          `<b>Event:</b> ${escapeHtml(eventId)}\n` +
+          `<b>Error:</b> ${escapeHtml(error instanceof Error ? error.message : String(error)).slice(0, 300)}`
+        );
+        await webhookEventsCollection.deleteOne({ _id: eventKey });
+        return NextResponse.json({ error: "Commission correction failed; retry pending" }, { status: 500 });
       }
     }
 

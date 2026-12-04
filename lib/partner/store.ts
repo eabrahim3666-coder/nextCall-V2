@@ -93,6 +93,17 @@ export async function releasePartnerCode(code: string, partnerId: string): Promi
   );
 }
 
+export async function getPartnerById(partnerId: string): Promise<PartnerDoc | null> {
+  const id = partnerId.trim();
+  if (!id) throw new Error('Partner id is required');
+  return (await withRetry(() =>
+    getPartnerCollection('partners').findOne({
+      _id: id,
+      entity: PARTNER_ENTITIES.partners,
+    })
+  )) as PartnerDoc | null;
+}
+
 export async function getPartnerByClerkUserId(clerkUserId: string): Promise<PartnerDoc | null> {
   return (await withRetry(() =>
     getPartnerCollection('partners').findOne({

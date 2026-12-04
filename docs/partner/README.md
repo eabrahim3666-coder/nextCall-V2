@@ -1,6 +1,6 @@
 # NextCall Partner Program
 
-> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete. External payout/legal gates are still pending.
+> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete. External payout/legal gates are still pending.
 > **Branch:** `feature/partner-program-v1`
 > **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; admin review at `/admin/partners/applications`. Terms are still draft.
 
@@ -21,6 +21,7 @@
 | [M06-PARTNER-DASHBOARD.md](./M06-PARTNER-DASHBOARD.md) | Approved-partner overview, referral/earnings metrics, next-payout placeholder |
 | [M07-REFERRAL-LINKS.md](./M07-REFERRAL-LINKS.md) | Public `/r/[code]`, signed first-touch cookie, click capture, UTM safety |
 | [M08-SIGNUP-ATTRIBUTION.md](./M08-SIGNUP-ATTRIBUTION.md) | Signup attribution, first-touch, 90-day window, existing/self blocks, bonus conflict |
+| [M09-CHECKOUT-COMMISSION.md](./M09-CHECKOUT-COMMISSION.md) | Checkout partner identity, subscription link, immutable commission snapshot, fee correction |
 
 ## M00 exit criteria
 
@@ -51,14 +52,15 @@ The feature flags are off by default and are not changed by this module.
 | M06 | Partner dashboard | ✅ complete |
 | M07 | Referral links and click capture | ✅ complete |
 | M08 | Signup attribution | ✅ complete |
-| M09–M17 | Commission through QA/launch | not started |
+| M09 | Checkout and commission | ✅ complete |
+| M10–M17 | Ledger through QA/launch | not started |
 
 ## Quick verification
 
 ```bash
-node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts
+node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts
 node node_modules/typescript/bin/tsc --noEmit
-node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/api/business/onboard app/api/webhooks/paddle components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts --max-warnings=0
+node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts --max-warnings=0
 node node_modules/next/dist/bin/next build
 ```
 
@@ -85,14 +87,18 @@ Route checks:
 | any | `POST /api/partner/payout-method` signed out | `307`/`401`, no write |
 | on | `POST /api/partner/payout-method` as approved partner | `200` and masked audit, or `400` for invalid email |
 | any | `POST /api/admin/partners/applications/[id]` signed out | Redirect/`401`, no mutation |
+| any | Paddle `subscription.created` / `subscription.activated` | One `partner_subscription` link; no commission |
+| any | Paddle `transaction.completed` for a subscription | One deterministic commission; `fee_pending` when the Paddle fee is absent |
+| any | Paddle `transaction.updated` with a missing fee | Corrects only the `fee_pending` snapshot; never duplicates |
 
 The signed-in submit, approve/reject, payout-email, and dashboard smoke tests need the
 local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
 [M04-ADMIN-REVIEW.md](./M04-ADMIN-REVIEW.md),
 [M05-PARTNER-ACCESS.md](./M05-PARTNER-ACCESS.md),
 [M06-PARTNER-DASHBOARD.md](./M06-PARTNER-DASHBOARD.md),
-[M07-REFERRAL-LINKS.md](./M07-REFERRAL-LINKS.md), and
-[M08-SIGNUP-ATTRIBUTION.md](./M08-SIGNUP-ATTRIBUTION.md) for the full checklists.
+[M07-REFERRAL-LINKS.md](./M07-REFERRAL-LINKS.md),
+[M08-SIGNUP-ATTRIBUTION.md](./M08-SIGNUP-ATTRIBUTION.md), and
+[M09-CHECKOUT-COMMISSION.md](./M09-CHECKOUT-COMMISSION.md) for the full checklists.
 Email delivery is not implemented yet; it is deferred to M15.
 
 Collection setup (safe to re-run):
@@ -108,7 +114,6 @@ are separated by an `entity` field. See
 
 ## Next module
 
-M09 — checkout and commission. Consume Paddle `transaction.completed`, resolve
-the attributed partner and subscription, snapshot the rate and fee, and create at
-most one immutable pending commission per transaction. M08 intentionally does not
-create commissions.
+M10 — commission ledger and payout eligibility. Add the immutable ledgers,
+reversal handling, hold release, and payout allocation rules on top of the M09
+commission snapshot. M09 deliberately does not make balances withdrawable.
