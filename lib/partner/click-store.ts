@@ -30,6 +30,17 @@ function optionalHash(value: string | null | undefined): string | undefined {
   return value && HASH_PATTERN.test(value) ? value : undefined;
 }
 
+export async function getPartnerClickById(clickId: string): Promise<PartnerClickDoc | null> {
+  const id = clickId.trim();
+  if (!id.startsWith('pclick:') || id.length > 160) return null;
+  return (await withRetry(() =>
+    getPartnerCollection('clicks').findOne({
+      _id: id,
+      entity: PARTNER_ENTITIES.clicks,
+    })
+  )) as PartnerClickDoc | null;
+}
+
 export async function recordPartnerClick(input: PartnerClickInput): Promise<PartnerClickDoc> {
   const clickId = newClickId();
   const path = input.path.trim();

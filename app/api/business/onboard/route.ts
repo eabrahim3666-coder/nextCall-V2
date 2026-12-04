@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import { businessesCollection } from "@/lib/astra";
+import { claimPartnerSignupAttribution } from "@/lib/partner/attribution-store";
+import { PARTNER_REFERRAL_COOKIE_NAME } from "@/lib/partner/referral";
 
 function generateReferralCode(businessName: string) {
     const prefix = (businessName || "BIZ").replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 4);
@@ -62,6 +64,21 @@ export async function POST(req: NextRequest) {
                 { business_id: userId },
                 { $set: { referral_code: code } }
             );
+        }
+
+        // Attribution is resolved only after the business write succeeds. A
+        // partner link must never block or roll back the customer's signup.
+        try {
+            const outcome = await claimPartnerSignupAttribution({
+                businessId: userId,
+                cookieToken: req.cookies.get(PARTNER_REFERRAL_COOKIE_NAME)?.value,
+                existingBusiness: existing,
+            });
+            if (outcome.status === "attributed") {
+                console.log(`Partner attribution recorded for ${userId}`);
+            }
+        } catch (error) {
+            console.error("Partner signup attribution failed:", error);
         }
 
         return NextResponse.json({ success: true });

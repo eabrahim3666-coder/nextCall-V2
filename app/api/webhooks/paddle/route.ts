@@ -4,6 +4,7 @@ import { businessesCollection, webhookEventsCollection } from '@/lib/astra';
 import { hasValidSecret, escapeHtml } from '@/lib/security';
 import { sendTelegramMessage } from '@/lib/telegram';
 import { TRIAL_DURATION_MS } from '@/lib/business';
+import { getActivePartnerAttribution } from '@/lib/partner/attribution-store';
 import { provisionTelnyxNumber, isProvisioned } from '@/lib/telnyx-provision';
 
 type PaddleEventData = {
@@ -157,25 +158,40 @@ async function activateBusinessFromPaddleData(data: PaddleEventData) {
   // transaction.completed) both reading "no referral_applied_at" would
   // otherwise double-credit, and a mid-activation retry would re-credit.
   if (refCode && planType !== 'trial') {
-    const referrer = await businessesCollection.findOne({ referral_code: refCode });
-    // Self-referral guard: a buyer must not credit their own account.
-    if (referrer && referrer.business_id !== clerkId) {
-      const claim = await businessesCollection.updateOne(
-        { business_id: clerkId, referral_applied_at: { $exists: false } },
-        { $set: { referral_applied_at: new Date().toISOString() } }
-      );
-      if (claim && (claim as { matchedCount?: number }).matchedCount === 1) {
-        const referralBonus = planType === 'premium' ? 70 : 40;
-        await businessesCollection.updateOne(
-          { _id: referrer._id },
-          {
-            $inc: { minutes_limit: referralBonus, bonus_minutes: referralBonus },
-            $set: { updated_at: new Date().toISOString() }
-          }
+    // A partner attribution and a customer referral bonus are mutually
+    // exclusive, and the partner wins. If the lookup fails, fail closed and
+    // skip the bonus rather than risk paying both programs.
+    let partnerAttributed = false;
+    try {
+      partnerAttributed = Boolean(await getActivePartnerAttribution(clerkId));
+    } catch (error) {
+      console.error('Partner attribution conflict lookup failed:', error);
+      partnerAttributed = true;
+    }
+
+    if (partnerAttributed) {
+      console.log(`Referral bonus skipped for ${clerkId} — partner attribution wins.`);
+    } else {
+      const referrer = await businessesCollection.findOne({ referral_code: refCode });
+      // Self-referral guard: a buyer must not credit their own account.
+      if (referrer && referrer.business_id !== clerkId) {
+        const claim = await businessesCollection.updateOne(
+          { business_id: clerkId, referral_applied_at: { $exists: false } },
+          { $set: { referral_applied_at: new Date().toISOString() } }
         );
-        console.log(`${referrer.business_name} earned ${referralBonus} bonus minutes from ${planType} referral!`);
-      } else {
-        console.log(`Referral bonus skipped for ${clerkId} — already claimed by a concurrent activation.`);
+        if (claim && (claim as { matchedCount?: number }).matchedCount === 1) {
+          const referralBonus = planType === 'premium' ? 70 : 40;
+          await businessesCollection.updateOne(
+            { _id: referrer._id },
+            {
+              $inc: { minutes_limit: referralBonus, bonus_minutes: referralBonus },
+              $set: { updated_at: new Date().toISOString() }
+            }
+          );
+          console.log(`${referrer.business_name} earned ${referralBonus} bonus minutes from ${planType} referral!`);
+        } else {
+          console.log(`Referral bonus skipped for ${clerkId} — already claimed by a concurrent activation.`);
+        }
       }
     }
   }

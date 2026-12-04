@@ -110,6 +110,7 @@ export type PartnerClickDoc = {
 
 export type PartnerAttributionDoc = {
   _id: string;
+  entity: 'partner_attribution';
   attribution_id: string;
   business_id: string;
   partner_id: string;

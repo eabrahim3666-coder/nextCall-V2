@@ -1,6 +1,6 @@
 # NextCall Partner Program
 
-> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete. External payout/legal gates are still pending.
+> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete. External payout/legal gates are still pending.
 > **Branch:** `feature/partner-program-v1`
 > **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; admin review at `/admin/partners/applications`. Terms are still draft.
 
@@ -20,6 +20,7 @@
 | [M05-PARTNER-ACCESS.md](./M05-PARTNER-ACCESS.md) | Partner gate, status states, read-only profile, Payoneer email, audit |
 | [M06-PARTNER-DASHBOARD.md](./M06-PARTNER-DASHBOARD.md) | Approved-partner overview, referral/earnings metrics, next-payout placeholder |
 | [M07-REFERRAL-LINKS.md](./M07-REFERRAL-LINKS.md) | Public `/r/[code]`, signed first-touch cookie, click capture, UTM safety |
+| [M08-SIGNUP-ATTRIBUTION.md](./M08-SIGNUP-ATTRIBUTION.md) | Signup attribution, first-touch, 90-day window, existing/self blocks, bonus conflict |
 
 ## M00 exit criteria
 
@@ -49,14 +50,15 @@ The feature flags are off by default and are not changed by this module.
 | M05 | Partner access and profile | ✅ complete |
 | M06 | Partner dashboard | ✅ complete |
 | M07 | Referral links and click capture | ✅ complete |
-| M08–M17 | Attribution through QA/launch | not started |
+| M08 | Signup attribution | ✅ complete |
+| M09–M17 | Commission through QA/launch | not started |
 
 ## Quick verification
 
 ```bash
-node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts
+node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts
 node node_modules/typescript/bin/tsc --noEmit
-node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts --max-warnings=0
+node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/api/business/onboard app/api/webhooks/paddle components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts --max-warnings=0
 node node_modules/next/dist/bin/next build
 ```
 
@@ -70,6 +72,9 @@ Route checks:
 | on | `/r/CODE` valid approved code | `302 /?ref=CODE` plus allowlisted UTM; click row and first-touch cookie |
 | any | `/r/CODE` invalid or unknown code | `302 /`; no click and no cookie |
 | off | `/r/CODE` valid code | `302 /`; no click and no cookie |
+| on | `POST /api/business/onboard` with a valid first-touch cookie | `200`; one active `partner_attribution`; no commission |
+| on | `POST /api/business/onboard` with missing/expired/invalid cookie | `200`; no attribution |
+| on | `POST /api/business/onboard` for a self or existing customer | `200`; no attribution |
 | any | `/partner` signed out | `307` to Clerk sign-in with `/partner` return URL |
 | off | `/partner` signed in | Paused state, no partner data |
 | on | `/partner` as pending/rejected applicant | Status state with reference and support link |
@@ -85,9 +90,10 @@ The signed-in submit, approve/reject, payout-email, and dashboard smoke tests ne
 local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
 [M04-ADMIN-REVIEW.md](./M04-ADMIN-REVIEW.md),
 [M05-PARTNER-ACCESS.md](./M05-PARTNER-ACCESS.md),
-[M06-PARTNER-DASHBOARD.md](./M06-PARTNER-DASHBOARD.md), and
-[M07-REFERRAL-LINKS.md](./M07-REFERRAL-LINKS.md) for the full checklists. Email
-delivery is not implemented yet; it is deferred to M15.
+[M06-PARTNER-DASHBOARD.md](./M06-PARTNER-DASHBOARD.md),
+[M07-REFERRAL-LINKS.md](./M07-REFERRAL-LINKS.md), and
+[M08-SIGNUP-ATTRIBUTION.md](./M08-SIGNUP-ATTRIBUTION.md) for the full checklists.
+Email delivery is not implemented yet; it is deferred to M15.
 
 Collection setup (safe to re-run):
 
@@ -102,6 +108,7 @@ are separated by an `entity` field. See
 
 ## Next module
 
-M08 — first-touch attribution. Read and verify the signed referral cookie at
-business signup, resolve it to a click and an eligible approved partner, and write
-the attribution record. Do not create commissions yet; that is M09.
+M09 — checkout and commission. Consume Paddle `transaction.completed`, resolve
+the attributed partner and subscription, snapshot the rate and fee, and create at
+most one immutable pending commission per transaction. M08 intentionally does not
+create commissions.
