@@ -248,6 +248,9 @@ export function PartnerDashboard({
   const verification = payoutVerificationState(partner.payout_method_verified_at);
   const openPayout = data.payouts?.openPayout ?? null;
   const availableCents = data.commissions?.availableCents ?? null;
+  const payableCents = data.payoutBalance?.payableCents ?? null;
+  const reservedCents = data.payoutBalance?.reservedCents ?? 0;
+  const negativeCarryCents = data.payoutBalance?.negativeCarryCents ?? 0;
   const minPayoutCents = partner.min_payout_cents;
   const referralLink = referralLinkFor(partner.code);
 
@@ -265,12 +268,14 @@ export function PartnerDashboard({
     payoutAmount = formatMoney(openPayout.amountCents, payoutCurrency);
     payoutDetail = `Requested ${formatDate(openPayout.requestedAt)}. Payouts are reviewed before payment.`;
   } else {
-    payoutHeadline = 'Available now';
-    payoutAmount = formatMoney(availableCents, commissionCurrency);
+    payoutHeadline = 'Payable now';
+    payoutAmount = formatMoney(payableCents, commissionCurrency);
     payoutDetail =
-      availableCents !== null && availableCents < minPayoutCents
-        ? `Below the ${formatMoney(minPayoutCents, commissionCurrency)} minimum payout.`
-        : `Minimum ${formatMoney(minPayoutCents, commissionCurrency)} · paid manually through Payoneer.`;
+      negativeCarryCents > 0
+        ? `Future commission offsets a ${formatMoney(negativeCarryCents, commissionCurrency)} reversal before it becomes payable.`
+        : payableCents !== null && payableCents < minPayoutCents
+          ? `Below the ${formatMoney(minPayoutCents, commissionCurrency)} minimum payout.`
+          : `Minimum ${formatMoney(minPayoutCents, commissionCurrency)} · paid manually through Payoneer.`;
   }
 
   return (
@@ -421,6 +426,9 @@ export function PartnerDashboard({
           <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">{payoutDetail}</p>
 
           <dl className="mt-5 border-t border-white/[0.06] pt-3">
+            {reservedCents > 0 ? (
+              <PayoutRow label="Reserved" value={formatMoney(reservedCents, commissionCurrency)} />
+            ) : null}
             <PayoutRow
               label="Paid to date"
               value={formatMoney(data.payouts?.paidCents ?? null, payoutCurrency)}
@@ -442,13 +450,21 @@ export function PartnerDashboard({
               />
               {verification === 'verified' ? 'Payout method verified' : 'Verification pending'}
             </span>
-            <Link
-              href="/partner/settings"
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-300 transition-colors hover:text-white"
-            >
-              Settings
-              <ArrowRight className="size-3.5" aria-hidden />
-            </Link>
+            <div className="flex items-center gap-4">
+              <Link
+                href="/partner/payouts"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-300 transition-colors hover:text-white"
+              >
+                Payouts
+                <ArrowRight className="size-3.5" aria-hidden />
+              </Link>
+              <Link
+                href="/partner/settings"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-500 transition-colors hover:text-white"
+              >
+                Settings
+              </Link>
+            </div>
           </div>
         </section>
       </div>

@@ -3,9 +3,11 @@ import { notFound } from 'next/navigation';
 import { requireAdmin } from '@/lib/admin-auth';
 import { getPartnerApplicationForAdmin } from '@/lib/partner/admin-applications';
 import { applicationReferenceFor } from '@/lib/partner/ids';
+import { maskPayoutEmail } from '@/lib/partner/review';
 import { getPartnerByClerkUserId } from '@/lib/partner/store';
-import type { PartnerApplicationDoc } from '@/lib/partner/types';
+import type { PartnerApplicationDoc, PartnerDoc } from '@/lib/partner/types';
 import PartnerReviewPanel from '../_components/PartnerReviewPanel';
+import { PartnerPayoutMethodPanel } from '../_components/PartnerPayoutMethodPanel';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,13 +47,13 @@ export default async function AdminPartnerApplicationDetailPage({ params }: Para
   const { id } = await params;
 
   let application: PartnerApplicationDoc | null = null;
-  let partnerCode: string | undefined;
+  let partner: PartnerDoc | null = null;
   let loadError = false;
 
   try {
     application = await getPartnerApplicationForAdmin(id);
     if (application?.status === 'approved') {
-      partnerCode = (await getPartnerByClerkUserId(application.clerk_user_id))?.code;
+      partner = await getPartnerByClerkUserId(application.clerk_user_id);
     }
   } catch (error) {
     console.error('Admin partner application detail failed:', error);
@@ -81,6 +83,7 @@ export default async function AdminPartnerApplicationDetailPage({ params }: Para
   }
 
   const reference = applicationReferenceFor(application.application_id);
+  const partnerCode = partner?.code ?? undefined;
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
@@ -164,6 +167,17 @@ export default async function AdminPartnerApplicationDetailPage({ params }: Para
             status={application.status}
             partnerCode={partnerCode}
           />
+
+          {partner && application.status === 'approved' ? (
+            <PartnerPayoutMethodPanel
+              partnerId={partner.partner_id}
+              payoutEmail={partner.payout_email}
+              maskedDestination={
+                partner.payout_destination_masked?.trim() || maskPayoutEmail(partner.payout_email)
+              }
+              verifiedAt={partner.payout_method_verified_at ?? null}
+            />
+          ) : null}
 
           <div className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-5">
             <p className="text-[10px] uppercase tracking-wider text-neutral-600 mb-2">

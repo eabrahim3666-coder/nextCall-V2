@@ -93,6 +93,13 @@ export function newPayoutId(): string {
   return newId('ppayout');
 }
 
+/** One live request guard per partner; duplicate _id insert is the only lock. */
+export function payoutGuardIdFor(partnerId: string): string {
+  const id = partnerId.trim();
+  if (!id) throw new Error('Partner id is required');
+  return `ppayoutguard:${id}`;
+}
+
 /** Prevents allocating the same commission to two payouts. */
 export function payoutItemIdFor(payoutId: string, commissionId: string): string {
   if (!payoutId.trim() || !commissionId.trim()) {

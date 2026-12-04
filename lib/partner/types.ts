@@ -225,6 +225,20 @@ export type PartnerPayoutItemDoc = {
   [key: string]: unknown;
 };
 
+/**
+ * Single open-request lock. Inserting this deterministic _id is atomic in
+ * Astra, so two concurrent requests can never create two open payouts.
+ * It is deleted only when the request transaction is rolled back.
+ */
+export type PartnerPayoutGuardDoc = {
+  _id: string;
+  entity: 'partner_payout_guard';
+  partner_id: string;
+  payout_id: string;
+  created_at: string;
+  [key: string]: unknown;
+};
+
 export type PartnerStatementDoc = {
   _id: string;
   statement_id: string;

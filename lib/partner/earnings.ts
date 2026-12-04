@@ -1,6 +1,7 @@
 import { PARTNER_DEFAULT_CURRENCY } from './constants';
 import { netPartnerCommissionCents, reversedPartnerCommissionCents } from './ledger';
 import { addCents, formatCents } from './money';
+import { summarizePartnerPayoutBalanceFromRows } from './payouts';
 import type {
   CommissionStatus,
   FeeStatus,
@@ -37,6 +38,13 @@ export type PartnerEarningsSummary = {
   netCommissionCents: number;
   customerPaymentsCents: number;
   paidCents: number;
+  /** Allocated to requests that are waiting for a decision or are being processed. */
+  reservedCents: number;
+  /** Paid reversal that future commission must absorb before anything is payable. */
+  negativeCarryCents: number;
+  /** Available commission minus reserved, paid, and negative carry. */
+  payableCents: number;
+  mixedCurrency: boolean;
   currencyCode: string;
   lastEarnedAt: string | null;
 };
@@ -161,7 +169,8 @@ export function buildPartnerLedgerRows(
 
 export function summarizePartnerEarnings(
   rows: readonly PartnerLedgerRow[],
-  payouts: readonly PartnerPayoutDoc[] = []
+  payouts: readonly PartnerPayoutDoc[] = [],
+  payoutItems: readonly PartnerPayoutItemDoc[] = []
 ): PartnerEarningsSummary {
   let pendingCents = 0;
   let availableCents = 0;
@@ -194,6 +203,7 @@ export function summarizePartnerEarnings(
     paidCents = addCents(paidCents, amount);
   }
 
+  const balance = summarizePartnerPayoutBalanceFromRows(rows, payoutItems);
   return {
     pendingCents,
     availableCents,
@@ -201,6 +211,10 @@ export function summarizePartnerEarnings(
     netCommissionCents,
     customerPaymentsCents,
     paidCents,
+    reservedCents: balance.reservedCents,
+    negativeCarryCents: balance.negativeCarryCents,
+    payableCents: balance.payableCents,
+    mixedCurrency: balance.mixedCurrency,
     currencyCode,
     lastEarnedAt,
   };

@@ -10,8 +10,15 @@ import {
   type PartnerDashboardData,
 } from './dashboard';
 import { PARTNER_ENTITIES, type PartnerCollectionKey } from './constants';
+import { fetchPartnerPayoutItems } from './earnings-store';
+import { summarizePartnerPayoutBalance } from './payouts';
 import { getPartnerCollection } from './store';
-import type { PartnerCommissionDoc, PartnerDoc, PartnerPayoutDoc } from './types';
+import type {
+  PartnerCommissionDoc,
+  PartnerDoc,
+  PartnerPayoutDoc,
+  PartnerPayoutItemDoc,
+} from './types';
 
 const PAGE_SIZE = 500;
 const MAX_PAGES = 20;
@@ -141,6 +148,18 @@ export async function getPartnerDashboard(
 
   const commissionSummary = commissions ? summarizePartnerCommissions(commissions) : null;
   const payoutSummary = payouts ? summarizePartnerPayouts(payouts) : null;
+
+  let payoutItems: PartnerPayoutItemDoc[] | null = null;
+  if (payouts !== null) {
+    try {
+      payoutItems = await fetchPartnerPayoutItems(payouts);
+    } catch (error) {
+      console.error('Partner dashboard payout item lookup failed:', error);
+    }
+  }
+  const payoutBalance =
+    commissions && payoutItems ? summarizePartnerPayoutBalance(commissions, payoutItems) : null;
+
   const recentActivity = commissions ? await recentActivityFor(commissions) : [];
 
   return {
@@ -148,6 +167,7 @@ export async function getPartnerDashboard(
     referrals: { total: referralsTotal, active: referralsActive },
     commissions: commissionSummary,
     payouts: payoutSummary,
+    payoutBalance,
     recentActivity,
     recentActivityAvailable: commissions !== null,
     partial:
@@ -156,6 +176,7 @@ export async function getPartnerDashboard(
       referralsTotal === null ||
       referralsActive === null ||
       commissionSummary === null ||
-      payoutSummary === null,
+      payoutSummary === null ||
+      payoutBalance === null,
   };
 }

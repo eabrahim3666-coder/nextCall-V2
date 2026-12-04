@@ -1,8 +1,8 @@
 # NextCall Partner Program
 
-> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete. External payout/legal gates are still pending.
+> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete; M12 payout requests and allocation complete. External payout/legal gates are still pending.
 > **Branch:** `feature/partner-program-v1`
-> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; admin review at `/admin/partners/applications`. Terms are still draft.
+> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; partner payout requests at `/partner/payouts`; admin review at `/admin/partners/applications`; admin payout queue and detail at `/admin/partners/payouts`. Terms are still draft.
 
 ## Canonical documents
 
@@ -24,6 +24,7 @@
 | [M09-CHECKOUT-COMMISSION.md](./M09-CHECKOUT-COMMISSION.md) | Checkout partner identity, subscription link, immutable commission snapshot, fee correction |
 | [M10-COMMISSION-LEDGER.md](./M10-COMMISSION-LEDGER.md) | 30-day hold release, refund/chargeback reversal, negative carry-forward |
 | [M11-EARNINGS-STATEMENTS.md](./M11-EARNINGS-STATEMENTS.md) | Partner-safe totals, transaction ledger, CSV export, closed UTC monthly statements |
+| [M12-PAYOUT-REQUESTS.md](./M12-PAYOUT-REQUESTS.md) | Payout requests, reservation lock, allocation, admin transitions, manual Payoneer reference |
 
 ## M00 exit criteria
 
@@ -57,12 +58,13 @@ The feature flags are off by default and are not changed by this module.
 | M09 | Checkout and commission | ✅ complete |
 | M10 | Commission ledger, holds, and refunds | ✅ complete |
 | M11 | Earnings, ledger, CSV, and monthly statements | ✅ complete |
-| M12–M17 | Payout requests through QA/launch | not started |
+| M12 | Payout requests, allocation, admin decisions, manual Payoneer reference | ✅ complete |
+| M13–M17 | Admin tooling through QA/launch | not started |
 
 ## Quick verification
 
 ```bash
-node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts
+node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-payouts.test.ts
 node node_modules/typescript/bin/tsc --noEmit
 node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts --max-warnings=0
 node node_modules/next/dist/bin/next build
@@ -104,6 +106,17 @@ Route checks:
 | on | `GET /api/partner/earnings/export` as approved partner | `200` CSV with no tax, Paddle fee, or customer PII |
 | on | `GET /api/partner/earnings/export?period=YYYY-MM` | Closed-month CSV; `400` for a malformed period and `404` for an open/unknown month |
 | any | `GET /api/partner/earnings/export` signed out | `307`/`401`, no CSV |
+| off | `/partner/payouts` signed in | Paused state, no payout data |
+| on | `/partner/payouts` as approved partner | Payable/reserved balance, request form or open card, and history |
+| any | `POST /api/partner/payouts` signed out | `401`, no write |
+| off | `POST /api/partner/payouts` signed in | `403`, no write |
+| on | `POST /api/partner/payouts` with an unverified method, open request, mixed currency, or amount over payable | `400`/`403`/`409`, no payout |
+| on | `POST /api/partner/payouts` with a valid amount | `201`, one `requested` payout plus guard and oldest-first items |
+| any | `/admin/partners/payouts` signed out | `307` to Clerk sign-in, no queue data |
+| any | `/admin/partners/payouts` as admin | Queue, counts, filters, and safe payout fields |
+| any | `POST /api/admin/partners/payouts/[id]` signed out | Remote/`401`, no transition |
+| any | `POST /api/admin/partners/payouts/[id]` as admin | Legal transition with mandatory reason/reference, item update, guard release on terminal, and audit |
+| any | `POST /api/admin/partners/[id]/payout-method` as admin | Verification timestamp and masked audit only |
 
 The signed-in submit, approve/reject, payout-email, and dashboard smoke tests need the
 local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
@@ -114,7 +127,8 @@ local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
 [M08-SIGNUP-ATTRIBUTION.md](./M08-SIGNUP-ATTRIBUTION.md),
 [M09-CHECKOUT-COMMISSION.md](./M09-CHECKOUT-COMMISSION.md),
 [M10-COMMISSION-LEDGER.md](./M10-COMMISSION-LEDGER.md), and
-[M11-EARNINGS-STATEMENTS.md](./M11-EARNINGS-STATEMENTS.md) for the full checklists.
+[M11-EARNINGS-STATEMENTS.md](./M11-EARNINGS-STATEMENTS.md), and
+[M12-PAYOUT-REQUESTS.md](./M12-PAYOUT-REQUESTS.md) for the full checklists.
 Email delivery is not implemented yet; it is deferred to M15.
 
 Collection setup (safe to re-run):
@@ -130,7 +144,9 @@ are separated by an `entity` field. See
 
 ## Next module
 
-M12 — payout requests and allocation. Add partner requests against the payable
-balance, admin review, allocation of available commissions, rejected-request
-handling, and the negative carry-forward guard. M11 now exposes the immutable
-ledger and closed-month statements without Paddle fee or tax detail.
+M13 — admin tooling and the remaining launch-hardening scope. M12 now provides
+partner payout requests against the real payable balance, atomic open-request
+reservation, oldest-first partial allocation, admin approve/processing/paid and
+reject/fail transitions with compensation and audit, and manual Payoneer
+reference recording. Both feature flags remain off until the external gates
+clear.

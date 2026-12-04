@@ -27,11 +27,15 @@ export type PartnerEarningsData = {
   rows: PartnerLedgerRow[];
   summary: PartnerEarningsSummary;
   statements: PartnerStatementSummary[];
-  /** A business-name or paid-item read failed; totals may be incomplete. */
+  /** Payout items drive payable/reserved balances; a failed read must pause requests. */
+  payoutItemsAvailable: boolean;
+  /** A business-name or payout-item read failed; totals may be incomplete. */
   partial: boolean;
 };
 
-async function fetchCommissionRows(partnerId: string): Promise<PartnerCommissionDoc[]> {
+export async function fetchPartnerCommissionRows(
+  partnerId: string
+): Promise<PartnerCommissionDoc[]> {
   const byId = new Map<string, PartnerCommissionDoc>();
   for (let page = 0; page < MAX_PAGES; page += 1) {
     const rows = (await withRetry(() =>
@@ -59,7 +63,7 @@ async function fetchCommissionRows(partnerId: string): Promise<PartnerCommission
   return [...byId.values()];
 }
 
-async function fetchPayoutRows(partnerId: string): Promise<PartnerPayoutDoc[]> {
+export async function fetchPartnerPayoutRows(partnerId: string): Promise<PartnerPayoutDoc[]> {
   const byId = new Map<string, PartnerPayoutDoc>();
   for (let page = 0; page < MAX_PAGES; page += 1) {
     const rows = (await withRetry(() =>
@@ -87,17 +91,14 @@ async function fetchPayoutRows(partnerId: string): Promise<PartnerPayoutDoc[]> {
   return [...byId.values()];
 }
 
-async function fetchPaidPayoutItems(
+export async function fetchPartnerPayoutItems(
   payouts: readonly PartnerPayoutDoc[]
 ): Promise<PartnerPayoutItemDoc[]> {
-  // A payout item can only count as paid when its parent payout is paid.
+  // All item states are needed: allocated items reserve payable commission and
+  // paid items are held against their commission forever. Callers that build
+  // statements filter on status themselves.
   const payoutIds = [
-    ...new Set(
-      payouts
-        .filter((payout) => payout.status === 'paid')
-        .map((payout) => payout.payout_id)
-        .filter(Boolean)
-    ),
+    ...new Set(payouts.map((payout) => payout.payout_id).filter(Boolean)),
   ];
   const byId = new Map<string, PartnerPayoutItemDoc>();
 
@@ -106,7 +107,7 @@ async function fetchPaidPayoutItems(
     const rows = (await withRetry(() =>
       getPartnerCollection('payoutItems')
         .find(
-          { entity: PARTNER_ENTITIES.payoutItems, payout_id: { $in: chunk }, status: 'paid' },
+          { entity: PARTNER_ENTITIES.payoutItems, payout_id: { $in: chunk } },
           { limit: 5000 }
         )
         .toArray()
@@ -149,8 +150,8 @@ export async function getPartnerEarnings(
   now: Date = new Date()
 ): Promise<PartnerEarningsData> {
   const [commissions, payouts] = await Promise.all([
-    fetchCommissionRows(partner.partner_id),
-    fetchPayoutRows(partner.partner_id),
+    fetchPartnerCommissionRows(partner.partner_id),
+    fetchPartnerPayoutRows(partner.partner_id),
   ]);
 
   let partial = false;
@@ -163,18 +164,28 @@ export async function getPartnerEarnings(
   }
 
   let payoutItems: PartnerPayoutItemDoc[] = [];
+  let payoutItemsAvailable = true;
   try {
-    payoutItems = await fetchPaidPayoutItems(payouts);
+    payoutItems = await fetchPartnerPayoutItems(payouts);
   } catch (error) {
     console.error('Partner earnings payout item lookup failed:', error);
+    payoutItemsAvailable = false;
     partial = true;
   }
 
   const rows = buildPartnerLedgerRows(commissions, names);
+  const summary = summarizePartnerEarnings(rows, payouts, payoutItems);
+  if (!payoutItemsAvailable) {
+    // Never show an over-optimistic requestable balance after a failed read.
+    summary.payableCents = 0;
+    summary.reservedCents = 0;
+    summary.negativeCarryCents = 0;
+  }
   return {
     rows,
-    summary: summarizePartnerEarnings(rows, payouts),
+    summary,
     statements: buildPartnerStatements(rows, payoutItems, now),
+    payoutItemsAvailable,
     partial,
   };
 }

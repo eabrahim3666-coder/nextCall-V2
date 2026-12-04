@@ -1,5 +1,6 @@
 import { PARTNER_DEFAULT_CURRENCY } from './constants';
 import { netPartnerCommissionCents, reversedPartnerCommissionCents } from './ledger';
+import type { PartnerPayoutBalance } from './payouts';
 import type {
   CommissionStatus,
   PartnerCommissionDoc,
@@ -47,6 +48,8 @@ export type PartnerDashboardData = {
   referrals: { total: number | null; active: number | null };
   commissions: PartnerCommissionSummary | null;
   payouts: PartnerPayoutSummary | null;
+  /** Derived from all payout items; null when either side could not be read. */
+  payoutBalance: PartnerPayoutBalance | null;
   recentActivity: PartnerDashboardActivity[];
   recentActivityAvailable: boolean;
   partial: boolean;
