@@ -60,7 +60,7 @@ export async function GET(req: Request) {
             const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://getnextcall.com';
 
             await resend.emails.send({
-                from: `nextCall <updates@${process.env.RESEND_FROM_DOMAIN || 'getnextcall.com'}>`,
+                from: `nextCall <support@${process.env.RESEND_FROM_DOMAIN || 'getnextcall.com'}>`,
                 to: ownerEmail,
                 subject: `Your Weekly AI Summary — ${calls.length} calls, ${appointments.length} booked`,
                 html: `

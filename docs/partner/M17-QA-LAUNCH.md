@@ -29,8 +29,8 @@ configuration change.
 | Local smoke test | 11 passed, 0 failed against a production build |
 | Partner flags | Off (`PARTNER_PROGRAM_ENABLED`, `PARTNER_PAYOUTS_ENABLED`, `PARTNER_EMAILS_ENABLED`) |
 | Terms | Draft; launch console blocks production |
-| Astra schema | Existing empty collection; the four notification allow-list fields are missing |
-| Resend | Key present; existing `updates@getnextcall.com` sender |
+| Astra schema | Recreated and verified; all 30 allow-list fields present |
+| Resend | Key present; `support@getnextcall.com` accepted as sender (test 200) |
 | Demo number | Not published |
 | Product screenshots | Not in the repository |
 | Three friendly partners | Not run |

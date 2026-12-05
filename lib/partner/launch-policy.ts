@@ -103,7 +103,7 @@ function configChecks(env: PartnerLaunchEnv): PartnerLaunchCheck[] {
       label: 'Email provider',
       status: env.resend_api_key ? 'ready' : 'attention',
       detail: env.resend_api_key
-        ? 'RESEND_API_KEY is present. The default sender is NextCall Partners <updates@getnextcall.com>; override it with PARTNER_EMAIL_FROM if needed.'
+        ? 'RESEND_API_KEY is present. The default sender is NextCall Partners <support@getnextcall.com>; override it with PARTNER_EMAIL_FROM if needed.'
         : 'RESEND_API_KEY is missing. Queueing still works, but delivery cannot start until it is configured.',
     },
   ];

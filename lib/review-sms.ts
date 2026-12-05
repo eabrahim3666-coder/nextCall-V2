@@ -35,7 +35,7 @@ export async function sendReviewRequest(call: CallLike): Promise<boolean> {
                 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
                 if (!resend) throw new Error("Resend not configured");
                 await resend.emails.send({
-                    from: `${businessName} <updates@${process.env.RESEND_FROM_DOMAIN || "getnextcall.com"}>`,
+                    from: `${businessName} <support@${process.env.RESEND_FROM_DOMAIN || "getnextcall.com"}>`,
                     to: call.customer_email,
                     subject: `Quick question about your visit to ${businessName}`,
                     html: `

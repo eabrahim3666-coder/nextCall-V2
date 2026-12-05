@@ -85,7 +85,7 @@ export function readPartnerEmailConfig(env: NodeJS.ProcessEnv = process.env): Pa
   const from =
     explicitFrom && !/[\r\n]/.test(explicitFrom)
       ? explicitFrom
-      : `NextCall Partners <updates@${domain}>`;
+      : `NextCall Partners <support@${domain}>`;
   const baseUrl = safeBaseUrl(
     envValue(env, 'PARTNER_EMAIL_BASE_URL') || PARTNER_REFERRAL_FALLBACK_ORIGIN
   );
