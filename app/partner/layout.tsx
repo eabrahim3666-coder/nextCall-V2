@@ -39,6 +39,12 @@ export default async function PartnerLayout({ children }: { children: React.Reac
               <Link href="/partner/payouts" className="transition-colors hover:text-white">
                 Payouts
               </Link>
+              <Link
+                href="/partner/assets"
+                className="hidden transition-colors hover:text-white md:inline"
+              >
+                Assets
+              </Link>
               <Link href="/partner/settings" className="transition-colors hover:text-white">
                 Payout settings
               </Link>

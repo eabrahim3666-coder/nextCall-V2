@@ -1,8 +1,8 @@
 # NextCall Partner Program
 
-> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete; M12 payout requests and allocation complete; M13 admin console complete; M14 fraud, risk, and append-only audit complete; M15 transactional partner email and durable outbox complete. External payout/legal gates are still pending.
+> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete; M12 payout requests and allocation complete; M13 admin console complete; M14 fraud, risk, and append-only audit complete; M15 transactional partner email and durable outbox complete; M16 marketing kit and approved-partner asset page complete. M17 QA and launch remain. External payout/legal, demo-number, and screenshot gates are still pending.
 > **Branch:** `feature/partner-program-v1`
-> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; partner payout requests at `/partner/payouts`; admin review at `/admin/partners/applications`; admin partner directory and detail at `/admin/partners` and `/admin/partners/[id]`; admin commission browser at `/admin/partners/commissions`; admin payout queue and detail at `/admin/partners/payouts`; admin audit viewer at `/admin/partners/audit`; admin partner email inbox at `/admin/partners/notifications`; admin program settings at `/admin/partners/settings`. Terms are still draft.
+> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; approved-partner marketing kit at `/partner/assets`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; partner payout requests at `/partner/payouts`; admin review at `/admin/partners/applications`; admin partner directory and detail at `/admin/partners` and `/admin/partners/[id]`; admin commission browser at `/admin/partners/commissions`; admin payout queue and detail at `/admin/partners/payouts`; admin audit viewer at `/admin/partners/audit`; admin partner email inbox at `/admin/partners/notifications`; admin program settings at `/admin/partners/settings`; static partner kit at `/partner-assets/`. Terms are still draft.
 
 ## Canonical documents
 
@@ -28,6 +28,7 @@
 | [M13-ADMIN-CONSOLE.md](./M13-ADMIN-CONSOLE.md) | Admin directory, partner detail, commission browser, CSV exports, editable settings, fail-closed money reads |
 | [M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md) | Partner and commission risk states, suspension, manual void, mandatory reasons, bounded append-only audit viewer |
 | [M15-EMAILS.md](./M15-EMAILS.md) | Durable partner email outbox, application/payout/statement/terms/tax messages, retries, admin inbox |
+| [M16-MARKETING-KIT.md](./M16-MARKETING-KIT.md) | Partner asset kit, approved copy, UTM guide, disclosure, demo and screenshot inputs |
 
 ## M00 exit criteria
 
@@ -65,14 +66,15 @@ The feature flags are off by default and are not changed by this module.
 | M13 | Admin directory, partner and commission detail, CSV exports, settings editor | ✅ complete |
 | M14 | Risk review, payout holds, suspension, manual void, mandatory reasons, append-only audit | ✅ complete |
 | M15 | Transactional email outbox, application/payout/statement/terms/tax messages, admin inbox and retries | ✅ complete |
-| M16–M17 | Marketing assets, QA and launch | not started |
+| M16 | Marketing kit, partner-only asset page, approved copy, UTM guide, disclosure | ✅ complete; demo line and screenshot pack external |
+| M17 | End-to-end QA, observability, sandbox, friendly-partner test, launch | next |
 
 ## Quick verification
 
 ```bash
-node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-payouts.test.ts tests/partner-admin.test.ts tests/partner-risk.test.ts tests/partner-notifications.test.ts
+node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-payouts.test.ts tests/partner-admin.test.ts tests/partner-risk.test.ts tests/partner-notifications.test.ts tests/partner-marketing.test.ts
 node node_modules/typescript/bin/tsc --noEmit
-node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/admin/partners/notifications app/api/cron/partner-notifications app/api/cron/partner-statements app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-risk.test.ts tests/partner-notifications.test.ts --max-warnings=0
+node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/admin/partners/notifications app/api/cron/partner-notifications app/api/cron/partner-statements app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-risk.test.ts tests/partner-notifications.test.ts tests/partner-marketing.test.ts --max-warnings=0
 node node_modules/next/dist/bin/next build
 ```
 
@@ -150,6 +152,11 @@ Route checks:
 | any | `/admin/partners/settings` as admin | Current defaults, fixed V1 policy, and audited editor |
 | any | `POST /api/admin/partners/settings` as admin | `200` with changed fields, or `400` for invalid/unchanged input with no audit |
 | any | `GET /api/admin/partners/export` or `/api/admin/partners/commissions/export` when data is partial | `503`, no CSV |
+| on | `/partner/assets` signed out | `307` to Clerk sign-in with `/partner/assets` return URL |
+| off | `/partner/assets` signed in | Paused state; no referral link or downloads |
+| on | `/partner/assets` as non-approved user | Redirect to `/partner` |
+| on | `/partner/assets` as approved partner | Referral link, six asset cards, approved captions, UTM guide, disclosure, and demo state |
+| any | `/partner-assets/...` | Public static PNG/SVG, no auth, no private data |
 
 The signed-in submit, approve/reject, payout-email, and dashboard smoke tests need the
 local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
@@ -162,8 +169,9 @@ local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
 [M10-COMMISSION-LEDGER.md](./M10-COMMISSION-LEDGER.md),
 [M11-EARNINGS-STATEMENTS.md](./M11-EARNINGS-STATEMENTS.md),
 [M12-PAYOUT-REQUESTS.md](./M12-PAYOUT-REQUESTS.md),
-[M13-ADMIN-CONSOLE.md](./M13-ADMIN-CONSOLE.md), and
-[M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md), and [M15-EMAILS.md](./M15-EMAILS.md) for the full checklists.
+[M13-ADMIN-CONSOLE.md](./M13-ADMIN-CONSOLE.md),
+[M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md), [M15-EMAILS.md](./M15-EMAILS.md), and
+[M16-MARKETING-KIT.md](./M16-MARKETING-KIT.md) for the full checklists.
 Partner email is implemented but disabled until `PARTNER_EMAILS_ENABLED` is turned on. Delivery also requires a configured Resend key and the program flag.
 
 Collection setup (safe to re-run):
@@ -191,6 +199,7 @@ off until the external gates clear.
 
 ## Next module
 
-M16 — marketing and partner assets. The partner-facing program, payout, statement, and
-notification flows are complete through M15. M16 covers the partner-facing asset kit, email
-copy review, and promotional material; M17 covers end-to-end QA and launch.
+M17 — end-to-end QA, observability, sandbox testing, friendly-partner validation, launch
+reconciliation, and rollback. The partner-facing program, payout, statement, notification,
+and marketing flows are complete through M16. Do not merge or enable flags until M17 is
+reviewed.
