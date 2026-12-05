@@ -57,8 +57,39 @@ const ALLOWED_FIELDS = [
   'sent_at',
 ];
 
+function missingAllowedFields(definition) {
+  const allow = definition?.indexing?.allow;
+  if (!Array.isArray(allow)) return [...ALLOWED_FIELDS];
+  if (allow.includes('*')) return [];
+  return ALLOWED_FIELDS.filter((field) => !allow.includes(field));
+}
+
+async function verifySchema(db) {
+  let definition;
+  try {
+    definition = await db.collection(PARTNER_COLLECTION).options();
+  } catch (err) {
+    const message = String(err?.message || err?.errors?.[0]?.message || err);
+    console.error(`Could not read ${PARTNER_COLLECTION}: ${message}`);
+    return false;
+  }
+  const missing = missingAllowedFields(definition);
+  if (missing.length) {
+    console.error(
+      `${PARTNER_COLLECTION} is missing ${missing.length} allow-list field(s): ${missing.join(', ')}`
+    );
+    console.error(
+      'An existing collection is not altered by this script. Add these fields in the Astra console, or recreate the collection while it is empty and run this script again.'
+    );
+    return false;
+  }
+  console.log(`Verified ${PARTNER_COLLECTION}: all ${ALLOWED_FIELDS.length} allow-list fields are present.`);
+  return true;
+}
+
 const root = process.cwd();
 const dryRun = process.argv.includes('--dry-run');
+const verifyOnly = process.argv.includes('--verify');
 const envPath = path.join(root, '.env.local');
 const env = fs.existsSync(envPath) ? fs.readFileSync(envPath, 'utf8') : '';
 const readEnv = (name) =>
@@ -74,6 +105,7 @@ const endpoint = readEnv('ASTRA_DB_API_ENDPOINT') ||
 if (dryRun) {
   console.log(`Would ensure ${PARTNER_COLLECTION} in keyspace ${keyspace || '(default)'} with shared indexes:`);
   for (const field of ALLOWED_FIELDS) console.log(`- ${field}`);
+  console.log('Dry run does not connect to Astra. Use --verify to check the live allow-list.');
   process.exit(0);
 }
 
@@ -87,6 +119,11 @@ const client = new DataAPIClient(token, {
   timeoutDefaults: { requestTimeoutMs: 45000, collectionAdminTimeoutMs: 90000 },
 });
 const db = client.db(endpoint, keyspace ? { keyspace } : {});
+
+if (verifyOnly) {
+  const ready = await verifySchema(db);
+  process.exit(ready ? 0 : 1);
+}
 
 try {
   await db.createCollection(PARTNER_COLLECTION, {
@@ -103,4 +140,9 @@ try {
   }
 }
 
-console.log('Partner collection ready. PARTNER_PROGRAM_ENABLED / PARTNER_PAYOUTS_ENABLED remain off.');
+const ready = await verifySchema(db);
+if (!ready) {
+  process.exitCode = 1;
+} else {
+  console.log('Partner collection ready. PARTNER_PROGRAM_ENABLED / PARTNER_PAYOUTS_ENABLED remain off.');
+}

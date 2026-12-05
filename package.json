@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "diagram": "node scripts/generate-activity-map.mjs",
-    "partners:init": "node scripts/init-partner-collections.mjs"
+    "partners:init": "node scripts/init-partner-collections.mjs",
+    "partners:smoke": "node scripts/partner-smoke.mjs"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.3.0",

@@ -57,11 +57,14 @@ keys at `partner_program`; `PARTNER_ENTITIES` holds the discriminator values.
 `defaultId: { type: 'uuid' }` and one shared index allow-list. The physical
 collection costs nine indexes, and growing the allow-list does not add more.
 Astra accepts application-supplied deterministic string `_id`s even with a
-uuid default. The script is idempotent and supports `--dry-run`:
+uuid default. The script is idempotent and supports `--dry-run` and a read-only
+`--verify`. An existing collection is never altered; `--verify` fails if any allow-list
+field is missing:
 
 ```bash
 npm run partners:init -- --dry-run
 npm run partners:init
+npm run partners:init -- --verify
 ```
 
 ## Money invariants

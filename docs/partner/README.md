@@ -1,8 +1,8 @@
 # NextCall Partner Program
 
-> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete; M12 payout requests and allocation complete; M13 admin console complete; M14 fraud, risk, and append-only audit complete; M15 transactional partner email and durable outbox complete; M16 marketing kit and approved-partner asset page complete. M17 QA and launch remain. External payout/legal, demo-number, and screenshot gates are still pending.
+> **Status:** M00 policy documented; M01 server foundation complete; M02 public partner site complete; M03 application flow complete; M04 admin review complete; M05 partner access and profile complete; M06 partner dashboard complete; M07 referral links and click capture complete; M08 signup attribution complete; M09 checkout and commission complete; M10 commission ledger, holds, and refunds complete; M11 earnings, ledger, CSV, and monthly statements complete; M12 payout requests and allocation complete; M13 admin console complete; M14 fraud, risk, and append-only audit complete; M15 transactional partner email and durable outbox complete; M16 marketing kit and approved-partner asset page complete; M17 QA tooling and launch runbook complete. **Not launched.** All flags are off; external legal, payout, friendly-partner, demo-number, and screenshot gates remain.
 > **Branch:** `feature/partner-program-v1`
-> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; approved-partner marketing kit at `/partner/assets`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; partner payout requests at `/partner/payouts`; admin review at `/admin/partners/applications`; admin partner directory and detail at `/admin/partners` and `/admin/partners/[id]`; admin commission browser at `/admin/partners/commissions`; admin payout queue and detail at `/admin/partners/payouts`; admin audit viewer at `/admin/partners/audit`; admin partner email inbox at `/admin/partners/notifications`; admin program settings at `/admin/partners/settings`; static partner kit at `/partner-assets/`. Terms are still draft.
+> **App surface:** public partner site at `/partners`; authenticated application at `/partners/apply`; public referral redirect at `/r/[code]`; approved partner dashboard at `/partner`; approved-partner marketing kit at `/partner/assets`; partner payout settings at `/partner/settings`; partner earnings and closed-month statements at `/partner/earnings` and `/partner/earnings/statements/[period]`; partner payout requests at `/partner/payouts`; admin review at `/admin/partners/applications`; admin partner directory and detail at `/admin/partners` and `/admin/partners/[id]`; admin commission browser at `/admin/partners/commissions`; admin payout queue and detail at `/admin/partners/payouts`; admin audit viewer at `/admin/partners/audit`; admin partner email inbox at `/admin/partners/notifications`; admin program settings at `/admin/partners/settings`; admin read-only launch console at `/admin/partners/launch`; static partner kit at `/partner-assets/`. Terms are still draft.
 
 ## Canonical documents
 
@@ -29,6 +29,7 @@
 | [M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md) | Partner and commission risk states, suspension, manual void, mandatory reasons, bounded append-only audit viewer |
 | [M15-EMAILS.md](./M15-EMAILS.md) | Durable partner email outbox, application/payout/statement/terms/tax messages, retries, admin inbox |
 | [M16-MARKETING-KIT.md](./M16-MARKETING-KIT.md) | Partner asset kit, approved copy, UTM guide, disclosure, demo and screenshot inputs |
+| [M17-QA-LAUNCH.md](./M17-QA-LAUNCH.md) | Test matrix, staging, friendly partners, reconciliation, observability, rollback, go/no-go |
 
 ## M00 exit criteria
 
@@ -67,15 +68,21 @@ The feature flags are off by default and are not changed by this module.
 | M14 | Risk review, payout holds, suspension, manual void, mandatory reasons, append-only audit | ✅ complete |
 | M15 | Transactional email outbox, application/payout/statement/terms/tax messages, admin inbox and retries | ✅ complete |
 | M16 | Marketing kit, partner-only asset page, approved copy, UTM guide, disclosure | ✅ complete; demo line and screenshot pack external |
-| M17 | End-to-end QA, observability, sandbox, friendly-partner test, launch | next |
+| M17 | QA tooling, admin launch console, smoke test, sandbox and launch runbook | ✅ code complete; launch execution pending |
 
 ## Quick verification
 
 ```bash
-node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-payouts.test.ts tests/partner-admin.test.ts tests/partner-risk.test.ts tests/partner-notifications.test.ts tests/partner-marketing.test.ts
+node node_modules/vitest/vitest.mjs run tests/partner-foundation.test.ts tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-payouts.test.ts tests/partner-admin.test.ts tests/partner-risk.test.ts tests/partner-notifications.test.ts tests/partner-marketing.test.ts tests/partner-launch.test.ts
 node node_modules/typescript/bin/tsc --noEmit
-node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/admin/partners/notifications app/api/cron/partner-notifications app/api/cron/partner-statements app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-risk.test.ts tests/partner-notifications.test.ts tests/partner-marketing.test.ts --max-warnings=0
+node node_modules/eslint/bin/eslint.js app/partners app/partner app/r app/admin/partners app/api/partner app/api/admin/partners app/admin/partners/notifications app/api/cron/partner-notifications app/api/cron/partner-statements app/api/business/onboard app/api/webhooks/paddle app/api/checkout/paddle app/api/cron/release-partner-commissions components/partners lib/partner tests/partner-application.test.ts tests/partner-review.test.ts tests/partner-profile.test.ts tests/partner-dashboard.test.ts tests/partner-referral.test.ts tests/partner-attribution.test.ts tests/partner-commission.test.ts tests/partner-ledger.test.ts tests/partner-earnings.test.ts tests/partner-risk.test.ts tests/partner-notifications.test.ts tests/partner-marketing.test.ts tests/partner-launch.test.ts --max-warnings=0
 node node_modules/next/dist/bin/next build
+```
+
+Read-only smoke test against a deployed origin (no secrets):
+
+```bash
+SMOKE_BASE_URL=https://www.getnextcall.com node scripts/partner-smoke.mjs
 ```
 
 Route checks:
@@ -157,6 +164,8 @@ Route checks:
 | on | `/partner/assets` as non-approved user | Redirect to `/partner` |
 | on | `/partner/assets` as approved partner | Referral link, six asset cards, approved captions, UTM guide, disclosure, and demo state |
 | any | `/partner-assets/...` | Public static PNG/SVG, no auth, no private data |
+| any | `/admin/partners/launch` as admin | Read-only flags, automated checks, live counters, manual gates, launch and rollback order |
+| any | `/admin/partners/launch` as non-admin | Redirect to `/dashboard`; no counters or secrets |
 
 The signed-in submit, approve/reject, payout-email, and dashboard smoke tests need the
 local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
@@ -170,8 +179,9 @@ local Astra database awake. See [M03-APPLICATION.md](./M03-APPLICATION.md),
 [M11-EARNINGS-STATEMENTS.md](./M11-EARNINGS-STATEMENTS.md),
 [M12-PAYOUT-REQUESTS.md](./M12-PAYOUT-REQUESTS.md),
 [M13-ADMIN-CONSOLE.md](./M13-ADMIN-CONSOLE.md),
-[M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md), [M15-EMAILS.md](./M15-EMAILS.md), and
-[M16-MARKETING-KIT.md](./M16-MARKETING-KIT.md) for the full checklists.
+[M14-RISK-AUDIT.md](./M14-RISK-AUDIT.md), [M15-EMAILS.md](./M15-EMAILS.md),
+[M16-MARKETING-KIT.md](./M16-MARKETING-KIT.md), and
+[M17-QA-LAUNCH.md](./M17-QA-LAUNCH.md) for the full checklists.
 Partner email is implemented but disabled until `PARTNER_EMAILS_ENABLED` is turned on. Delivery also requires a configured Resend key and the program flag.
 
 Collection setup (safe to re-run):
@@ -179,7 +189,11 @@ Collection setup (safe to re-run):
 ```bash
 npm run partners:init -- --dry-run
 npm run partners:init
+npm run partners:init -- --verify
 ```
+
+An existing collection is never altered. `--verify` is read-only and fails if an allow-list
+field is missing; add the field in Astra or recreate the collection while it is empty.
 
 All partner document types share the one physical `partner_program` collection and
 are separated by an `entity` field. See
@@ -197,9 +211,20 @@ cron examples, and the incident runbook.
 `PARTNER_PROGRAM_ENABLED`, `PARTNER_PAYOUTS_ENABLED`, and `PARTNER_EMAILS_ENABLED` remain
 off until the external gates clear.
 
-## Next module
+## Launch readiness
 
-M17 — end-to-end QA, observability, sandbox testing, friendly-partner validation, launch
-reconciliation, and rollback. The partner-facing program, payout, statement, notification,
-and marketing flows are complete through M16. Do not merge or enable flags until M17 is
-reviewed.
+M17 adds an admin-only, read-only console at `/admin/partners/launch`. It reports the three
+kill switches, automated configuration and terms checks, eight actionable live counts, manual
+external gates, launch order, and rollback order. It cannot change a flag or move money.
+
+`scripts/partner-smoke.mjs` verifies public routes, invalid-referral fallback, auth redirects,
+the static partner assets, and unauthenticated rejection at both partner cron routes. It needs
+no credentials and performs no writes.
+
+## Next step
+
+All M00–M17 code is complete on `feature/partner-program-v1`. There is no remaining module.
+The next work is external launch execution: legal and payout sign-off, the Astra allow-list
+migration, three friendly partners, the `$1` payout test, a monitored demo line and real
+screenshots, then enabling the flags in the documented order. Do not merge or enable flags
+until that review is recorded. See [M17-QA-LAUNCH.md](./M17-QA-LAUNCH.md).

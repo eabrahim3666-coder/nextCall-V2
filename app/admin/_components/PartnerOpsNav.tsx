@@ -10,6 +10,7 @@ const ITEMS = [
   { label: 'Payouts', href: '/admin/partners/payouts', exact: false },
   { label: 'Emails', href: '/admin/partners/notifications', exact: false },
   { label: 'Audit', href: '/admin/partners/audit', exact: false },
+  { label: 'Launch', href: '/admin/partners/launch', exact: true },
   { label: 'Settings', href: '/admin/partners/settings', exact: false },
 ] as const;
 
