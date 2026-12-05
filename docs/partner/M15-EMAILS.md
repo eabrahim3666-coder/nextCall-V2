@@ -87,7 +87,7 @@ All partner data remains in the single `partner_program` collection with
 | `PARTNER_PROGRAM_ENABLED` | yes | Master gate. The sender is disabled while off. |
 | `PARTNER_EMAILS_ENABLED` | yes | Delivery gate. Queueing can continue while off; sending cannot. |
 | `RESEND_API_KEY` | yes | Resend server key. Never expose it to the browser. |
-| `RESEND_FROM_DOMAIN` | recommended | Defaults to `getnextcall.com`; the `partners@` sender must be verified in Resend. |
+| `RESEND_FROM_DOMAIN` | recommended | Defaults to `getnextcall.com`; the default `updates@` sender must be verified in Resend and is already used by other NextCall email. |
 | `PARTNER_EMAIL_FROM` | optional | Full `From` value, for example `NextCall Partners <partners@example.com>`. |
 | `PARTNER_EMAIL_BASE_URL` | optional | Absolute public origin for email links. Defaults to `https://www.getnextcall.com`. |
 | `PARTNER_SUPPORT_EMAIL` | optional | Reply-to and support address. Defaults to `support@getnextcall.com`. |
@@ -96,8 +96,8 @@ All partner data remains in the single `partner_program` collection with
 `PARTNER_EMAIL_BASE_URL` may be set to a preview URL for staging. It must use `http` or
 `https`; the template builder rejects any other protocol.
 
-**Resend setup:** verify the sending domain, create the `partners@` sender (or set
-`PARTNER_EMAIL_FROM` to a verified sender), and keep the API key server-side. The app sends
+**Resend setup:** verify the sending domain and keep the existing `updates@` sender (or set
+`PARTNER_EMAIL_FROM` to another verified sender); keep the API key server-side. The app sends
 a plain-text alternative with every HTML message and sets `replyTo` to the support address.
 
 ## Cron routes
