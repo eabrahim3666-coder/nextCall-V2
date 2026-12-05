@@ -87,7 +87,7 @@ function FinalCta() {
       <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8 w-full text-center">
         <div className="cta-kicker inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/30 backdrop-blur px-4 py-1.5 text-xs text-white">
           <Sparkles className="w-3.5 h-3.5 text-[#ff4b00]" />
-          Start today — no credit card required
+          3-day trial — card required at checkout
         </div>
 
         <h2 className="mt-6 text-[clamp(2.4rem,5vw,4.5rem)] font-semibold tracking-tight leading-[1.1] text-white">
@@ -105,7 +105,7 @@ function FinalCta() {
         </h2>
 
         <p className="cta-sub mx-auto mt-5 max-w-lg text-base sm:text-lg text-white/90 leading-relaxed">
-          Start your free trial today. No credit card required. Set up in under 5 minutes.
+          Start your 3-day trial today. A card is required at checkout; you won't be charged automatically when the trial ends. Set up in under 5 minutes.
         </p>
 
         <div className="cta-cta mt-10">
@@ -113,7 +113,7 @@ function FinalCta() {
             href="/dashboard"
             className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-sm sm:text-base font-semibold text-black hover:bg-gray-100 transition-colors"
           >
-            Get Started Free
+            Start 3-Day Trial
             <ArrowRight className="w-4 h-4 text-[#ff4b00]" />
           </Link>
         </div>

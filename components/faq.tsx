@@ -68,7 +68,7 @@ const FAQ_ITEMS = [
   {
     question: "Can I cancel anytime?",
     answer:
-      "Yes. No contracts, no commitments, no cancellation fees. Cancel from your dashboard with one click. We also include a 3-day free trial so you can see the results before paying anything.",
+      "Yes. No contracts, no commitments, no cancellation fees. Cancel from your dashboard with one click. We also include a 3-day free trial so you can see the results before paying anything. A card is required at checkout, but the trial is $0 and you won't be charged automatically when it ends.",
   },
 ];
 

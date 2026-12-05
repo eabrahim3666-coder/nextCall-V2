@@ -95,7 +95,7 @@ export default function DocsPage() {
                             </span>
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-[#A7ADBB] space-y-3 pb-4">
-                            <p>Perfect for testing your AI receptionist risk-free. All trial features:</p>
+                            <p>Perfect for testing your AI receptionist. The trial is $0, but a card is required at checkout; you won't be charged automatically when it ends. All trial features:</p>
                             <ul className="list-disc list-inside space-y-1.5 ml-1">
                                 <li><strong className="text-white">AI answers calls 24/7</strong> — full voice AI handling every incoming call.</li>
                                 <li><strong className="text-white">1 phone number</strong> — provisioned when you finish onboarding.</li>

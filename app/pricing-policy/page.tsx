@@ -24,7 +24,7 @@ export default function PricingPolicyPage() {
                                     <li>30 minutes of AI call handling included.</li>
                                     <li>24/7 AI Receptionist & 1 local phone number.</li>
                                     <li>Basic call summaries and lead capture.</li>
-                                    <li>No credit card required to start.</li>
+                                    <li>A card is required at checkout. The trial itself is $0.</li>
                                 </ul>
                             </div>
 
@@ -52,7 +52,7 @@ export default function PricingPolicyPage() {
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">2. Free Trial Terms & Conversion</h2>
-                        <p>The 3-day Free Trial is limited to <strong>one per business or individual</strong>. The trial includes 30 minutes of AI call handling. No credit card is required to start the trial.</p>
+                        <p>The 3-day Free Trial is limited to <strong>one per business or individual</strong>. The trial includes 30 minutes of AI call handling. A valid payment method is required at checkout to start the trial. The trial itself is $0.</p>
                         <p className="mt-3"><strong>Trial Expiration:</strong> If you do not select a paid plan before the end of the 3-day trial period, your account access will pause until you upgrade. No payment is automatically charged at the end of the trial. You must manually select either the Standard or Premium plan to continue using the Service.</p>
                     </section>
 

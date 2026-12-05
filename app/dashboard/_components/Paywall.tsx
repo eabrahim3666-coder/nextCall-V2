@@ -107,7 +107,8 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
                                 <span className="text-4xl font-semibold text-white">$0</span>
                                 <span className="text-sm text-[#A7ADBB]">/3 days</span>
                             </div>
-                            <p className="text-[10px] text-neutral-600 mt-1">30 minutes included, no commitment</p>
+                            <p className="text-[10px] text-neutral-600 mt-1">30 minutes included</p>
+                            <p className="text-[10px] text-neutral-600 mt-0.5">Card required at checkout · no automatic charge after trial</p>
                         </div>
 
                         <div className="space-y-2.5 mb-8 text-left inline-block">

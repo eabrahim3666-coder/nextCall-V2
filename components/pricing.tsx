@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { motion } from "framer-motion";
 import { Check, Clock } from "lucide-react";
 
 import { PerspectiveCard } from "@/components/PerspectiveCard";
@@ -127,15 +126,15 @@ const PRICING_INTRO_CSS = `
 const PLANS = [
   {
     name: "Free Trial",
-    subtitle: "Try your AI receptionist risk-free for 3 days.",
+    subtitle: "Try your AI receptionist for 3 days.",
     price: "$0",
     period: "/3 days",
-    minutes: "30 minutes included",
+    minutes: "30 minutes included · card required at checkout",
     badge: "Free",
     free: true,
     highlight: false,
     label: null,
-    ctaText: "Start Free Trial",
+    ctaText: "Start 3-Day Trial",
     features: [
       "AI answers calls 24/7",
       "1 phone number",
@@ -294,8 +293,8 @@ function Pricing({ refCode = "" }: { refCode?: string }) {
             ))}
           </h2>
           <p className="pricing-sub mt-5 text-base sm:text-lg text-zinc-400">
-            No hidden fees. No contracts. Cancel anytime. Start with a free
-            3-day trial — no credit card required.
+            No hidden fees. No contracts. Cancel anytime. Start with a 3-day
+            trial — card required at checkout.
           </p>
         </div>
 
