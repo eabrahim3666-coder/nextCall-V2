@@ -372,6 +372,35 @@ export default async function PartnerAssetsPage() {
                 <div className="mt-3"><CopyPartnerCode code={PARTNER_DISCLOSURE_LONG} label="Copy full disclosure" /></div>
               </div>
             </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-white/[0.07] bg-black/20 p-4">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-300/80">
+                  FTC check
+                </p>
+                <p className="mt-2 text-[11px] leading-relaxed text-zinc-400">
+                  Put the disclosure before or at the recommendation, in the same place as
+                  the claim. “#ad” buried in hashtags, or a platform label alone, may not
+                  be enough. Never call a paid recommendation an independent review.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/[0.07] bg-black/20 p-4">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-300/80">
+                  Email check
+                </p>
+                <p className="mt-2 text-[11px] leading-relaxed text-zinc-400">
+                  If you email, you are the sender: use accurate headers, identify the ad,
+                  include a postal address and a working unsubscribe, and honour opt-outs
+                  within 10 business days. For SMS, get consent and honour STOP.
+                </p>
+              </div>
+            </div>
+            <p className="mt-3 text-[11px] leading-relaxed text-zinc-500">
+              <a href="/partners/terms#marketing" className="text-zinc-300 underline decoration-white/20 underline-offset-2 hover:text-white">
+                Read the full marketing and disclosure rules
+              </a>
+              . The marketing kit has the detailed FTC and CAN-SPAM checklist.
+            </p>
           </section>
         </div>
 

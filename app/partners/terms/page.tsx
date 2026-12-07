@@ -18,11 +18,12 @@ const MINIMUM_PAYOUT_LABEL = formatCents(PARTNER_MIN_PAYOUT_CENTS).replace('.00'
 const IS_DRAFT = PARTNER_TERMS_STATUS === 'draft';
 
 const SITE_URL = 'https://www.getnextcall.com';
-const pageDescription =
-  'The NextCall Partner Program Terms for V1: 20% commission on eligible net revenue, 90-day first-touch attribution, 30-day holds, and monthly Payoneer payouts.';
+const pageDescription = IS_DRAFT
+  ? 'Draft NextCall Partner Program Terms for legal review. Applications, referrals, and commission offers are not active until the final terms are approved.'
+  : 'The NextCall Partner Program Terms for V1: 20% commission on eligible net revenue, 90-day first-touch attribution, 30-day holds, and monthly Payoneer payouts.';
 
 export const metadata: Metadata = {
-  title: 'Partner Program Terms | Next Call',
+  title: IS_DRAFT ? 'Draft Partner Program Terms | Next Call' : 'Partner Program Terms | Next Call',
   description: pageDescription,
   alternates: { canonical: SITE_URL + '/partners/terms' },
   openGraph: {
@@ -49,11 +50,14 @@ const SECTIONS = [
   ['taxes', '7. Taxes and currency'],
   ['marketing', '8. Marketing and disclosure'],
   ['prohibited', '9. Prohibited conduct'],
-  ['termination', '10. Termination'],
-  ['changes', '11. Changes to the program'],
-  ['privacy', '12. Privacy and data'],
-  ['disclaimers', '13. Disclaimers and liability'],
-  ['contact', '14. Contact and governing law'],
+  ['suspension', '10. Suspension and fraud review'],
+  ['termination', '11. Termination and unpaid commissions'],
+  ['changes', '12. Changes to these terms'],
+  ['ip', '13. Intellectual property and brand licence'],
+  ['disclaimers', '14. Indemnity and limitation of liability'],
+  ['authority', '15. No authority to bind NextCall'],
+  ['privacy', '16. Privacy and data'],
+  ['contact', '17. Governing law, disputes, and contact'],
 ] as const;
 
 function TermSection({
@@ -178,6 +182,23 @@ export default function PartnerTermsPage() {
               Payoneer payouts.
             </p>
 
+            <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 sm:p-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                Contracting entity and notices
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                These Terms are between <strong className="font-medium text-zinc-200">NextCall</strong>,
+                a business registered in Bangladesh under Trade License No.
+                TRAD/BCC/30653/2026, with its business and registered address for notices at
+                Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar,
+                Barishal - 8200, Bangladesh (“NextCall”, “we”, “us”), and the approved
+                partner (“Partner”, “you”).
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-500">
+                Legal notices: support@getnextcall.com · Website: https://www.getnextcall.com
+              </p>
+            </div>
+
             {IS_DRAFT ? (
               <div className="mt-8 flex items-start gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] p-4 sm:p-5">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden />
@@ -189,7 +210,9 @@ export default function PartnerTermsPage() {
                     This is the Version {PARTNER_TERMS_VERSION} draft of the Partner
                     Program Terms. It is under legal and tax review and does not create a
                     binding obligation until it is approved and published as final terms.
-                    Program details may change before launch.
+                    No application, referral, or commission is active under this draft.
+                    The effective date will be published here when the final terms are
+                    approved. Program details may change before launch.
                   </p>
                 </div>
               </div>
@@ -211,11 +234,9 @@ export default function PartnerTermsPage() {
             <div className="mt-10 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
               <p className="text-xs leading-relaxed text-zinc-500">
                 <strong className="font-medium text-zinc-300">In plain language:</strong>{' '}
-                refer businesses that genuinely fit NextCall, disclose that you may earn a
-                commission, and never use spam or misleading claims. We pay {RATE_LABEL} of
-                eligible net revenue after a {PARTNER_HOLD_DAYS}-day hold, with a{' '}
-                {MINIMUM_PAYOUT_LABEL} minimum, through Payoneer. Approval and payment are
-                never guaranteed.
+                {IS_DRAFT
+                  ? 'this is a preview of the proposed program. The legal terms are still under review, so applications, referral tracking, and commission offers are not active yet. When approved, the final terms will explain the rate, hold, payout, and disclosure rules.'
+                  : 'refer businesses that genuinely fit NextCall, disclose that you may earn a commission, and never use spam or misleading claims. We pay ' + RATE_LABEL + ' of eligible net revenue after a ' + PARTNER_HOLD_DAYS + '-day hold, with a ' + MINIMUM_PAYOUT_LABEL + ' minimum, through Payoneer. Approval and payment are never guaranteed.'}
               </p>
             </div>
 
@@ -316,6 +337,22 @@ export default function PartnerTermsPage() {
                   The V1 base commission rate is <strong>{RATE_LABEL}</strong> of eligible
                   net revenue, or {PARTNER_BASE_RATE_BPS} basis points.
                 </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">Lifetime commission.</strong>{' '}
+                  Subject to this section and Section 11, your {RATE_LABEL} rate applies for
+                  the life of each validly attributed customer relationship, including
+                  renewals, while you remain an approved partner in good standing.
+                  “Lifetime” means the duration of that customer relationship under these
+                  Terms. It does not survive your termination, a program-wide
+                  discontinuation, or a fraud determination, and it does not create
+                  commission on a transaction completed after termination.
+                </p>
+                <p>
+                  Your rate is recorded in your partner account when you are approved. A
+                  later program-wide rate change applies only to partners approved after its
+                  effective date and does not reduce the rate recorded for your existing
+                  attributions, unless you agree in writing.
+                </p>
                 <p>Eligible net revenue is calculated from the finalized payment:</p>
                 <div className="break-words rounded-xl border border-white/[0.07] bg-black/30 px-4 py-3 font-mono text-[11px] leading-relaxed text-zinc-400">
                   gross_cents = finalized payment total
@@ -335,7 +372,21 @@ export default function PartnerTermsPage() {
                     eligible base.
                   </li>
                   <li>
-                    Renewals earn commission for the original attributed partner.
+                    Renewals of the same attributed customer subscription earn commission
+                    for the original partner, including after an upgrade or downgrade.
+                  </li>
+                  <li>
+                    <strong className="font-medium text-zinc-300">Upgrades and downgrades:</strong>{' '}
+                    commission follows the amount actually paid for each finalized billing
+                    period. An upgrade increases the base only from the date the higher
+                    amount is charged; a downgrade reduces it from the next billing period.
+                    We do not add a retroactive true-up, bonus, or clawback for a plan change.
+                  </li>
+                  <li>
+                    <strong className="font-medium text-zinc-300">Discounts and credits:</strong>{' '}
+                    commission is calculated on the amount actually paid after coupons,
+                    discounts, credits, and prorations. Free, complimentary, or fully
+                    discounted periods have no eligible base.
                   </li>
                   <li>
                     A commission record is an immutable snapshot of the rate, gross, tax,
@@ -347,8 +398,15 @@ export default function PartnerTermsPage() {
                     against future commissions.
                   </li>
                   <li>
-                    There are no retroactive rate changes. A new policy version applies
-                    only to future eligible transactions.
+                    Historical commission snapshots are not recalculated. A new policy
+                    version applies prospectively; it does not reduce a rate already
+                    recorded for an existing attribution.
+                  </li>
+                  <li>
+                    When your participation ends, only commissions earned from transactions
+                    completed before the effective termination time remain payable under
+                    Section 11. Renewals and other transactions completed afterwards do
+                    not earn commission.
                   </li>
                 </List>
               </TermSection>
@@ -455,6 +513,34 @@ export default function PartnerTermsPage() {
                     applies.
                   </li>
                 </List>
+                <p>
+                  <strong className="font-medium text-zinc-300">FTC affiliate disclosure.</strong>{' '}
+                  Where the US Federal Trade Commission rules apply, a clear and conspicuous
+                  disclosure must appear before or at the point of the recommendation, in the
+                  same language and format as the claim. Use plain wording such as “I may earn
+                  a commission if you sign up through my link” or “Paid partner.” A buried
+                  hashtag, a link to a disclosure page, or a disclosure only in a video
+                  description may not be enough. Platform-branded paid-partnership tools do
+                  not replace your own clear disclosure. Do not describe a paid promotion as
+                  an independent review.
+                </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">Email and CAN-SPAM.</strong>{' '}
+                  You are the sender of your own emails, not NextCall. If you email US
+                  recipients, comply with the CAN-SPAM Act: use accurate From, subject, and
+                  routing information; identify the message as an advertisement where
+                  required; include your valid physical postal address; provide a working
+                  opt-out; honour opt-outs within 10 business days; and do not send to an
+                  address after the recipient has opted out. Do not use deceptive subject
+                  lines or purchased lists that were obtained unlawfully. Every partner email
+                  must include a clear commission disclosure and an unsubscribe link that
+                  works without requiring a password or payment.
+                </p>
+                <p>
+                  For SMS, WhatsApp, or other messaging, obtain the consent required by
+                  applicable law, identify yourself, and honour opt-outs immediately. If you
+                  are unsure whether a channel or list is permitted, ask us before sending.
+                </p>
               </TermSection>
 
               <TermSection id="prohibited" number="09" title="Prohibited conduct">
@@ -489,39 +575,185 @@ export default function PartnerTermsPage() {
                 </List>
               </TermSection>
 
-              <TermSection id="termination" number="10" title="Termination">
+              <TermSection id="suspension" number="10" title="Suspension and fraud review">
                 <p>
-                  Either party may terminate participation with 30 days written notice.
-                  NextCall may terminate immediately for a material breach, fraud, legal
-                  risk, or conduct that harms customers, partners, or the NextCall brand.
+                  We may suspend a partner account, referral tracking, dashboard access, or
+                  payouts while we investigate suspected fraud, a chargeback pattern, a
+                  material policy breach, a legal or sanctions risk, or conduct that may harm
+                  customers or the NextCall brand. Where lawful and practical, we will tell
+                  you the reason and give you a chance to respond.
                 </p>
                 <p>
-                  Approved but unpaid vested commissions remain payable after termination,
-                  subject to holds, refunds, chargebacks, tax requirements, and fraud review.
-                  Future commissions stop after termination.
+                  Suspension is temporary and is not termination. During a fraud review, we
+                  may hold commission connected to the transactions under review. Valid
+                  commissions that are not connected to the review continue to mature and be
+                  paid under these Terms.
                 </p>
                 <p>
-                  After termination, you must stop using NextCall marks and remove your
-                  referral links. Surviving clauses include payment, tax, confidentiality,
-                  intellectual property, indemnity, limitation of liability, and dispute
-                  resolution.
-                </p>
-              </TermSection>
-
-              <TermSection id="changes" number="11" title="Changes to the program">
-                <p>
-                  We may update these terms, the commission rate, or program rules. Material
-                  changes require at least 30 days notice. Changes are prospective.
-                  Historical commission snapshots are not recalculated.
-                </p>
-                <p>
-                  If you continue participating after the notice period, you accept the
-                  updated terms. If you do not accept them, you may stop participating and
-                  request payment of vested commissions.
+                  If the review clears the activity, we will reinstate the account and
+                  release valid held commission. If it confirms fraud or a material breach,
+                  we may terminate participation and void only the affected commission, to
+                  the extent permitted by law. We will not use a review as a pretext to keep
+                  commission that is validly owed.
                 </p>
               </TermSection>
 
-              <TermSection id="privacy" number="12" title="Privacy and data">
+              <TermSection id="termination" number="11" title="Termination and unpaid commissions">
+                <p>
+                  Either party may terminate participation with 30 days’ written notice.
+                  NextCall may terminate immediately for fraud, a material uncured breach,
+                  legal or sanctions risk, or conduct that harms customers, partners, or the
+                  NextCall brand.
+                </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">Earned and valid unpaid commission.</strong>{' '}
+                  A commission is earned when an eligible transaction is completed before the
+                  effective termination time and the payment is not refunded, reversed,
+                  charged back, or tainted by fraud. A commission is valid when it has passed
+                  the hold, is not subject to a good-faith dispute, and any required tax and
+                  payout verification is complete. Valid unpaid commission remains payable
+                  after termination in the normal monthly cycle, even if the partner account
+                  is closed.
+                </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">What stops at termination.</strong>{' '}
+                  No commission is earned on a renewal or other transaction completed after
+                  the effective termination time. Termination does not create a fee, a
+                  buy-out, or a right to future commissions. It does not cancel commission
+                  that was already earned and valid.
+                </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">Termination for cause or fraud.</strong>{' '}
+                  If we terminate for fraud or an uncured material breach, we may withhold or
+                  void commission connected to the affected conduct and set off amounts
+                  caused by that conduct. Commission unrelated to the cause and otherwise
+                  valid remains payable.
+                </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">Program discontinuation.</strong>{' '}
+                  If NextCall discontinues the program generally, we will give at least 30
+                  days’ notice and pay valid commission earned before the effective date.
+                  No commission is earned from transactions completed after that date.
+                </p>
+                <p>
+                  After termination, you must stop using NextCall marks and remove referral
+                  links and partner-only assets. Payment, tax, confidentiality, intellectual
+                  property, indemnity, limitation of liability, and dispute clauses survive.
+                </p>
+              </TermSection>
+
+              <TermSection id="changes" number="12" title="Changes to these terms">
+                <p>
+                  We may update these Terms, the program rules, or the base commission rate.
+                  For a material change, we will give at least 30 days’ notice by email to the
+                  address on your partner account and by a dashboard or website notice. The
+                  notice will state the change and its effective date. We may make a shorter
+                  change where required by law, to address security or fraud, or to correct a
+                  clear error, but we will explain why.
+                </p>
+                <p>
+                  Changes are prospective. The rate, hold period, attribution window, and
+                  minimum payout recorded in your partner account when you were approved are
+                  not reduced for customers validly attributed before the effective date.
+                  Historical commission snapshots are not recalculated. A program-wide rate
+                  change applies to partners approved after its effective date and does not
+                  reduce your recorded rate unless you agree in writing.
+                </p>
+                <p>
+                  If you do not accept a material change, you may stop participating before
+                  its effective date and request payment of valid earned commission. If you
+                  continue participating after the effective date, you accept the updated
+                  Terms. Nothing in this section removes a right that mandatory law says
+                  cannot be removed.
+                </p>
+              </TermSection>
+
+              <TermSection id="ip" number="13" title="Intellectual property and brand licence">
+                <p>
+                  NextCall owns the NextCall name, logo, marks, product screenshots, copy,
+                  and all related goodwill. We grant you a limited, revocable, non-exclusive,
+                  non-transferable, royalty-free licence to use only the approved partner
+                  assets, only during your participation, and only to promote NextCall in the
+                  manner described in the partner marketing guide.
+                </p>
+                <p>You may not:</p>
+                <List>
+                  <li>alter, crop, recolour, or combine an approved mark in a misleading way;</li>
+                  <li>
+                    register or use a domain, social handle, ad keyword, or business name
+                    that is confusingly similar to NextCall;
+                  </li>
+                  <li>
+                    bid on NextCall brand terms, impersonate NextCall staff, or suggest that
+                    you are NextCall;
+                  </li>
+                  <li>
+                    use the marks after suspension or termination, or in a way that damages
+                    the marks or implies an endorsement you do not have.
+                  </li>
+                </List>
+                <p>
+                  All goodwill from your use of the marks belongs to NextCall. We may revoke
+                  the licence at any time if we reasonably believe your use is misleading,
+                  unlawful, or harmful. You retain ownership of your own original content,
+                  and you are responsible for having the rights needed to use it.
+                </p>
+              </TermSection>
+
+              <TermSection id="disclaimers" number="14" title="Indemnity and limitation of liability">
+                <p>
+                  <strong className="font-medium text-zinc-300">Indemnity.</strong> You will
+                  defend, indemnify, and hold harmless NextCall and its officers, employees,
+                  and contractors from third-party claims, losses, liabilities, damages,
+                  costs, and reasonable legal fees arising from: your marketing, content,
+                  audience, or website; your breach of these Terms or applicable law; your
+                  tax or payout representations; or your infringement or misuse of
+                  intellectual property or personal data.
+                </p>
+                <p>
+                  We will notify you of a covered claim and may control its defence. You will
+                  cooperate, and you may not settle a claim in a way that admits NextCall’s
+                  fault or imposes a non-monetary obligation on NextCall without our written
+                  consent.
+                </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">Disclaimer.</strong> The
+                  program is provided on an as-is and as-available basis. NextCall does not
+                  guarantee approval, traffic, conversions, revenue, or a specific commission
+                  amount. Examples on the partner site are illustrative, not projections.
+                </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">Liability cap.</strong> To the
+                  maximum extent permitted by law, NextCall is not liable for indirect,
+                  incidental, special, consequential, or punitive damages, or for lost
+                  profits, arising from the program. Our aggregate liability arising from the
+                  program will not exceed the greater of (a) the total commission we paid or
+                  owed you in the three months before the event giving rise to the claim, or
+                  (b) US$100. This cap does not apply to fraud or wilful misconduct, death or
+                  personal injury, or liability that cannot be limited by law, and it does not
+                  reduce valid earned commission that we owe you.
+                </p>
+              </TermSection>
+
+              <TermSection id="authority" number="15" title="No authority to bind NextCall">
+                <p>
+                  You are an independent contractor. Nothing in these Terms creates an
+                  employment, agency, partnership, joint venture, franchise, or fiduciary
+                  relationship. You have no authority to bind NextCall, sign a contract for
+                  us, collect payment from a customer, quote a price, promise a feature,
+                  offer a discount, or make a representation about NextCall that we have not
+                  approved in writing.
+                </p>
+                <p>
+                  All customer purchases are made directly with NextCall through Paddle as
+                  Merchant of Record. You must direct pricing, billing, refund, and product
+                  questions to NextCall and may not hold yourself out as authorised to
+                  resolve them. You are responsible for your own taxes, insurance, and
+                  business expenses.
+                </p>
+              </TermSection>
+
+              <TermSection id="privacy" number="16" title="Privacy and data">
                 <p>
                   We process partner account, application, payout, tax, and activity data to
                   operate the program, prevent fraud, comply with law, and communicate with
@@ -532,7 +764,8 @@ export default function PartnerTermsPage() {
                   >
                     Privacy Policy
                   </Link>{' '}
-                  also applies.
+                  also applies. Referral links use a signed first-touch cookie, and the
+                  Privacy Policy explains the 90-day tracking window.
                 </p>
                 <p>
                   Partner-facing reports use business names only. We do not provide partners
@@ -542,53 +775,62 @@ export default function PartnerTermsPage() {
                 </p>
               </TermSection>
 
-              <TermSection id="disclaimers" number="13" title="Disclaimers and liability">
+              <TermSection id="contact" number="17" title="Governing law, disputes, and contact">
                 <p>
-                  The program is provided on an as-is and as-available basis. NextCall does
-                  not guarantee approval, traffic, conversions, revenue, or a specific
-                  commission amount. Any example on the partner site is illustrative and is
-                  not a projection.
+                  These Terms and any dispute arising from them or the program are governed
+                  by the laws of Bangladesh, without regard to conflict-of-law rules.
                 </p>
                 <p>
-                  To the maximum extent permitted by law, NextCall is not liable for
-                  indirect, incidental, special, consequential, or punitive damages, or for
-                  lost profits, arising from the program. Our aggregate liability for
-                  commissions is limited to the eligible commission amount owed for the
-                  relevant transaction. Nothing in these terms limits liability that cannot
-                  be limited by law.
-                </p>
-              </TermSection>
-
-              <TermSection id="contact" number="14" title="Contact and governing law">
-                <p>
-                  Questions about these terms or the program? Email{' '}
+                  <strong className="font-medium text-zinc-300">Dispute process.</strong>{' '}
+                  Before starting court proceedings, send a written notice describing the
+                  dispute and the remedy you seek to{' '}
                   <a
                     href="mailto:support@getnextcall.com"
                     className="text-zinc-300 underline decoration-white/20 underline-offset-2 hover:text-white"
                   >
                     support@getnextcall.com
                   </a>
-                  .
+                  . The parties will try in good faith for 30 days to resolve it. Either party
+                  may seek urgent injunctive relief or enforce intellectual-property rights
+                  without waiting for that period.
                 </p>
                 <p>
-                  Governing law, dispute resolution, and the contracting entity will be
-                  confirmed in the final approved terms. This draft does not select a
-                  jurisdiction or create a binding agreement.
+                  Subject to mandatory law, the courts located in Barishal, Bangladesh have
+                  exclusive jurisdiction over a dispute that is not resolved through the
+                  process above.
+                </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">Notices.</strong> We may
+                  notify you at the email address on your partner account or through the
+                  partner dashboard. Legal notices to NextCall must be sent to
+                  support@getnextcall.com and to NextCall, Holding No 0042, Bhuyian Mansion,
+                  Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh.
+                </p>
+                <p>
+                  If a provision is unenforceable, the rest remains in effect. A failure to
+                  enforce a provision is not a waiver. You may not assign these Terms without
+                  our written consent; we may assign them to a successor or in connection with
+                  a reorganisation. These Terms and the documents they reference are the
+                  entire agreement about the program. The English version controls.
                 </p>
               </TermSection>
             </div>
 
             <div className="mt-12 rounded-2xl border border-[#ff4b00]/20 bg-[#ff4b00]/[0.04] p-5 sm:p-6">
-              <p className="text-sm font-semibold text-white">Ready to make the introduction?</p>
+              <p className="text-sm font-semibold text-white">
+                {IS_DRAFT ? 'This program is not open yet.' : 'Ready to make the introduction?'}
+              </p>
               <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-zinc-400">
-                Applications are reviewed manually. We will contact you if there is a fit.
+                {IS_DRAFT
+                  ? 'The terms are still under legal review. Applications and commission offers are not active. You can review the proposed program and return when the final terms are published.'
+                  : 'Applications are reviewed manually. We will contact you if there is a fit.'}
               </p>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/partners/apply"
+                  href={IS_DRAFT ? '/partners' : '/partners/apply'}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-100"
                 >
-                  Start your application
+                  {IS_DRAFT ? 'See program preview' : 'Start your application'}
                   <ArrowUpRight className="size-4" aria-hidden />
                 </Link>
                 <Link
@@ -601,10 +843,10 @@ export default function PartnerTermsPage() {
             </div>
 
             <p className="mt-6 text-[10px] leading-relaxed text-zinc-600">
-              Version {PARTNER_TERMS_VERSION} · {IS_DRAFT ? 'Draft for legal review — not effective.' : 'Effective.'}{' '}
-              This page is the current program terms draft and does not constitute legal
-              advice. Program availability, commission, and payout terms remain subject to
-              final legal and tax approval.
+              Version {PARTNER_TERMS_VERSION} ·{' '}
+              {IS_DRAFT
+                ? 'Draft for legal review — not effective. This page is a draft and does not constitute legal advice. Program availability, commission, and payout terms remain subject to final legal and tax approval.'
+                : 'Effective. These Terms govern participation in the program from their effective date.'}
             </p>
           </div>
         </div>

@@ -33,6 +33,9 @@ type PaddleEventData = {
     partner_code?: string;
     purpose?: string;
     minutes_added?: string | number;
+    recurring_consent?: string;
+    recurring_consent_version?: string;
+    recurring_consent_at?: string;
   };
   totals?: {
     total?: string | number | null;
@@ -158,6 +161,15 @@ async function activateBusinessFromPaddleData(data: PaddleEventData) {
         paddle_customer_id: data.customer_id,
         status: "active",
         plan_type: planType,
+        ...(planType !== 'trial' && customData.recurring_consent === 'true'
+          ? {
+              recurring_consent: true,
+              recurring_consent_version:
+                customData.recurring_consent_version || 'recurring-monthly-v1',
+              recurring_consent_at:
+                customData.recurring_consent_at || new Date().toISOString(),
+            }
+          : {}),
         ...(isNewBusiness || planChanged
           ? { minutes_limit: minutesLimit, overage_rate: overageRate }
           : {}),

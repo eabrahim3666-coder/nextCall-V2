@@ -21,16 +21,21 @@ import {
   PartnerApplicationAside,
   PartnerApplicationForm,
 } from '@/components/partners/PartnerApplicationForm';
-import { PARTNER_TERMS_VERSION } from '@/lib/partner/constants';
+import { PARTNER_TERMS_STATUS, PARTNER_TERMS_VERSION } from '@/lib/partner/constants';
 import { listPartnerApplicationsForUser } from '@/lib/partner/applications';
 import { isPartnerProgramEnabled } from '@/lib/partner/flags';
 import { applicationReferenceFor } from '@/lib/partner/ids';
 import type { PartnerApplicationDoc } from '@/lib/partner/types';
 
+const IS_DRAFT = PARTNER_TERMS_STATUS !== 'approved';
+
 export const metadata: Metadata = {
-  title: 'Apply to the NextCall Partner Program',
-  description:
-    'Apply to refer businesses to NextCall. Every application is reviewed manually.',
+  title: IS_DRAFT
+    ? 'Partner applications are not open yet | Next Call'
+    : 'Apply to the NextCall Partner Program',
+  description: IS_DRAFT
+    ? 'The NextCall Partner Program Terms are still under legal review, so applications are not open yet.'
+    : 'Apply to refer businesses to NextCall. Every application is reviewed manually.',
   robots: { index: false, follow: false },
 };
 
@@ -94,9 +99,10 @@ function OpeningSoon() {
         Applications are opening soon.
       </h1>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-        The program page is live, but we are completing legal review and payout
-        checks before accepting applications. When the form opens, you will be
-        able to apply here with your Clerk account.
+        The program page is a preview, but the Partner Program Terms are still a
+        draft and we are completing legal and payout checks before accepting
+        applications. When the final terms are approved, you will be able to apply
+        here with your Clerk account.
       </p>
 
       <div className="mt-8 rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] p-4 sm:p-5">
@@ -366,7 +372,7 @@ function StatusUnavailable() {
 export default async function PartnerApplyPage() {
   const { userId } = await auth();
 
-  if (!isPartnerProgramEnabled()) {
+  if (!isPartnerProgramEnabled() || PARTNER_TERMS_STATUS !== 'approved') {
     return (
       <PartnerShell>
         <OpeningSoon />

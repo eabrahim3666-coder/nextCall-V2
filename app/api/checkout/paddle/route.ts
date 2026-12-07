@@ -31,6 +31,7 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
+    const plan = body?.plan as 'trial' | 'standard' | 'premium' | undefined;
 
     // Security Fix: Map the requested plan to the secure environment variable priceId
     // This prevents users from passing a cheaper priceId to the backend
@@ -39,12 +40,31 @@ export async function POST(request: Request) {
       standard: process.env.NEXT_PUBLIC_PADDLE_STANDARD_PRICE_ID,
       premium: process.env.NEXT_PUBLIC_PADDLE_PREMIUM_PRICE_ID
     };
-    
-    const securePriceId = priceIdMap[body.plan as 'trial' | 'standard' | 'premium'];
+
+    if (!plan || !Object.prototype.hasOwnProperty.call(priceIdMap, plan)) {
+      return NextResponse.json({ error: "Invalid plan selected." }, { status: 400 });
+    }
+
+    // A paid subscription renews monthly. Do not create the transaction unless
+    // the client has collected an explicit, affirmative consent to that renewal.
+    if (plan !== 'trial' && body?.recurring_consent !== true) {
+      return NextResponse.json(
+        {
+          error: "Please confirm that you understand the monthly subscription renews until cancelled.",
+          code: "RECURRING_CONSENT_REQUIRED"
+        },
+        { status: 400 }
+      );
+    }
+
+    const securePriceId = priceIdMap[plan];
 
     if (!securePriceId) {
       return NextResponse.json({ error: "Invalid plan selected." }, { status: 400 });
     }
+
+    const consentAt = new Date().toISOString();
+    const consentVersion = 'recurring-monthly-v1';
 
     const paddleApiBase = process.env.PADDLE_API_KEY?.startsWith('pdl_sdbx_') 
       ? 'https://sandbox-api.paddle.com' 
@@ -61,7 +81,10 @@ export async function POST(request: Request) {
         custom_data: {
           clerk_user_id: userId, // Security Fix: Use the secure server-side userId, not the client value
           business_name: body.business_name || "New Business",
-          plan: body.plan,
+          plan,
+          recurring_consent: plan === 'trial' ? 'false' : 'true',
+          recurring_consent_version: plan === 'trial' ? 'not-applicable' : consentVersion,
+          recurring_consent_at: plan === 'trial' ? '' : consentAt,
           ...(body.ref ? { ref: body.ref } : {}),
           ...(partnerFields ?? {})
         }

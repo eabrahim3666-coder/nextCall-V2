@@ -57,13 +57,14 @@ export default function PricingPolicyPage() {
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">3. Billing Cycle & Renewals</h2>
-                        <p>Paid subscriptions (Standard and Premium) are billed monthly in advance. Subscriptions automatically renew at the end of each billing cycle unless you cancel your subscription prior to the renewal date. You may cancel anytime from your Dashboard settings. The renewal date is based on the date you originally upgraded from the Free Trial.</p>
+                        <h2 className="text-lg font-medium text-white mb-3">3. Billing Cycle, Consent & Renewals</h2>
+                        <p>Paid subscriptions (Standard and Premium) are billed monthly in advance. Subscriptions automatically renew at the end of each billing cycle unless you cancel before the renewal date. Before a paid checkout, we ask you to affirmatively confirm that you understand the subscription renews monthly at the price shown plus applicable tax until cancelled, and that you authorize Paddle to charge your payment method for each renewal. The consent box is not pre-checked.</p>
+                        <p className="mt-3">You may cancel anytime from <strong>Dashboard → Settings → Billing</strong> by choosing <strong>Manage or cancel subscription</strong>. This opens Paddle&apos;s secure customer portal, where you can also update your card and download invoices. Cancellation stops future charges; paid access continues until the end of the current billing period. Paddle emails a receipt after each charge, and retained invoices remain available in the portal. The renewal date is based on the date you originally upgraded from the Free Trial.</p>
                     </section>
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">4. Minute Limits & Additional Minutes</h2>
-                        <p>NextCall incurs real-time telephony and AI processing costs from our infrastructure providers. Each plan includes a set number of minutes per billing cycle. If you reach your plan&apos;s minute limit, the Service is temporarily paused — you will never be charged beyond your plan price without an explicit purchase. To keep the Service running, you can buy additional minute packs (billed immediately at the rates shown in Settings → Billing) or upgrade your plan. Additional minute packs are strictly non-refundable once purchased. Unused minutes do not roll over to the next billing cycle.</p>
+                        <p>NextCall incurs real-time telephony and AI processing costs from our infrastructure providers. Each plan includes a set number of minutes per billing cycle. If you reach your plan&apos;s minute limit, the Service is temporarily paused — you will never be charged beyond your plan price without an explicit purchase. To keep the Service running, you can buy additional minute packs (billed immediately at the rates shown in Settings → Billing) or upgrade your plan. Additional minute packs are non-refundable once purchased, except where a mandatory consumer right applies or the charge was duplicate or erroneous. Unused minutes do not roll over to the next billing cycle.</p>
                     </section>
 
                     <section>
@@ -83,7 +84,8 @@ export default function PricingPolicyPage() {
 
                     <section className="border border-white/[0.06] rounded-2xl p-6 bg-white/[0.02]">
                         <h2 className="text-lg font-medium text-white mb-3">8. Refunds</h2>
-                        <p>All billing is handled in accordance with our Refund Policy, which is outlined in Section 5 of our Terms of Service. Refunds are only issued within the first 7 days of an initial paid subscription and do not cover additional minute packs or active renewals. <Link href="/terms#refund-policy" className="text-indigo-400 hover:text-indigo-300">View full Refund Policy</Link>.</p>
+                        <p>Our voluntary policy allows a refund request within <strong>7 days</strong> of an initial paid subscription. Requests go to support@getnextcall.com and are reviewed based on usage and the circumstances. This voluntary policy does not cover additional minute packs or active renewals, and it does not limit any refund or cancellation right that mandatory law gives you.</p>
+                        <p className="mt-3">Paddle is the Merchant of Record. Where a refund is approved, Paddle processes it to the original payment method; timing depends on Paddle and your bank. If you are a consumer in a jurisdiction with a statutory cooling-off or refund right — for example, the EU/UK 14-day withdrawal right where it applies — that right prevails over this policy. Where the law allows a digital service to begin immediately, we may ask you to expressly request that start and acknowledge that the withdrawal right ends after full performance. The <a href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300">Paddle Buyer Terms</a> also apply. <Link href="/terms#refund-policy" className="text-indigo-400 hover:text-indigo-300">View the full Refund Policy</Link>.</p>
                     </section>
 
                     <section>
@@ -91,6 +93,7 @@ export default function PricingPolicyPage() {
                         <p>For any billing inquiries or support requests, please contact us:</p>
                         <p className="mt-3">
                             NextCall (Trade License TRAD/BCC/30653/2026)<br />
+                            Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh<br />
                             Email: <a href="mailto:support@getnextcall.com" className="text-indigo-400 hover:text-indigo-300">support@getnextcall.com</a><br />
                         </p>
                     </section>

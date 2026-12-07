@@ -562,7 +562,7 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
                                     className="flex items-center gap-2 bg-white text-black text-sm font-medium px-6 py-2.5 rounded-full hover:bg-neutral-200 transition-colors disabled:opacity-30"
                                 >
                                     <CreditCard className="w-4 h-4" />
-                                    {portalLoading ? "Loading..." : "Manage Billing & Invoices"}
+                                    {portalLoading ? "Loading..." : "Manage or cancel subscription"}
                                     <ExternalLink className="w-3 h-3" />
                                 </button>
                             )}
@@ -637,10 +637,16 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
                         </div>
                         )}
 
-                        {/* Invoices Notice */}
+                        {/* Billing confirmation and cancellation */}
                         <div className="p-4 rounded-xl bg-black border border-white/5">
                             <p className="text-xs text-[#A7ADBB] leading-relaxed">
-                                <span className="font-semibold text-neutral-300">Need a receipt?</span> Click "Manage Billing & Invoices" above to access the secure Paddle customer portal — update your card, download invoices, or cancel your subscription.
+                                <span className="font-semibold text-neutral-300">Manage or cancel.</span>{" "}
+                                Click "Manage or cancel subscription" above to open Paddle&apos;s secure
+                                customer portal. You can update your card, download invoices, or
+                                cancel. Cancellation stops future charges, and paid access continues
+                                until the end of the current billing period. Paddle, our Merchant of
+                                Record, emails a receipt after each charge; retained invoices stay
+                                available in the portal.
                             </p>
                         </div>
 

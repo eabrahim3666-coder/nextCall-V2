@@ -24,6 +24,7 @@ const PADDLE_TRANSACTION_STORAGE_KEY = "nextcall_pending_paddle_transaction_id";
 export default function Paywall({ refCode, allowTrial = true }: { refCode?: string; allowTrial?: boolean }) {
     const { user } = useUser();
     const [loading, setLoading] = useState<"trial" | "standard" | "premium" | null>(null);
+    const [recurringConsent, setRecurringConsent] = useState(false);
 
     useEffect(() => {
         const script = document.createElement("script");
@@ -40,6 +41,11 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
     }, []);
 
     const handleCheckout = async (plan: "trial" | "standard" | "premium") => {
+        if (plan !== "trial" && !recurringConsent) {
+            alert("Please confirm that you understand the monthly subscription renews until cancelled.");
+            return;
+        }
+
         setLoading(plan);
         const Paddle = getPaddle();
 
@@ -59,6 +65,7 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
                     plan,
                     business_name: user?.firstName || "New Business",
                     ref: refCode || undefined,
+                    recurring_consent: plan === "trial" ? false : recurringConsent,
                 }),
             });
             const data = await response.json();
@@ -183,7 +190,7 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
                         <div>
                             <button
                                 onClick={() => handleCheckout("standard")}
-                                disabled={loading !== null}
+                                disabled={loading !== null || !recurringConsent}
                                 className="w-full bg-black border border-white/5 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-white/[0.1] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                             >
                                 {loading === "standard" ? "Redirecting..." : "Get Standard"}
@@ -231,7 +238,7 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
                             <div>
                                 <button
                                     onClick={() => handleCheckout("premium")}
-                                    disabled={loading !== null}
+                                    disabled={loading !== null || !recurringConsent}
                                     className="w-full bg-white text-black text-sm font-medium px-6 py-3 rounded-full hover:bg-neutral-200 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                                 >
                                     {loading === "premium" ? "Redirecting..." : "Get Premium →"}
@@ -239,6 +246,46 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+                    <label htmlFor="recurring-consent" className="flex cursor-pointer items-start gap-3">
+                        <input
+                            id="recurring-consent"
+                            type="checkbox"
+                            checked={recurringConsent}
+                            onChange={(event) => setRecurringConsent(event.target.checked)}
+                            className="mt-0.5 size-4 shrink-0 accent-[#ff4b00]"
+                        />
+                        <span className="text-xs leading-relaxed text-[#A7ADBB]">
+                            <strong className="font-medium text-white">
+                                I understand the paid plans renew monthly.
+                            </strong>{" "}
+                            Standard and Premium renew automatically at the price shown plus
+                            applicable tax until I cancel. I authorize Paddle to charge my payment
+                            method for each renewal. I can cancel anytime in Settings → Billing.
+                        </span>
+                    </label>
+                    <p className="mt-3 pl-7 text-[11px] leading-relaxed text-neutral-500">
+                        The 3-day trial is $0, requires a card, and does not auto-convert; you
+                        choose a paid plan manually. See the{" "}
+                        <a
+                            href="/pricing-policy"
+                            className="text-neutral-300 underline decoration-white/20 underline-offset-2 hover:text-white"
+                        >
+                            Pricing &amp; Billing Policy
+                        </a>{" "}
+                        and{" "}
+                        <a
+                            href="https://www.paddle.com/legal/buyer-terms"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-neutral-300 underline decoration-white/20 underline-offset-2 hover:text-white"
+                        >
+                            Paddle Buyer Terms
+                        </a>
+                        .
+                    </p>
                 </div>
             </div>
         </div>

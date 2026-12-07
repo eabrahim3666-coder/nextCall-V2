@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
 import { rateLimit } from '@/lib/rate-limit';
-import { PARTNER_TERMS_VERSION } from '@/lib/partner/constants';
+import { PARTNER_TERMS_STATUS, PARTNER_TERMS_VERSION } from '@/lib/partner/constants';
 import {
   validatePartnerApplication,
   type PartnerApplicationFormState,
@@ -33,8 +33,10 @@ export async function submitPartnerApplication(
   _previousState: PartnerApplicationFormState,
   formData: FormData
 ): Promise<PartnerApplicationFormState> {
-  if (!isPartnerProgramEnabled()) {
-    return errorState('Applications are not open yet.');
+  if (!isPartnerProgramEnabled() || PARTNER_TERMS_STATUS !== 'approved') {
+    return errorState(
+      'Applications are not open yet. The partner terms are still under legal review.'
+    );
   }
 
   const { userId } = await auth();

@@ -145,6 +145,58 @@ Placement:
 The partner is responsible for following the disclosure rules of each platform and
 jurisdiction. Legal review of final copy remains an M17 launch gate.
 
+## FTC affiliate disclosure
+
+The US Federal Trade Commission treats a commission as a material connection. When the FTC
+Endorsement Guides apply, the disclosure must be **clear and conspicuous**, in plain language,
+and unavoidable **before or at the point of the recommendation** — not only in a footer, bio,
+“legal” page, or a link that says “affiliate link” without explanation.
+
+- Say what the relationship is: “I may earn a commission if you sign up through my link” or
+  “Paid NextCall partner.” A platform’s paid-partnership label is useful but does not by itself
+  replace the partner’s own disclosure.
+- Keep the disclosure in the same visual and auditory place as the claim. In video, say it in
+  the video and put it in the description; in a podcast, say it near the recommendation; in a
+  newsletter, put it in the same block as the link.
+- Do not describe a paid recommendation as an independent review or an unbiased endorsement.
+  Do not make commission claims that depend on a customer staying subscribed unless you also
+  explain the eligibility and refund rules.
+- The disclosure must not contradict the recommendation (for example, “not sponsored” next to
+  a commission link).
+- Follow the platform’s own branded-content tools and rules in addition to this guidance.
+
+Official reference: [FTC Endorsement Guides](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides).
+
+## Email and CAN-SPAM
+
+If you send marketing email to US recipients, **you are the sender**, not NextCall. The
+CAN-SPAM Act requires:
+
+- accurate “From,” “Reply-To,” and routing information, and a subject line that is not
+  deceptive;
+- a clear identification that the message is an advertisement or solicitation where required;
+- a valid physical postal address for the sender;
+- a clear and conspicuous opt-out mechanism that works without requiring a password, payment,
+  or unnecessary information;
+- honouring an opt-out within **10 business days** and not sending further messages to that
+  address after the request; and
+- monitoring anyone who sends email on your behalf.
+
+Do not use purchased lists unless they were obtained lawfully and the recipients have not
+opted out. Do not spoof headers, use misleading subject lines, or route opt-outs to a page
+that does not work. Keep evidence of opt-out requests and suppression. An unsubscribe link
+must not be hidden behind a login.
+
+For SMS, WhatsApp, or similar messaging, obtain the consent required by applicable law,
+identify the sender, and honour STOP or equivalent opt-outs immediately. Do not send to a
+number that has opted out.
+
+Official reference: [FTC CAN-SPAM compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business).
+
+This guidance is operational, not legal advice. Partners must follow the stricter rule if
+their local law, platform, or audience requires more. Legal review of final campaign copy
+remains an M17 launch gate.
+
 ## Demo line
 
 The kit intentionally contains no invented phone number. A public demo line is a launch

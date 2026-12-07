@@ -1,5 +1,10 @@
 import Link from 'next/link';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { PARTNER_TERMS_STATUS } from '@/lib/partner/constants';
+import { isPartnerProgramEnabled } from '@/lib/partner/flags';
+
+const APPLICATIONS_OPEN =
+  PARTNER_TERMS_STATUS === 'approved' && isPartnerProgramEnabled();
 
 const NAV_LINKS = [
   { href: '/partners#how-it-works', label: 'How it works' },
@@ -57,10 +62,14 @@ export function PartnerShell({ children }: { children: React.ReactNode }) {
               Program terms
             </Link>
             <Link
-              href="/partners/apply"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ff4b00] to-[#ff7a2e] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_10px_26px_-12px_rgba(255,75,0,0.75)] transition-all duration-200 hover:shadow-[0_14px_32px_-12px_rgba(255,75,0,0.95)] active:scale-[0.98]"
+              href={APPLICATIONS_OPEN ? '/partners/apply' : '/partners/terms'}
+              className={
+                APPLICATIONS_OPEN
+                  ? 'group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ff4b00] to-[#ff7a2e] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_10px_26px_-12px_rgba(255,75,0,0.75)] transition-all duration-200 hover:shadow-[0_14px_32px_-12px_rgba(255,75,0,0.95)] active:scale-[0.98]'
+                  : 'group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-[13px] font-semibold text-zinc-300 transition-colors hover:border-white/30 hover:text-white'
+              }
             >
-              Apply now
+              {APPLICATIONS_OPEN ? 'Apply now' : 'Preview draft terms'}
               <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
             </Link>
           </div>
@@ -95,7 +104,7 @@ export function PartnerShell({ children }: { children: React.ReactNode }) {
                   Commission
                 </Link>
                 <Link href="/partners/apply" className="transition-colors hover:text-white">
-                  Apply
+                  {APPLICATIONS_OPEN ? 'Apply' : 'Application status'}
                 </Link>
                 <Link href="/partners/terms" className="transition-colors hover:text-white">
                   Partner terms
