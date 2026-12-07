@@ -19,6 +19,23 @@ function entityCount(
 }
 
 /**
+ * `risk_status` is intentionally not in Astra's shared filter allow-list, so a
+ * filtered count would fail the launch page. Read commission risk states through
+ * the indexed `entity` path and count them locally instead of requiring a schema
+ * migration just to render diagnostics.
+ */
+async function countCommissionsInRiskReview(): Promise<number> {
+  const rows = (await withRetry(() =>
+    getPartnerCollection('partners')
+      .find({ entity: PARTNER_ENTITIES.commissions })
+      .limit(100000)
+      .project({ risk_status: 1 })
+      .toArray()
+  )) as Array<{ risk_status?: string }>;
+  return rows.filter((row) => row.risk_status === 'review').length;
+}
+
+/**
  * Read-only launch counters. A failed read must reject so the page can show
  * “unavailable” rather than an optimistic zero. No partner or customer text
  * is selected.
@@ -41,7 +58,7 @@ export async function readPartnerLaunchMetrics(): Promise<PartnerLaunchMetrics> 
     entityCount(PARTNER_ENTITIES.payouts, {
       status: { $in: ['requested', 'approved', 'processing'] },
     }),
-    entityCount(PARTNER_ENTITIES.commissions, { risk_status: 'review' }),
+    countCommissionsInRiskReview(),
     entityCount(PARTNER_ENTITIES.notifications, { status: 'failed' }),
     entityCount(PARTNER_ENTITIES.notifications, { status: 'sent_unknown' }),
   ])) as [number, number, number, number, number, number, number, number];
