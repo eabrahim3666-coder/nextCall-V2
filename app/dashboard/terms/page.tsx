@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LEGAL_LAST_UPDATED_LABEL } from "@/lib/legal";
 
 export default function TermsPage() {
     return (
@@ -9,13 +10,14 @@ export default function TermsPage() {
                 </Link>
 
                 <h1 className="text-3xl font-semibold tracking-tight mb-2">Terms of Service</h1>
-                <p className="text-xs text-[#A7ADBB] mb-12">Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+                <p className="text-xs text-[#A7ADBB] mb-12">Last updated: {LEGAL_LAST_UPDATED_LABEL}</p>
 
                 <div className="space-y-10 text-sm text-neutral-300 leading-relaxed">
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">1. Agreement to Terms</h2>
                         <p>These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity (&quot;you&quot;) and NextCall (Trade License No: TRAD/BCC/30653/2026), concerning your access to and use of the https://www.getnextcall.com website as well as any related application or service.</p>
+                        <p className="mt-3">NextCall is a sole proprietorship owned and operated from Bangladesh. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 4).</p>
                     </section>
 
                     <section>
@@ -27,14 +29,22 @@ export default function TermsPage() {
                         </ul>
                     </section>
 
+                    <section className="border border-white/5 rounded-2xl p-6 bg-black">
+                        <h2 id="service-region" className="text-lg font-medium text-white mb-3">3. Service Region, Phone Numbers &amp; Carrier Availability</h2>
+                        <p><strong>Customers:</strong> the NextCall service is currently offered to customers located in the United States only. We do not currently offer the service to customers in other countries. If you are outside the United States, do not purchase a plan until we announce availability in your country on this page.</p>
+                        <p className="mt-3"><strong>Phone numbers:</strong> NextCall provides US phone numbers (+1) through our telephony provider, Telnyx, for use with the Service.</p>
+                        <p className="mt-3"><strong>Calling and messaging limitations:</strong> A US number can technically be reached from another country, but inbound calls, outbound calls, and SMS depend on carrier routing, Telnyx country and number restrictions, outbound voice profiles, verification, and SMS requirements. We do not guarantee that a number will work from, or connect to, every country, and international outbound calling or messaging is not enabled by default. If a country does not support a call or SMS route, we do not represent it as supported. You are responsible for the countries you permit calls from and for the consent and disclosure rules that apply to your callers.</p>
+                    </section>
+
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">3. Account Registration & Eligibility</h2>
+                        <h2 className="text-lg font-medium text-white mb-3">4. Account Registration & Eligibility</h2>
                         <p>You must create an account to use the Service. You represent and warrant that you are at least <strong>18 years of age</strong> (or the age of legal majority in your jurisdiction) and have the legal capacity to enter into these Terms. If you are using the Service on behalf of a business entity, you represent that you have the authority to bind that entity to these Terms. You are responsible for maintaining the confidentiality of your account credentials (managed via Clerk) and for all activities that occur under your account.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">4. Subscriptions & Billing</h2>
+                        <h2 className="text-lg font-medium text-white mb-3">5. Subscriptions & Billing</h2>
                         <ul className="list-disc list-inside space-y-2 mt-3">
+                            <li><strong>Eligibility:</strong> The Service is currently offered to customers located in the United States only. See <a href="#service-region" className="text-[#ff4b00] hover:text-[#ff4b00]">Section 3</a>.</li>
                             <li><strong>Subscription Plans:</strong> The Service is offered on a recurring subscription basis (e.g., Standard, Premium). Paid subscriptions automatically renew at the end of each monthly billing cycle unless cancelled before the renewal date.</li>
                             <li><strong>Recurring consent:</strong> Before a paid checkout, you must affirmatively confirm that you understand the subscription renews monthly at the price shown plus applicable tax until cancelled, and that you authorize Paddle to charge your payment method for each renewal. The consent box is not pre-checked. The 3-day trial is $0, requires a card, and does not auto-convert; you must choose a paid plan manually.</li>
                             <li><strong>Payment Processing:</strong> Payments are processed securely via <strong>Paddle</strong> (our Merchant of Record) or other authorized payment providers. You agree to pay all applicable fees and taxes. Paddle&apos;s <a href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300">Buyer Terms</a> also apply.</li>
@@ -42,7 +52,7 @@ export default function TermsPage() {
                             <li><strong>Cancellation:</strong> You may cancel anytime from Dashboard → Settings → Billing by choosing <strong>Manage or cancel subscription</strong>. This opens Paddle&apos;s secure customer portal. Cancellation stops future charges, and paid access continues until the end of the current billing period.</li>
                             <li><strong>Failed Payments:</strong> If a payment fails, we reserve the right to suspend your access to the Service until the outstanding balance is paid.</li>
                             <li><strong>Price Changes:</strong> We may modify our pricing upon reasonable advance notice to you.</li>
-                            <li><strong>Refunds:</strong> Subscription fees are non-refundable, except as expressly set forth in Section 5 (Refund Policy) or required by applicable law.</li>
+                            <li><strong>Refunds:</strong> Subscription fees are non-refundable, except as expressly set forth in the Refund Policy (Section 6) or required by applicable law.</li>
                         </ul>
                     </section>
 
@@ -147,7 +157,7 @@ export default function TermsPage() {
                         <h2 className="text-lg font-medium text-white mb-3">20. Contact Information & Legal Notices</h2>
                         <p>If you have any questions, notices, or legal requests regarding these Terms or the Service, please contact us at:</p>
                         <p className="mt-3">
-                            Legal Entity: NextCall<br />Registration Number: Trade License TRAD/BCC/30653/2026<br />Official Website: <a href="https://www.getnextcall.com" className="text-[#ff4b00] hover:text-[#ff4b00]">https://www.getnextcall.com</a><br />Support Email: <a href="mailto:support@getnextcall.com" className="text-[#ff4b00] hover:text-[#ff4b00]">support@getnextcall.com</a><br />Physical Business Address: Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh
+                            Legal name: NextCall<br />Legal form: Sole proprietorship (Bangladesh)<br />Trade Licence: TRAD/BCC/30653/2026<br />Customers served: United States only<br />Official Website: <a href="https://www.getnextcall.com" className="text-[#ff4b00] hover:text-[#ff4b00]">https://www.getnextcall.com</a><br />Support Email: <a href="mailto:support@getnextcall.com" className="text-[#ff4b00] hover:text-[#ff4b00]">support@getnextcall.com</a><br />Physical Business Address: Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh
                         </p>
                     </section>
                 </div>

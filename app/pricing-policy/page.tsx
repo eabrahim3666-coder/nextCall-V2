@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LEGAL_LAST_UPDATED_LABEL } from "@/lib/legal";
 
 export default function PricingPolicyPage() {
     return (
@@ -9,13 +10,14 @@ export default function PricingPolicyPage() {
                 </Link>
 
                 <h1 className="text-3xl font-semibold tracking-tight mb-2">Pricing & Billing Policy</h1>
-                <p className="text-xs text-neutral-500 mb-12">Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+                <p className="text-xs text-neutral-500 mb-12">Last updated: {LEGAL_LAST_UPDATED_LABEL}</p>
 
                 <div className="space-y-10 text-sm text-neutral-300 leading-relaxed">
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">1. Subscription Plans & Features</h2>
                         <p>NextCall offers three subscription tiers. All prices are listed in USD unless otherwise stated. By selecting a plan, you agree to the recurring monthly fees and features associated with that tier.</p>
+                        <p className="mt-3"><strong>Availability:</strong> NextCall is currently offered to customers located in the United States only. Plans include US (+1) phone numbers supplied through Telnyx. Calls and SMS between the US and other countries depend on carrier and Telnyx routing, verification, and messaging requirements, so we do not offer service to, or guarantee calling or messaging in, other countries at this time. NextCall is a sole proprietorship operated from Bangladesh and is not a US company; Paddle acts as the Merchant of Record for payments.</p>
 
                         <div className="mt-6 space-y-4">
                             <div className="border border-white/[0.06] rounded-2xl p-6 bg-white/[0.02]">
@@ -59,7 +61,8 @@ export default function PricingPolicyPage() {
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">3. Billing Cycle, Consent & Renewals</h2>
                         <p>Paid subscriptions (Standard and Premium) are billed monthly in advance. Subscriptions automatically renew at the end of each billing cycle unless you cancel before the renewal date. Before a paid checkout, we ask you to affirmatively confirm that you understand the subscription renews monthly at the price shown plus applicable tax until cancelled, and that you authorize Paddle to charge your payment method for each renewal. The consent box is not pre-checked.</p>
-                        <p className="mt-3">You may cancel anytime from <strong>Dashboard → Settings → Billing</strong> by choosing <strong>Manage or cancel subscription</strong>. This opens Paddle&apos;s secure customer portal, where you can also update your card and download invoices. Cancellation stops future charges; paid access continues until the end of the current billing period. Paddle emails a receipt after each charge, and retained invoices remain available in the portal. The renewal date is based on the date you originally upgraded from the Free Trial.</p>
+                        <p className="mt-3">You can change how your plan renews at any time from <strong>Dashboard → Settings → Billing</strong>. <strong>Automatic monthly renewal</strong> (the default) lets Paddle charge your saved payment method each month until you cancel. <strong>Pay manually each month</strong> stops automatic charging: your plan is not renewed until you complete a payment yourself from the same screen, and if no payment is made by the end of the paid period the Service pauses until you pay. Switching to manual renewal takes effect at the end of the period you have already paid for; switching back to automatic renewal cancels any pending end-of-period cancellation.</p>
+                        <p className="mt-3">To cancel, choose <strong>Manage or cancel subscription</strong>, which opens Paddle&apos;s secure customer portal, where you can also update your card and download invoices. Cancellation stops future charges; paid access continues until the end of the current billing period. Paddle emails a receipt after each charge, and retained invoices remain available in the portal. The renewal date is based on the date you originally upgraded from the Free Trial.</p>
                     </section>
 
                     <section>

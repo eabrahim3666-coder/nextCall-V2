@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LEGAL_LAST_UPDATED_LABEL } from "@/lib/legal";
 
 export default function PrivacyPage() {
     return (
@@ -9,13 +10,13 @@ export default function PrivacyPage() {
                 </Link>
 
                 <h1 className="text-3xl font-semibold tracking-tight mb-2">Privacy Policy</h1>
-                <p className="text-xs text-[#A7ADBB] mb-12">Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+                <p className="text-xs text-[#A7ADBB] mb-12">Last updated: {LEGAL_LAST_UPDATED_LABEL}</p>
 
                 <div className="space-y-10 text-sm text-neutral-300 leading-relaxed">
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">1. Introduction</h2>
-                        <p>NextCall is an officially registered business entity (Trade License No: TRAD/BCC/30653/2026), operating and offering AI voice agent and automated call handling services through https://www.getnextcall.com. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice or our practices with regard to your personal information, please contact us at support@getnextcall.com.</p>
+                        <p>NextCall is a sole proprietorship registered in Bangladesh (Trade License No: TRAD/BCC/30653/2026) and operated from Bangladesh; it is not a US company, LLC, or corporation. It offers AI voice agent and automated call handling services through https://www.getnextcall.com to customers in the United States only. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice or our practices with regard to your personal information, please contact us at support@getnextcall.com.</p>
                     </section>
 
                     <section>
@@ -146,7 +147,9 @@ export default function PrivacyPage() {
                         <h2 className="text-lg font-medium text-white mb-3">13. Contact Information & Legal Entity</h2>
                         <ul className="list-disc list-inside space-y-2 mt-3">
                             <li><strong>Legal Business Name:</strong> NextCall</li>
+                            <li><strong>Legal Form:</strong> Sole proprietorship (Bangladesh)</li>
                             <li><strong>Trade License No:</strong> TRAD/BCC/30653/2026</li>
+                            <li><strong>Customers served:</strong> United States only</li>
                             <li><strong>Official Website:</strong> https://www.getnextcall.com</li>
                             <li><strong>Official Contact Email:</strong> support@getnextcall.com</li>
                             <li><strong>Business Address:</strong> Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh</li>

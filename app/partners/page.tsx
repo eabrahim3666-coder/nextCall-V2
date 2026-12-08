@@ -75,7 +75,7 @@ const AUDIENCE_CARDS = [
   {
     icon: Megaphone,
     title: 'Creators & communities',
-    body: 'Share tools you genuinely use with founders, operators, and service businesses. Fit and honest promotion matter more than follower count.',
+    body: 'Share tools you genuinely use with founders, operators, and US service businesses. Fit and honest promotion matter more than follower count.',
   },
   {
     icon: Sparkles,
@@ -144,7 +144,7 @@ const FAQ_ITEMS = [
   {
     question: 'Who can join the NextCall Partner Program?',
     answer:
-      'Partners are independent contractors who are 18 or older, have an accurate partner account and payout information, and can promote NextCall honestly. You cannot refer your own business, a business you already own or control, or an existing NextCall customer.',
+      'Partners are independent contractors who are 18 or older, can give accurate identity and payout information, and can promote NextCall honestly. You can join from any country if you can receive commission through a supported payment method, such as a Payoneer account in good standing. NextCall is sold to customers in the United States only, so referrals should be US businesses; that restriction does not limit where you live. You cannot refer your own business, a business you already own or control, or an existing NextCall customer.',
   },
   {
     question: 'How much is the commission?',
@@ -290,6 +290,10 @@ export default function PartnersPage() {
               <span className="inline-flex items-center gap-1.5">
                 <Check className="size-3.5 text-emerald-400" aria-hidden />
                 Monthly Payoneer payouts
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="size-3.5 text-emerald-400" aria-hidden />
+                Open to partners worldwide
               </span>
             </div>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LEGAL_LAST_UPDATED_LABEL } from "@/lib/legal";
 
 export default function PrivacyPage() {
     return (
@@ -9,13 +10,13 @@ export default function PrivacyPage() {
                 </Link>
 
                 <h1 className="text-3xl font-semibold tracking-tight mb-2">Privacy Policy</h1>
-                <p className="text-xs text-neutral-500 mb-12">Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+                <p className="text-xs text-neutral-500 mb-12">Last updated: {LEGAL_LAST_UPDATED_LABEL}</p>
 
                 <div className="space-y-10 text-sm text-neutral-300 leading-relaxed">
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">1. Introduction</h2>
-                        <p>NextCall is an officially registered business entity (Trade License No: TRAD/BCC/30653/2026), operating and offering AI voice agent and automated call handling services through https://www.getnextcall.com. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice or our practices with regard to your personal information, please contact us at support@getnextcall.com.</p>
+                        <p>NextCall is a sole proprietorship registered in Bangladesh (Trade License No: TRAD/BCC/30653/2026) and operated from Bangladesh; it is not a US company, LLC, or corporation. It offers AI voice agent and automated call handling services through https://www.getnextcall.com to customers in the United States only. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice or our practices with regard to your personal information, please contact us at support@getnextcall.com.</p>
                     </section>
 
                     <section>
@@ -155,6 +156,7 @@ export default function PrivacyPage() {
                         <p>We use cookies and similar tracking technologies to maintain user sessions (via Clerk), analyze usage patterns, and improve the Service. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.</p>
                         <p className="mt-3"><strong>Partner referral cookie.</strong> If you arrive through a NextCall partner referral link, we may set a first-party cookie named <code className="rounded bg-white/[0.06] px-1 py-0.5 text-[11px]">nc_partner_ref</code> for up to <strong>90 days</strong>. It is HttpOnly, SameSite=Lax, and signed so it cannot be read or altered by page scripts. The cookie stores a partner code, a click identifier, and issue and expiry times. It does not store your name, email address, phone number, or payment details.</p>
                         <p className="mt-3">We use this cookie, together with a server-side click record, to attribute a later signup or purchase to the referring partner and calculate commission. The cookie is first-party and is not used for cross-site behavioural advertising. If you block or delete it, the referral may not be attributed and the partner may not earn a commission. Our backend attribution record may outlive the cookie so that a valid attribution and commission can be verified.</p>
+                        <p className="mt-3"><strong>Partner data.</strong> Partners may live in any country. For partners we collect application details, country, contact details, the email connected to a Payoneer account, and tax information or documentation needed to pay commission.</p>
                     </section>
 
                     <section>
@@ -171,7 +173,9 @@ export default function PrivacyPage() {
                         <h2 className="text-lg font-medium text-white mb-3">14. Contact Information & Legal Entity</h2>
                         <ul className="list-disc list-inside space-y-2 mt-3">
                             <li><strong>Legal Business Name:</strong> NextCall</li>
+                            <li><strong>Legal Form:</strong> Sole proprietorship (Bangladesh)</li>
                             <li><strong>Trade License No:</strong> TRAD/BCC/30653/2026</li>
+                            <li><strong>Customers served:</strong> United States only</li>
                             <li><strong>Official Website:</strong> https://www.getnextcall.com</li>
                             <li><strong>Official Contact Email:</strong> support@getnextcall.com</li>
                             <li><strong>Business Address:</strong> Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh</li>

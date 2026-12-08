@@ -211,9 +211,13 @@ export function PartnerApplicationForm({
               placeholder="e.g. Bangladesh"
               defaultValue={values.country}
               aria-invalid={Boolean(errors.country)}
-              aria-describedby={describedBy('country', errors.country)}
+              aria-describedby={describedBy('country', errors.country, true)}
               className={inputClass(Boolean(errors.country))}
             />
+            <p id="country-help" className="mt-1.5 text-[11px] leading-relaxed text-zinc-600">
+              Any country can apply. NextCall sells to US customers only, so tell us
+              how you reach US businesses.
+            </p>
             <FieldError field="country" message={errors.country} />
           </div>
 
@@ -374,8 +378,9 @@ export function PartnerApplicationForm({
               <option value="W-8BEN-E">W-8BEN-E — entity outside the U.S.</option>
             </select>
             <p id="tax_form_type-help" className="mt-1.5 text-[11px] leading-relaxed text-zinc-600">
-              We may request the completed form before your first payout. This is
-              not tax advice.
+              Pick the form that matches you; this only helps us identify what we may
+              need. We will confirm the exact documents required for your country
+              before a payout. Not tax advice.
             </p>
             <FieldError field="tax_form_type" message={errors.tax_form_type} />
           </div>

@@ -188,14 +188,36 @@ export default function PartnerTermsPage() {
               </p>
               <p className="mt-2 text-xs leading-relaxed text-zinc-400">
                 These Terms are between <strong className="font-medium text-zinc-200">NextCall</strong>,
-                a business registered in Bangladesh under Trade License No.
-                TRAD/BCC/30653/2026, with its business and registered address for notices at
-                Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar,
+                a sole proprietorship owned and operated from Bangladesh and registered
+                under Trade Licence No. TRAD/BCC/30653/2026, with its business address for
+                notices at Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar,
                 Barishal - 8200, Bangladesh (“NextCall”, “we”, “us”), and the approved
-                partner (“Partner”, “you”).
+                partner (“Partner”, “you”). NextCall is not a US company, LLC, or
+                corporation.
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-500">
-                Legal notices: support@getnextcall.com · Website: https://www.getnextcall.com
+              <dl className="mt-3 grid gap-1.5 text-xs text-zinc-500 sm:grid-cols-[150px_minmax(0,1fr)]">
+                <dt>Legal form</dt>
+                <dd className="text-zinc-400">Sole proprietorship (Bangladesh)</dd>
+                <dt>Trade name</dt>
+                <dd className="text-zinc-400">NextCall</dd>
+                <dt>Trade Licence</dt>
+                <dd className="text-zinc-400">TRAD/BCC/30653/2026</dd>
+                <dt>Proprietor</dt>
+                <dd className="text-amber-300/80">[PLACEHOLDER: proprietor&rsquo;s name]</dd>
+                <dt>Issuing authority</dt>
+                <dd className="text-amber-300/80">[PLACEHOLDER: authority that issued the trade licence]</dd>
+                <dt>Business address</dt>
+                <dd className="text-zinc-400">
+                  Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar,
+                  Barishal - 8200, Bangladesh
+                </dd>
+                <dt>Support</dt>
+                <dd className="text-zinc-400">support@getnextcall.com</dd>
+              </dl>
+              <p className="mt-2 text-[11px] leading-relaxed text-zinc-600">
+                The two placeholders above are filled in only from the approved trade
+                licence and are subject to legal review. Website:
+                https://www.getnextcall.com
               </p>
             </div>
 
@@ -247,12 +269,31 @@ export default function PartnerTermsPage() {
                   independent contractors, not employees, agents, resellers, franchisees,
                   or legal representatives of NextCall.
                 </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">Where partners can join.</strong>{' '}
+                  You may apply from any country if you can promote NextCall legitimately
+                  and receive commission through a supported payment method. Your country is
+                  separate from where NextCall sells: the NextCall service is currently
+                  offered to customers in the United States only, with US (+1) phone
+                  numbers, so referrals should be US businesses. That customer restriction
+                  does not limit where a partner may live or work from.
+                </p>
                 <p>To participate, you must:</p>
                 <List>
                   <li>be at least 18 years old and legally able to enter a contract;</li>
                   <li>
-                    hold a valid partner account with accurate business and payout
-                    information;
+                    give accurate identity, business, and payout information; fake or
+                    impersonated applications are rejected;
+                  </li>
+                  <li>
+                    be a valid Payoneer customer in good standing, able to receive USD
+                    payments at the Payoneer email you give us; if a payment method is not
+                    supported or the payment provider blocks the payment, a payout cannot be
+                    promised;
+                  </li>
+                  <li>
+                    not be subject to applicable sanctions or payment restrictions, and not
+                    refer anything in breach of them;
                   </li>
                   <li>be approved by NextCall and accept these terms;</li>
                   <li>
@@ -263,6 +304,11 @@ export default function PartnerTermsPage() {
                     existing NextCall customer, or a related party.
                   </li>
                 </List>
+                <p>
+                  Referrals must be businesses that can lawfully use the service in the
+                  supported market. If you are unsure whether your country or payment method
+                  is supported, ask us before promoting.
+                </p>
                 <p>
                   V1 is a referral-only program. It does not include reseller or
                   co-branded pages, tiered rates, coupons, a partner API, automated
@@ -280,7 +326,8 @@ export default function PartnerTermsPage() {
                   Applications are reviewed manually. Approval is not automatic and is not
                   guaranteed. We may approve, reject, request more information, or close an
                   application. We may also decline applications that create fraud,
-                  brand-safety, tax, or compliance risk.
+                  brand-safety, sanctions, tax, or compliance risk, or where we cannot pay
+                  commission to the payout method offered.
                 </p>
                 <p>
                   One application per partner or business is permitted. Duplicate or
@@ -339,13 +386,15 @@ export default function PartnerTermsPage() {
                 </p>
                 <p>
                   <strong className="font-medium text-zinc-300">Lifetime commission.</strong>{' '}
-                  Subject to this section and Section 11, your {RATE_LABEL} rate applies for
-                  the life of each validly attributed customer relationship, including
-                  renewals, while you remain an approved partner in good standing.
-                  “Lifetime” means the duration of that customer relationship under these
-                  Terms. It does not survive your termination, a program-wide
-                  discontinuation, or a fraud determination, and it does not create
-                  commission on a transaction completed after termination.
+                  Subject to this section and Section 11, your {RATE_LABEL} rate stays
+                  attached to every validly attributed customer for as long as that
+                  customer keeps paying for NextCall. “Lifetime” means the duration of
+                  that customer relationship under these Terms. It ends only if NextCall
+                  terminates your account for fraud, a material breach, legal or
+                  sanctions risk, or if the program is discontinued. Choosing to leave
+                  the program yourself does not end it (see Section 11). The rate is
+                  never paid twice on one payment, and a refund, chargeback, or reversed
+                  payment removes the commission for that payment.
                 </p>
                 <p>
                   Your rate is recorded in your partner account when you are approved. A
@@ -450,9 +499,11 @@ export default function PartnerTermsPage() {
                     Payoneer password.
                   </li>
                   <li>
-                    Payoneer is a third-party service. Its terms, limits, and fees apply.
-                    NextCall is not responsible for Payoneer account restrictions or
-                    delays.
+                    Payoneer is a third-party service. Its terms, country availability,
+                    limits, and fees apply. We can pay only to a partner who is a valid
+                    Payoneer customer in good standing; if Payoneer does not support your
+                    country or blocks the payment, we cannot promise or complete a payout
+                    through it.
                   </li>
                   <li>
                     We may adjust or withhold a payout to correct an error, comply with law,
@@ -464,12 +515,23 @@ export default function PartnerTermsPage() {
               <TermSection id="taxes" number="07" title="Taxes and currency">
                 <p>
                   Partners are independent contractors and are responsible for their own
-                  taxes, filings, and records. NextCall does not provide tax, legal, or
-                  accounting advice.
+                  taxes, filings, and records, including any tax that applies in your own
+                  country. NextCall does not provide tax, legal, or accounting advice.
                 </p>
                 <p>
-                  We may request a tax form and valid payout information before paying
-                  commission. We may withhold amounts where required by law.
+                  To meet our own tax obligations, we may ask for tax information or
+                  documentation before paying commission. The documents we ask for depend on
+                  your country and status, and we may withhold amounts where required by law.
+                </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">
+                    [TAX REVIEW] US withholding and information returns.
+                  </strong>{' '}
+                  NextCall is a sole proprietorship operated from Bangladesh and is not a US
+                  company. Whether NextCall must collect a US tax form or file a US
+                  information return for a partner depends on the partner’s country and
+                  status. That position is still being reviewed, so no form is mandatory for
+                  every partner today; we will list what is required in the final terms.
                 </p>
                 <p>
                   V1 commissions and payouts are denominated in USD. Your bank or Payoneer
@@ -607,26 +669,33 @@ export default function PartnerTermsPage() {
                 </p>
                 <p>
                   <strong className="font-medium text-zinc-300">Earned and valid unpaid commission.</strong>{' '}
-                  A commission is earned when an eligible transaction is completed before the
-                  effective termination time and the payment is not refunded, reversed,
-                  charged back, or tainted by fraud. A commission is valid when it has passed
-                  the hold, is not subject to a good-faith dispute, and any required tax and
-                  payout verification is complete. Valid unpaid commission remains payable
-                  after termination in the normal monthly cycle, even if the partner account
-                  is closed.
+                  A commission is earned when an eligible transaction of an attributed
+                  customer is completed while this Section 11 permits it, and the payment is
+                  not refunded, reversed, charged back, or tainted by fraud. A commission
+                  is valid when it has passed the hold, is not subject to a good-faith
+                  dispute, and any required tax and payout verification is complete.
+                  Valid unpaid commission remains payable after termination in the normal
+                  monthly cycle, even if the partner account is closed.
                 </p>
                 <p>
-                  <strong className="font-medium text-zinc-300">What stops at termination.</strong>{' '}
-                  No commission is earned on a renewal or other transaction completed after
-                  the effective termination time. Termination does not create a fee, a
-                  buy-out, or a right to future commissions. It does not cancel commission
-                  that was already earned and valid.
+                  <strong className="font-medium text-zinc-300">Leaving the program yourself.</strong>{' '}
+                  If you end your participation, commission keeps accruing on renewals of
+                  customers already attributed to you while their subscriptions stay active,
+                  as long as your partner account is not closed. Choose “keep my account
+                  active after leaving” in your partner dashboard to keep it open; its
+                  balance keeps growing and you receive the monthly statement and payout.
+                  Referral links stop working, you stop receiving new customers, and new
+                  customer relationships do not earn commission after you leave.
                 </p>
                 <p>
-                  <strong className="font-medium text-zinc-300">Termination for cause or fraud.</strong>{' '}
-                  If we terminate for fraud or an uncured material breach, we may withhold or
+                  <strong className="font-medium text-zinc-300">Termination by NextCall.</strong>{' '}
+                  If we terminate your participation, we will give you written reasons, and
+                  you may ask for a human review. No commission is earned on a renewal or
+                  other transaction completed after the effective termination time, except
+                  commission already earned or valid at that time, which stays payable. If
+                  we terminate for fraud or an uncured material breach, we may withhold or
                   void commission connected to the affected conduct and set off amounts
-                  caused by that conduct. Commission unrelated to the cause and otherwise
+                  caused by that conduct; commission unrelated to the cause and otherwise
                   valid remains payable.
                 </p>
                 <p>
@@ -805,6 +874,17 @@ export default function PartnerTermsPage() {
                   partner dashboard. Legal notices to NextCall must be sent to
                   support@getnextcall.com and to NextCall, Holding No 0042, Bhuyian Mansion,
                   Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh.
+                </p>
+                <p>
+                  <strong className="font-medium text-zinc-300">
+                    [LEGAL REVIEW] Governing law and jurisdiction.
+                  </strong>{' '}
+                  Bangladesh law and the courts of Barishal are the starting position above
+                  because NextCall is operated from there as a sole proprietorship and is not
+                  a US company. A partner may live in any country, and whether a foreign court
+                  would apply this clause or a mandatory law of your own country cannot be
+                  promised. Our lawyer will confirm the final wording before these Terms take
+                  effect.
                 </p>
                 <p>
                   If a provision is unenforceable, the rest remains in effect. A failure to
