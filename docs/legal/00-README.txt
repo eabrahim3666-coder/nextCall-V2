@@ -1,7 +1,9 @@
 ==============================================================================
 NEXTCALL — LEGAL & PARTNER TEXT EXPORT
+Location: docs/legal/   (inside the NextCall project folder)
 Exported: from the running app (localhost:3100) after the legal revision v3.
 Every file below is the plain text the website actually publishes today.
+To refresh: open the page, copy the text, and replace the file contents.
 ==============================================================================
 
 FILES
