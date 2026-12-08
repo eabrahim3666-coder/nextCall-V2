@@ -1,0 +1,198 @@
+==============================================================================
+NEXTCALL PARTNER PROGRAM TERMS (draft) — full published text
+==============================================================================
+Source page : app/partners/terms/page.tsx  →  https://www.getnextcall.com/partners/terms
+Status      : Draft v1 — NOT effective. Applications, referral tracking and commission are paused.
+Captured    : from the running dev server (localhost:3100), legal revision v3.
+
+------------------------------------------------------------------------------
+WHAT TO LOOK AT IN THIS FILE
+------------------------------------------------------------------------------
+This is everything the /partners/terms page publishes today, in page order:
+entity block → draft notice → sections 01–17 → contact.
+
+==============================================================================
+BEGIN PUBLISHED TEXT
+==============================================================================
+
+Partner Program Terms
+These terms describe the V1 referral partner program: a 20% commission on eligible net revenue, first-touch attribution, and monthly Payoneer payouts.
+Contracting entity and notices
+These Terms are between NextCall, a sole proprietorship owned and operated from Bangladesh and registered under Trade Licence No. TRAD/BCC/30653/2026, with its business address for notices at Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh (“NextCall”, “we”, “us”), and the approved partner (“Partner”, “you”). NextCall is not a US company, LLC, or corporation.
+Legal form
+Sole proprietorship (Bangladesh)
+Trade name
+NextCall
+Proprietor
+Md. Emon Akon
+Trade Licence
+TRAD/BCC/30653/2026, issued by Barishal City Corporation on 27 September 2026 and valid until 30 June 2027
+Business address
+Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh
+Support
+support@getnextcall.com
+These details are taken from NextCall’s E-Trade Licence (online copy) issued by Barishal City Corporation. Trade licences in Bangladesh are renewed annually, and the current one is valid until 30 June 2027. Website: https://www.getnextcall.com
+Draft for legal review — not effective
+This is the Version v1 draft of the Partner Program Terms. It is under legal and tax review and does not create a binding obligation until it is approved and published as final terms. No application, referral, or commission is active under this draft. The effective date will be published here when the final terms are approved. Program details may change before launch.
+In plain language: this is a preview of the proposed program. The legal terms are still under review, so applications, referral tracking, and commission offers are not active yet. When approved, the final terms will explain the rate, hold, payout, and disclosure rules.
+01
+Program scope and eligibility
+The NextCall Partner Program is a referral program. Partners are independent contractors, not employees, agents, resellers, franchisees, or legal representatives of NextCall.
+Where partners can join. You may apply from any country if you can promote NextCall legitimately and receive commission through a supported payment method. Your country is separate from where NextCall sells: the NextCall service is currently offered to customers in the United States only, with US (+1) phone numbers, so referrals should be US businesses. That customer restriction does not limit where a partner may live or work from.
+To participate, you must:
+be at least 18 years old and legally able to enter a contract;
+give accurate identity, business, and payout information; fake or impersonated applications are rejected;
+be a valid Payoneer customer in good standing, able to receive USD payments at the Payoneer email you give us; if a payment method is not supported or the payment provider blocks the payment, a payout cannot be promised;
+not be subject to applicable sanctions or payment restrictions, and not refer anything in breach of them;
+be approved by NextCall and accept these terms;
+not be a NextCall employee, contractor, founder, or related entity;
+not refer your own business, a business you own or control, an existing NextCall customer, or a related party.
+Referrals must be businesses that can lawfully use the service in the supported market. If you are unsure whether your country or payment method is supported, ask us before promoting.
+V1 is a referral-only program. It does not include reseller or co-branded pages, tiered rates, coupons, a partner API, automated payouts, multi-currency settlement, or white-label rights.
+02
+Application and approval
+You apply through the partner application with the information we request, including your business details, promotion plan, Payoneer email, tax form type, and acceptance of these terms.
+Applications are reviewed manually. Approval is not automatic and is not guaranteed. We may approve, reject, request more information, or close an application. We may also decline applications that create fraud, brand-safety, sanctions, tax, or compliance risk, or where we cannot pay commission to the payout method offered.
+One application per partner or business is permitted. Duplicate or misleading applications may be rejected.
+What you agree to when you apply.
+When you apply, you confirm that the information you give is accurate and that you accept these Partner Program Terms, the NextCall Privacy Policy, and the disclosure rules in Section 08. You also agree to receive service and program emails about your application, your referral link, and your payouts at the email address you provide.
+Marketing consent is separate. We do not add you to product or promotional mailing lists because you applied, and you can withdraw any optional marketing consent at any time without affecting your application.
+03
+Referral tracking and attribution
+Approved partners receive a unique referral link in the form /r/[code] and a partner code starting with P. The backend attribution record is the source of truth, not a browser cookie alone.
+A valid first touch is captured when an eligible visitor clicks your link. The signed referral cookie lasts 90 days.
+First touch wins. A later partner click does not overwrite a valid attribution during the window.
+Once a business is validly attributed, the attribution persists for the customer lifetime, including renewals, subject to these terms.
+One customer or business can have only one partner. Existing customers, self-referrals, related parties, and businesses sharing the same domain, payment details, or payout details are not eligible.
+A customer referral bonus and a partner commission are mutually exclusive. If both would apply, the partner commission wins.
+An admin override is allowed only with a documented reason and an audit log.
+04
+Commission
+The V1 base commission rate is 20% of eligible net revenue, or 2000 basis points.
+Lifetime commission. Subject to this section and Section 11, your 20% rate stays attached to every validly attributed customer for as long as that customer keeps paying for NextCall. “Lifetime” means the duration of that customer relationship under these Terms. It ends only if NextCall terminates your account for fraud, a material breach, legal or sanctions risk, or if the program is discontinued. Choosing to leave the program yourself does not end it (see Section 11). The rate is never paid twice on one payment, and a refund, chargeback, or reversed payment removes the commission for that payment.
+Your rate is recorded in your partner account when you are approved. A later program-wide rate change applies only to partners approved after its effective date and does not reduce the rate recorded for your existing attributions, unless you agree in writing.
+Eligible net revenue is calculated from the finalized payment:
+gross_cents = finalized payment total
+eligible_cents = gross_cents − applicable_taxes − processing_fees
+commission_cents = round(eligible_cents × 2000 / 10000)
+We use finalized payment totals. We do not calculate commission from a frontend price, a plan price, or a locally estimated tax amount.
+Client-facing fees charged by Paddle, our Merchant of Record, are handled on NextCall’s side and are never shown to you as a line item. Your dashboard shows the eligible amount and the commission that follows from it, so you can check the result yourself.
+Commission is created only from a completed transaction. Trials, top-ups, one-time fees, taxes, and processing fees are excluded from the eligible base.
+Renewals of the same attributed customer subscription earn commission for the original partner, including after an upgrade or downgrade.
+Upgrades and downgrades: commission follows the amount actually paid for each finalized billing period. An upgrade increases the base only from the date the higher amount is charged; a downgrade reduces it from the next billing period. We do not add a retroactive true-up, bonus, or clawback for a plan change.
+Discounts and credits: commission is calculated on the amount actually paid after coupons, discounts, credits, and prorations. Free, complimentary, or fully discounted periods have no eligible base.
+A commission record is an immutable snapshot of the rate, gross, tax, fee, eligible amount, policy version, and currency.
+Refunds and chargebacks reverse commission proportionally. If a commission was already paid, the negative balance is carried forward against future commissions.
+Historical commission snapshots are not recalculated. A new policy version applies prospectively; it does not reduce a rate already recorded for an existing attribution.
+When your participation ends, only commissions earned from transactions completed before the effective termination time remain payable under Section 11. Renewals and other transactions completed afterwards do not earn commission.
+05
+Holds, refunds, and chargebacks
+Commissions are held for 30 days from the eligible transaction before becoming available. The hold exists to account for refunds, disputes, chargebacks, and fraud review.
+If a payment is refunded, reversed, or charged back, the related commission is reversed proportionally. Reversals may create a negative balance. A negative balance is carried forward and offset against future commissions.
+We may delay or decline a payout while a transaction, refund, chargeback, or fraud review is unresolved.
+06
+Payouts
+V1 payouts are manual, monthly, and sent through Payoneer in USD. The minimum payout is $50, and only one payout request may be open at a time.
+Payout requests are due by the 5th of the month. We target payment by the 20th, but timing is not guaranteed.
+We may require a valid tax form and matching payout information before releasing a payout.
+NextCall only collects the email address associated with your Payoneer account. We do not ask for your bank account number, card details, or Payoneer password.
+Payoneer is a third-party service. Its terms, country availability, limits, and fees apply. We can pay only to a partner who is a valid Payoneer customer in good standing; if Payoneer does not support your country or blocks the payment, we cannot promise or complete a payout through it.
+We may adjust or withhold a payout to correct an error, comply with law, or address suspected fraud, subject to applicable law.
+07
+Taxes and currency
+Partners are independent contractors and are responsible for their own taxes, filings, and records, including any tax that applies in your own country. NextCall does not provide tax, legal, or accounting advice.
+To meet our own tax obligations, we may ask for tax information or documentation before paying commission. The documents we ask for depend on your country and status, and we may withhold amounts where required by law.
+[TAX REVIEW] US withholding and information returns. NextCall is a sole proprietorship operated from Bangladesh and is not a US company. Whether NextCall must collect a US tax form or file a US information return for a partner depends on the partner’s country and status. That position is still being reviewed, so no form is mandatory for every partner today; we will list what is required in the final terms.
+V1 commissions and payouts are denominated in USD. Your bank or Payoneer may apply currency conversion rates and fees. NextCall is not responsible for those third-party charges.
+08
+Marketing and disclosure
+You must clearly and conspicuously disclose that you may earn a commission whenever you promote NextCall with your referral link. The disclosure must be placed near the recommendation, not hidden in a footer or behind a link.
+Never present a paid recommendation as an independent review or an unbiased endorsement.
+Do not promise guaranteed income, guaranteed savings, or specific results. Do not make claims that NextCall cannot substantiate.
+Do not use spam, unsolicited bulk messages, misleading subject lines, or fake urgency.
+Do not bid on NextCall trademarks or confusingly similar terms in paid search or marketplaces without written permission.
+Use NextCall names, logos, and marketing materials only as authorized. Do not modify them to imply an endorsement, partnership, or reseller relationship beyond this program.
+Follow applicable advertising, consumer-protection, privacy, and tax laws in your jurisdiction, including FTC disclosure guidance where it applies.
+FTC affiliate disclosure. Where the US Federal Trade Commission rules apply, a clear and conspicuous disclosure must appear before or at the point of the recommendation, in the same language and format as the claim. Use plain wording such as “I may earn a commission if you sign up through my link” or “Paid partner.” A buried hashtag, a link to a disclosure page, or a disclosure only in a video description may not be enough. Platform-branded paid-partnership tools do not replace your own clear disclosure. Do not describe a paid promotion as an independent review.
+Email and CAN-SPAM. You are the sender of your own emails, not NextCall. If you email US recipients, comply with the CAN-SPAM Act: use accurate From, subject, and routing information; identify the message as an advertisement where required; include your valid physical postal address; provide a working opt-out; honour opt-outs within 10 business days; and do not send to an address after the recipient has opted out. Do not use deceptive subject lines or purchased lists that were obtained unlawfully. Every partner email must include a clear commission disclosure and an unsubscribe link that works without requiring a password or payment.
+For SMS, WhatsApp, or other messaging, obtain the consent required by applicable law, identify yourself, and honour opt-outs immediately. If you are unsure whether a channel or list is permitted, ask us before sending.
+09
+Prohibited conduct
+The following conduct is prohibited and may result in immediate removal:
+spam, misleading claims, guaranteed-income promises, or prohibited incentive schemes;
+fake, automated, incentivized, or fraudulent signups, clicks, or transactions;
+cookie stuffing, cookie dropping, or attribution manipulation;
+self-referrals, duplicate accounts, related-party referrals, or referring existing customers;
+brand bidding, trademark misuse, impersonation, or confusingly similar domains and social profiles;
+scraping, reverse engineering, or attempting to access partner, customer, billing, or admin data without authorization;
+promoting NextCall to anyone who cannot lawfully use the service or in violation of sanctions or export controls;
+any illegal, deceptive, or brand-damaging activity.
+10
+Suspension and fraud review
+We may suspend a partner account, referral tracking, dashboard access, or payouts while we investigate suspected fraud, a chargeback pattern, a material policy breach, a legal or sanctions risk, or conduct that may harm customers or the NextCall brand. Where lawful and practical, we will tell you the reason and give you a chance to respond.
+Suspension is temporary and is not termination. During a fraud review, we may hold commission connected to the transactions under review. Valid commissions that are not connected to the review continue to mature and be paid under these Terms.
+If the review clears the activity, we will reinstate the account and release valid held commission. If it confirms fraud or a material breach, we may terminate participation and void only the affected commission, to the extent permitted by law. We will not use a review as a pretext to keep commission that is validly owed.
+When your partner account can be restricted.
+NextCall is operated by its proprietor, and partner accounts are reviewed by a small team. A partner account can be restricted in these cases:
+Unverified identity or payout data. The account, business, Payoneer email, or tax details cannot be verified or do not match.
+Fraud or self-referral. Fake signups, paid reviews, cookie manipulation, referring your own business or a related business, or any attempt to influence attribution.
+Prohibited conduct. Spam, misleading claims, undisclosed commission, brand misuse, or a breach of these terms.
+Legal, sanctions, or payment limits. A legal obligation, a sanctions check, or a Payoneer restriction that prevents payment.
+Inactivity or repeated errors. A partner account with no referral activity for twelve months, or repeated payment-error returns, may be paused until you confirm you still want to participate.
+A restriction does not take away commission that was already earned and valid, except where the restriction is caused by fraud or a breach that affects that commission. You can contact us at support@getnextcall.com to ask about a restriction, and you may close your own partner account at any time from the partner dashboard.
+11
+Termination and unpaid commissions
+Either party may terminate participation with 30 days’ written notice. NextCall may terminate immediately for fraud, a material uncured breach, legal or sanctions risk, or conduct that harms customers, partners, or the NextCall brand.
+Earned and valid unpaid commission. A commission is earned when an eligible transaction of an attributed customer is completed while this Section 11 permits it, and the payment is not refunded, reversed, charged back, or tainted by fraud. A commission is valid when it has passed the hold, is not subject to a good-faith dispute, and any required tax and payout verification is complete. Valid unpaid commission remains payable after termination in the normal monthly cycle, even if the partner account is closed.
+Leaving the program yourself. If you end your participation, commission keeps accruing on renewals of customers already attributed to you while their subscriptions stay active, as long as your partner account is not closed. Choose “keep my account active after leaving” in your partner dashboard to keep it open; its balance keeps growing and you receive the monthly statement and payout. Referral links stop working, you stop receiving new customers, and new customer relationships do not earn commission after you leave.
+Termination by NextCall. If we terminate your participation, we will give you written reasons, and you may ask for a human review. No commission is earned on a renewal or other transaction completed after the effective termination time, except commission already earned or valid at that time, which stays payable. If we terminate for fraud or an uncured material breach, we may withhold or void commission connected to the affected conduct and set off amounts caused by that conduct; commission unrelated to the cause and otherwise valid remains payable.
+Program discontinuation. If NextCall discontinues the program generally, we will give at least 30 days’ notice and pay valid commission earned before the effective date. No commission is earned from transactions completed after that date.
+After termination, you must stop using NextCall marks and remove referral links and partner-only assets. Payment, tax, confidentiality, intellectual property, indemnity, limitation of liability, and dispute clauses survive.
+12
+Changes to these terms
+We may update these Terms, the program rules, or the base commission rate. For a material change, we will give at least 30 days’ notice by email to the address on your partner account and by a dashboard or website notice. The notice will state the change and its effective date. We may make a shorter change where required by law, to address security or fraud, or to correct a clear error, but we will explain why.
+Changes are prospective. The rate, hold period, attribution window, and minimum payout recorded in your partner account when you were approved are not reduced for customers validly attributed before the effective date. Historical commission snapshots are not recalculated. A program-wide rate change applies to partners approved after its effective date and does not reduce your recorded rate unless you agree in writing.
+If you do not accept a material change, you may stop participating before its effective date and request payment of valid earned commission. If you continue participating after the effective date, you accept the updated Terms. Nothing in this section removes a right that mandatory law says cannot be removed.
+13
+Intellectual property and brand licence
+NextCall owns the NextCall name, logo, marks, product screenshots, copy, and all related goodwill. We grant you a limited, revocable, non-exclusive, non-transferable, royalty-free licence to use only the approved partner assets, only during your participation, and only to promote NextCall in the manner described in the partner marketing guide.
+You may not:
+alter, crop, recolour, or combine an approved mark in a misleading way;
+register or use a domain, social handle, ad keyword, or business name that is confusingly similar to NextCall;
+bid on NextCall brand terms, impersonate NextCall staff, or suggest that you are NextCall;
+use the marks after suspension or termination, or in a way that damages the marks or implies an endorsement you do not have.
+All goodwill from your use of the marks belongs to NextCall. We may revoke the licence at any time if we reasonably believe your use is misleading, unlawful, or harmful. You retain ownership of your own original content, and you are responsible for having the rights needed to use it.
+14
+Indemnity and limitation of liability
+Indemnity. You will defend, indemnify, and hold harmless NextCall and its officers, employees, and contractors from third-party claims, losses, liabilities, damages, costs, and reasonable legal fees arising from: your marketing, content, audience, or website; your breach of these Terms or applicable law; your tax or payout representations; or your infringement or misuse of intellectual property or personal data.
+We will notify you of a covered claim and may control its defence. You will cooperate, and you may not settle a claim in a way that admits NextCall’s fault or imposes a non-monetary obligation on NextCall without our written consent.
+Disclaimer. The program is provided on an as-is and as-available basis. NextCall does not guarantee approval, traffic, conversions, revenue, or a specific commission amount. Examples on the partner site are illustrative, not projections.
+Liability cap. To the maximum extent permitted by law, NextCall is not liable for indirect, incidental, special, consequential, or punitive damages, or for lost profits, arising from the program. Our aggregate liability arising from the program will not exceed the greater of (a) the total commission we paid or owed you in the three months before the event giving rise to the claim, or (b) US$100. This cap does not apply to fraud or wilful misconduct, death or personal injury, or liability that cannot be limited by law, and it does not reduce valid earned commission that we owe you.
+15
+No authority to bind NextCall
+You are an independent contractor. Nothing in these Terms creates an employment, agency, partnership, joint venture, franchise, or fiduciary relationship. You have no authority to bind NextCall, sign a contract for us, collect payment from a customer, quote a price, promise a feature, offer a discount, or make a representation about NextCall that we have not approved in writing.
+All customer purchases are made directly with NextCall through Paddle as Merchant of Record. You must direct pricing, billing, refund, and product questions to NextCall and may not hold yourself out as authorised to resolve them. You are responsible for your own taxes, insurance, and business expenses.
+16
+Privacy and data
+We process partner account, application, payout, tax, and activity data to operate the program, prevent fraud, comply with law, and communicate with you. Our general Privacy Policy also applies. Referral links use a signed first-touch cookie, and the Privacy Policy explains the 90-day tracking window.
+Partner-facing reports use business names only. We do not provide partners with customer personal names, email addresses, phone numbers, call recordings, transcripts, or other customer content. Do not attempt to identify, contact, or profile referred customers.
+17
+Governing law, disputes, and contact
+These Terms and any dispute arising from them or the program are governed by the laws of Bangladesh, without regard to conflict-of-law rules.
+Dispute process. Before starting court proceedings, send a written notice describing the dispute and the remedy you seek to support@getnextcall.com. The parties will try in good faith for 30 days to resolve it. Either party may seek urgent injunctive relief or enforce intellectual-property rights without waiting for that period.
+Subject to mandatory law, the courts located in Barishal, Bangladesh have exclusive jurisdiction over a dispute that is not resolved through the process above.
+Notices. We may notify you at the email address on your partner account or through the partner dashboard. Legal notices to NextCall must be sent to support@getnextcall.com and to NextCall, Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh.
+[LEGAL REVIEW] Governing law and jurisdiction. Bangladesh law and the courts of Barishal are the starting position above because NextCall is operated from there as a sole proprietorship and is not a US company. A partner may live in any country, and whether a foreign court would apply this clause or a mandatory law of your own country cannot be promised. Our lawyer will confirm the final wording before these Terms take effect.
+If a provision is unenforceable, the rest remains in effect. A failure to enforce a provision is not a waiver. You may not assign these Terms without our written consent; we may assign them to a successor or in connection with a reorganisation. These Terms and the documents they reference are the entire agreement about the program. The English version controls.
+This program is not open yet.
+The terms are still under legal review. Applications and commission offers are not active. You can review the proposed program and return when the final terms are published.
+See program preview
+Back to program overview
+Version v1 · Draft for legal review — not effective. This page is a draft and does not constitute legal advice. Program availability, commission, and payout terms remain subject to final legal and tax approval.
+The AI receptionist that answers every call, captures every lead, and keeps your business open 24/7.
+Program
+How it works Commission Application status Partner terms
+Questions
+support@getnextcall.com Privacy policy Terms of service
+Affiliate disclosure: If you join the NextCall Partner Program, you must clearly disclose that you may earn a commission when someone subscribes through your referral link. Never present a referral link as an unbiased recommendation.
+Participation is subject to application approval and the Partner Program Terms. Commissions are not guaranteed and depend on eligible, completed payments. Payoneer is a third-party service with its own terms.

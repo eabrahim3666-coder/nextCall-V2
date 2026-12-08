@@ -1,0 +1,179 @@
+==============================================================================
+NEXTCALL PARTNER PROGRAM PAGE (public preview) — full published text
+==============================================================================
+Source page : app/partners/page.tsx  →  https://www.getnextcall.com/partners
+Status      : Preview — "not an offer, not open, no commission promise".
+Captured    : from the running dev server (localhost:3100).
+
+------------------------------------------------------------------------------
+WHAT TO LOOK AT IN THIS FILE
+------------------------------------------------------------------------------
+This page carries the marketing copy that has to agree with the Terms:
+rookie numbers (20%, 90 days, 30-day hold, $50), attribution rules, disclosure rules
+and the FAQ answers about eligibility, taxes and payout.
+
+==============================================================================
+BEGIN PUBLISHED TEXT
+==============================================================================
+
+Preview only — terms in legal review
+Applications, referral tracking, and commission offers are not active yet. The figures below are proposed and may change before launch.
+NextCall Partner Program · Preview
+A preview of the partner program. Not open yet.
+We are finalizing the legal terms for a proposed 20% lifetime commission on eligible net revenue, including renewals. You can review the proposed rules now; applications will open only after the final terms are approved.
+Read the draft terms
+See how it works
+90 -day first-touch window
+$50 minimum payout
+Monthly Payoneer payouts
+Open to partners worldwide
+This is not an offer, an open application, or a commission promise. The final Partner Program Terms must be approved before any partner is accepted or any commission is earned. See the draft Partner Program Terms.
+Proposed commission snapshot
+Preview
+20% of eligible net revenue
+Eligible net revenue is the finalized payment after applicable taxes and processing fees.
+Example eligible net revenue $100.00
+Commission rate 20%
+Example commission $20.00
+Renewals included
+Monthly Payoneer
+First-touch protected · 90 -day window
+Illustrative math only. Not a projection, promise, or guarantee of income. Actual commissions depend on eligible payments and the final approved Partner Program Terms.
+20%
+proposed base rate
+90 days
+proposed first-touch window
+30 days
+proposed commission hold
+$50
+proposed minimum payout
+Who it is for
+Built for people who already have a reason to recommend NextCall.
+You do not need a huge following. You need a relevant audience, an honest recommendation, and a clear disclosure.
+Agencies & consultants
+You already help local businesses grow. Give them a receptionist that answers every call and captures every lead, then earn when they subscribe.
+Creators & communities
+Share tools you genuinely use with founders, operators, and US service businesses. Fit and honest promotion matter more than follower count.
+SaaS & workflow partners
+If NextCall fits the way your customers already work, make the introduction and get rewarded for the customers you bring.
+Proposed process
+Four steps once the program opens.
+This is the proposed V1 flow. Nothing starts until the final legal terms are approved and applications open.
+Read the draft terms
+01
+Apply
+Tell us who you are, where you plan to promote NextCall, and how you will disclose the relationship. Every application is reviewed manually.
+02
+Get your link
+Once approved, you receive a unique partner code and referral link. Your click opens a 90-day first-touch attribution window.
+03
+Make the intro
+Share your link with businesses that would genuinely benefit. Always disclose that you may earn a commission.
+04
+Earn on payments
+When a referred business pays, we calculate 20% of eligible net revenue. The commission becomes available after a 30-day hold.
+First touch wins. A later click does not overwrite a valid attribution. Existing customers and self-referrals are excluded.
+Attribution rules →
+The economics
+A simple 20%. Paid monthly.
+We do not estimate commissions from the price on a checkout page. The number you see in your dashboard is based on the finalized payment.
+20% of eligible net revenue
+Calculated as the finalized payment minus applicable taxes and payment processing fees.
+Renewals stay with the original partner
+Once a business is validly attributed, future eligible payments continue to support that attribution.
+30-day commission hold
+Commissions become available after the hold window, giving refunds and disputes time to settle.
+$50 minimum · monthly Payoneer
+Request a payout once your available balance clears the minimum. Payouts are reviewed and sent manually.
+Commission formula
+How the number is built
+V1 policy
+gross_payment finalized transaction total
+−
+applicable_taxes + processing_fees not estimated from the frontend
+=
+eligible_net_revenue the base for your commission
+×
+20% commission $20.00 on $100.00 eligible
+Payout path
+Payment →
+30d hold →
+$50 →
+Payoneer
+Read the commission and payout terms
+Program rules
+Designed for trust, not spam.
+A referral only works when the recommendation is honest. These rules protect your audience, our customers, and the partners who follow them.
+First touch wins
+Your 90-day link window establishes attribution. A later click never overwrites a valid first touch, and one business can have only one partner.
+No existing customers
+Businesses that were already NextCall customers, plus self-referrals and related parties, are not eligible.
+Disclosure required
+Tell your audience you may earn a commission. Never present a paid recommendation as an independent review.
+No spam or brand bidding
+Fake signups, incentivized fraud, cookie stuffing, spam, unauthorized trademark use, and paid search brand bidding are prohibited.
+Renewals stay attributed
+Once a business is validly attributed to you, the relationship persists across future payments, including renewals.
+Refunds reverse fairly
+Refunds and chargebacks reduce commission proportionally. If a paid commission is later reversed, the difference carries forward.
+Your payout details stay minimal.
+We collect a Payoneer email so a manual payout can be sent. NextCall does not store your bank account, card details, or Payoneer password.
+See payout terms
+Partner workspace
+One link. Clear numbers. No surprises.
+Once approved, your partner dashboard shows what was clicked, what converted, what is pending, and what is ready for payout.
+Clicks, signups, and conversion
+Pending vs. available commission
+A line-by-line commission ledger
+Monthly statements and payout status
+Partner dashboard
+Overview
+Preview
+Your referral link
+getnextcall.com/r/PXXXXXXXX Example
+Clicks
+—
+Signups
+—
+Available
+—
+Commission ledger Line-by-line snapshots
+Payout method Payoneer · manual
+Next payout review Monthly
+Preview only. Data appears after approval and once your first referral activity is tracked.
+FAQ
+Questions, answered plainly.
+Still unsure? Email support@getnextcall.com before applications open.
+Who can join the NextCall Partner Program?
+Partners are independent contractors who are 18 or older, can give accurate identity and payout information, and can promote NextCall honestly. You can join from any country if you can receive commission through a supported payment method, such as a Payoneer account in good standing. NextCall is sold to customers in the United States only, so referrals should be US businesses; that restriction does not limit where you live. You cannot refer your own business, a business you already own or control, or an existing NextCall customer.
+How much is the commission?
+The V1 base rate is 20% of eligible net revenue. Eligible net revenue is the finalized payment after applicable taxes and payment processing fees. We calculate the commission only from a completed, finalized transaction, never from an estimate or the advertised plan price.
+How long does attribution last?
+A valid first touch is captured when someone clicks your partner link. The attribution window is 90 days, and first touch wins. Once a business is validly attributed to you, the attribution persists across future payments, including renewals, subject to the program terms.
+When and how do I get paid?
+Commissions are held for 30 days and become available after that hold. Payouts are manual, monthly, and sent through Payoneer. You need at least $50 in available commission to request a payout, and only one request can be open at a time.
+Can I refer an existing NextCall customer?
+No. Existing customers, self-referrals, related parties, and businesses that share the same domain, payment details, or payout details with you are not eligible. If a customer referral bonus and a partner commission could both apply, the partner commission wins.
+Do I need to disclose that I am a partner?
+Yes. Every recommendation, post, video, email, and page that includes your referral link must clearly disclose that you may earn a commission. Place the disclosure near the link or recommendation, not buried in a footer. Never present a paid recommendation as an independent review.
+What is not allowed?
+Spam, misleading claims, guaranteed-income promises, fake or incentivized signups, cookie stuffing, brand bidding on NextCall trademarks, unauthorized use of the NextCall name or logo, and promoting NextCall to people who cannot lawfully use it are all prohibited.
+Do I need to share my bank details?
+NextCall only collects the email address associated with your Payoneer account so a manual payout can be sent. We do not ask for your bank account number, card details, or Payoneer password. Payoneer is a third-party service with its own terms and fees.
+Is approval automatic?
+No. Applications are reviewed manually and approval is not guaranteed. We may reject an application, ask for more information, or suspend a partner account for policy violations or fraud risk.
+How are taxes handled?
+Partners are independent contractors and are responsible for their own taxes. We may require a tax form and valid payout information before releasing a payout. The program does not provide tax advice.
+Program preview
+Applications are not open yet.
+The Partner Program Terms are still under legal review. Read the proposed terms now; we will open applications only after the final version is approved.
+Read the draft terms
+Review program status
+This page is a preview, not an offer. No application is accepted and no commission is earned until the final Partner Program Terms are approved.
+The AI receptionist that answers every call, captures every lead, and keeps your business open 24/7.
+Program
+How it works Commission Application status Partner terms
+Questions
+support@getnextcall.com Privacy policy Terms of service
+Affiliate disclosure: If you join the NextCall Partner Program, you must clearly disclose that you may earn a commission when someone subscribes through your referral link. Never present a referral link as an unbiased recommendation.
+Participation is subject to application approval and the Partner Program Terms. Commissions are not guaranteed and depend on eligible, completed payments. Payoneer is a third-party service with its own terms.

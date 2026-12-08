@@ -88,8 +88,8 @@ export default function PrivacyPage() {
                                         <td className="py-3 pr-4">Authentication & User Management</td>
                                     </tr>
                                     <tr className="border-b border-white/[0.04]">
-                                        <td className="py-3 pr-4 text-white">Twilio</td>
-                                        <td className="py-3 pr-4">Telephony, SMS, & WhatsApp Routing</td>
+                                        <td className="py-3 pr-4 text-white">Telnyx</td>
+                                        <td className="py-3 pr-4">Telephony numbers, calling, and messaging</td>
                                     </tr>
                                     <tr className="border-b border-white/[0.04]">
                                         <td className="py-3 pr-4 text-white">Retell AI</td>
@@ -149,7 +149,7 @@ export default function PrivacyPage() {
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">10. International Data Transfers</h2>
-                        <p>Your information may be transferred to — and maintained on — computers located outside of your state, province, country, or other governmental jurisdiction where data protection laws may differ. Where we transfer personal data outside the European Economic Area (EEA) or UK, we rely on Standard Contractual Clauses (SCCs) approved by the European Commission, or other recognized transfer mechanisms to ensure appropriate safeguards are in place.</p>
+                        <p>Your information may be transferred to — and maintained on — computers located outside of your state, province, country, or other governmental jurisdiction where data protection laws may differ. NextCall is operated from Bangladesh and our service providers process data in the United States and other countries. Where a transfer needs a legal safeguard, we use one that applies to the vendor involved, such as the standard contractual terms offered by that vendor, and we limit access to what is needed to provide the Service.</p>
                     </section>
 
                     <section>

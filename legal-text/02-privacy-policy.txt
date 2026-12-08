@@ -1,0 +1,139 @@
+==============================================================================
+NEXTCALL PRIVACY POLICY — full published text
+==============================================================================
+Source page : app/privacy/page.tsx  →  https://www.getnextcall.com/privacy
+Version     : v3 · Last updated December 9, 2026
+Captured    : from the running dev server (localhost:3100).
+
+------------------------------------------------------------------------------
+WHAT TO LOOK AT IN THIS FILE
+------------------------------------------------------------------------------
+Partner-relevant parts of this file: Section 3 ("To pay partner commission"),
+Section 11 (referral cookie nc_partner_ref, 90 days, and the full cookie table),
+and Section 14 (legal entity / data controller).
+
+==============================================================================
+BEGIN PUBLISHED TEXT
+==============================================================================
+
+Privacy Policy
+Last updated: December 9, 2026
+1. Introduction
+NextCall is a sole proprietorship registered in Bangladesh (Trade License No: TRAD/BCC/30653/2026) and operated from Bangladesh; it is not a US company, LLC, or corporation. It offers AI voice agent and automated call handling services through https://www.getnextcall.com to customers in the United States only. We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about this privacy notice or our practices with regard to your personal information, please contact us at support@getnextcall.com.
+2. Information We Collect
+Account Information: Name, email address, business name, business type, and phone number provided during onboarding (processed via Clerk).
+Call Data: Incoming and outgoing phone call audio, metadata (caller ID, duration, timestamps), AI-generated transcripts, call summaries, and sentiment analysis.
+Payment Information: Billing details and transaction history processed securely through Paddle (our Merchant of Record). We do not store raw credit card numbers on our servers.
+Usage Data: Log data, IP addresses, browser type, and interaction patterns with the dashboard.
+Google Account and Integration Data: When you choose to connect a Google service (Google Calendar or Google Business Profile) through the NextCall dashboard, we may receive the information necessary to provide that integration — including Google Calendar authorization and integration details needed to create appointment events, and Google Business Profile information such as customer review content and ratings. Google data is not collected unless you choose to connect the applicable Google service, and we do not read the contents of your existing calendar.
+3. How We Use Your Information & Legal Basis
+NextCall is operated from Bangladesh and is currently offered to customers in the United States only. We process personal information for the following purposes. Where a purpose needs your consent, we ask for it separately and you can withdraw it; where the Service cannot work without it, processing is part of the contract; and some processing is required by law.
+To provide and maintain the Service: Processing transactions, routing calls, and delivering core functionality (performance of our contract with you).
+To configure and personalize the AI agent: Using your provided Knowledge Base to route calls and generate responses (performance of our contract with you).
+To send critical notifications: Emergency escalations, appointment reminders, and account alerts (our legitimate interest in running the Service safely, and your request for the notification).
+To monitor usage and prevent fraud: Enforcing our Terms of Service and securing the platform (our legitimate interest, and legal obligations where they apply).
+To pay partner commission: Reviewing partner applications and paying commission through Payoneer (our contract with the partner, and legal obligations for tax and fraud checks).
+4. Google API Data & Limited Use
+NextCall offers optional integrations with Google services. These integrations are enabled only when a business owner explicitly chooses to connect their Google Account through the NextCall dashboard.
+Google Calendar
+Authorized Google Calendar access is used to create calendar events for appointments confirmed through the NextCall AI receptionist. Events are created in the connected business owner's primary calendar, and may include the appointment/customer name, the scheduled start and end time, the business owner's company name as the event location, a short AI summary of the call, and limited context such as the customer's phone number and a brief excerpt of the call transcript.
+NextCall uses this access only to create events for new appointments. The application does not use the Google Calendar integration to read, list, modify, or delete existing calendar events, and does not access the contents of your other calendars.
+Google Business Profile
+If you connect your Google Business Profile, NextCall may retrieve customer review content and ratings from your profile. This information is used for the AI-assisted review-response feature, in which a suggested response is generated and may then be published back to the connected business's Google Business Profile on your behalf.
+AI Processing
+To generate review responses, Google Business Profile review content and rating information may be processed by OpenAI, a third-party AI provider. This processing exists solely to provide the review-response functionality you requested, and is used for no other purpose. Google user data is not sold, is not used for advertising, and is not used to train or improve generalized AI/ML models.
+Limited Use
+NextCall's use and transfer of information received from Google APIs complies with Google's User Data Policy, including the Limited Use requirements.
+User Control
+Connecting Google services is optional. You can disconnect your Google integrations at any time from the NextCall dashboard (Settings → Integrations). Disconnecting removes the stored Google refresh token and stops the creation of new appointment events and automated review responses. When you disconnect, we do not automatically revoke the Google OAuth authorization on Google's side; you can also remove NextCall's access from your Google Account's third-party app permissions.
+5. AI Processing, Automated Decision-Making & Call Recordings
+Calls handled through our platform may be recorded, transcribed, analyzed, and summarized by AI systems (utilizing Retell AI and OpenAI) to provide core service functionality.
+Consent Responsibility: You, the business owner, are solely responsible for obtaining any legally required consent from callers before recording or AI-processing conversations. NextCall assumes no liability for your failure to comply with local, state, or federal call recording consent laws.
+Automated processing: The Service utilizes AI to route calls, generate sentiment scores, and trigger emergency escalations. These automated decisions are made to fulfill the core service provision. You have the right to request human intervention regarding these automated decisions.
+AI-generated outputs (summaries, sentiment, auto-replies) may contain inaccuracies and should not be relied upon as the sole source of truth for critical business decisions.
+6. Sharing of Information
+We do not sell your personal information. We share data only with Third-Party Service Providers who perform services on our behalf:
+[Table — columns: Provider / Purpose]
+
+  Provider: Clerk
+  Purpose: Authentication & User Management
+
+  Provider: Telnyx
+  Purpose: Telephony numbers, calling, and messaging
+
+  Provider: Retell AI
+  Purpose: Real-time Voice AI Processing
+
+  Provider: OpenAI
+  Purpose: Transcription, Summarization, & Chat AI, & AI-Assisted Generation of Google Business Profile Review Responses
+
+  Provider: Paddle
+  Purpose: Payment Processing & Billing (Merchant of Record)
+
+  Provider: DataStax AstraDB
+  Purpose: Encrypted Database Storage
+
+When you enable a Google integration, information obtained through Google APIs may be processed by the service providers necessary to provide the functionality you requested. In particular, Google Business Profile review content and rating information may be sent to OpenAI to generate an AI-assisted response, which is then published back to your Google Business Profile on your behalf.
+7. Data Retention & Deletion
+For active subscriptions, we retain Call Data (audio, transcripts, summaries) for the duration of your subscription to provide historical insights and improve AI context. Usage Data is retained for up to 12 months for analytics and security purposes.
+Upon cancellation of your subscription, your account will enter a 30-day grace period. During this time, data is retained to allow for reactivation. After 30 days, all associated business data, call logs, and configurations are permanently scheduled for deletion from active systems.
+Certain records may be retained in an anonymized format, or where required for legal, security, fraud prevention, accounting, or compliance purposes.
+Google Integration Data: Google OAuth credentials are retained while the integration is connected and are removed when you disconnect the integration; no separate retention period applies. Calendar events created by NextCall may remain in your Google Calendar after they are created; we do not maintain a copy of your existing calendar contents. You can disconnect your Google integrations at any time from the dashboard.
+8. Security Measures
+We implement industry-standard technical and organizational safeguards to protect your data:
+Encrypted data transmission (TLS/HTTPS) for all API and web traffic.
+Strict access controls and authentication mechanisms via Clerk.
+Secure, isolated cloud infrastructure utilizing DataStax AstraDB.
+Telephony numbers and calls routed through Telnyx, with access limited to the business that owns the number.
+Google OAuth credentials are handled server-side and are not exposed to the client-side application. Access to connected Google services is restricted to the authenticated business account associated with the integration.
+9. Your Privacy Rights
+Depending on your location (for example, California or another U.S. state with a privacy law), you have specific rights regarding your personal data:
+Access & Portability: Request access to or an export of the personal information we hold about you.
+Rectification: Request correction of inaccurate or incomplete data.
+Erasure: Request deletion of your data (subject to legal retention requirements).
+Objection & Restriction: Object to or restrict the processing of your data.
+Withdraw Consent: Withdraw consent for AI processing at any time (which may limit Service functionality).
+Right to Complain: If you believe our processing of your personal information violates the law that applies to you, you may complain to the data protection or consumer protection authority that covers you, or contact NextCall at support@getnextcall.com and we will try to resolve it first.
+To exercise these rights, contact us at support@getnextcall.com. We respond to verified requests within the time the law that applies to you requires.
+10. International Data Transfers
+Your information may be transferred to — and maintained on — computers located outside of your state, province, country, or other governmental jurisdiction where data protection laws may differ. NextCall is operated from Bangladesh and our service providers process data in the United States and other countries. Where a transfer needs a legal safeguard, we use one that applies to the vendor involved, such as the standard contractual terms offered by that vendor, and we limit access to what is needed to provide the Service.
+11. Cookies & Tracking
+We use cookies and similar tracking technologies to maintain user sessions (via Clerk), analyze usage patterns, and improve the Service. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
+Partner referral cookie. If you arrive through a NextCall partner referral link, we may set a first-party cookie named nc_partner_ref for up to 90 days. It is HttpOnly, SameSite=Lax, and signed so it cannot be read or altered by page scripts. The cookie stores a partner code, a click identifier, and issue and expiry times. It does not store your name, email address, phone number, or payment details.
+We use this cookie, together with a server-side click record, to attribute a later signup or purchase to the referring partner and calculate commission. The cookie is first-party and is not used for cross-site behavioural advertising. If you block or delete it, the referral may not be attributed and the partner may not earn a commission. Our backend attribution record may outlive the cookie so that a valid attribution and commission can be verified.
+Partner data. Partners may live in any country. For partners we collect application details, country, contact details, the email connected to a Payoneer account, and tax information or documentation needed to pay commission.
+Cookies we set. The table lists the cookies that can be set on a NextCall page in day-to-day use. We do not use advertising or cross-site tracking cookies.
+[Table — columns: Cookie / Purpose / Set by / Lifetime]
+
+  Cookie: __session, __client_uat
+  Purpose: Sign-in session and account security
+  Set by: Clerk
+  Lifetime: Session, refreshed while you stay signed in
+
+  Cookie: nc_partner_ref
+  Purpose: Attribution of a partner referral; no contact or payment data
+  Set by: NextCall
+  Lifetime: Up to 90 days
+
+  Cookie: paddle checkout cookies
+  Purpose: Fraud prevention and completion of a checkout
+  Set by: Paddle
+  Lifetime: For the length of the checkout
+
+You can block or delete cookies in your browser. Blocking the session cookies means you cannot stay signed in, and blocking the referral cookie means a partner referral cannot be attributed.
+[LEGAL REVIEW] Confirm that this list matches the cookie banner and the cookies actually set in production before launch.
+12. Age Requirements
+Our Service is not intended for individuals under the age of 18. We do not knowingly collect personal information from children under 18. If we become aware that we have inadvertently gathered personal data from someone under 18, we will take steps to delete that information.
+13. Changes To This Policy
+We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new Privacy Policy on this page, updating the "Last updated" date, and, where practical, sending an email or in-app notification. You are advised to review this Privacy Policy periodically for any changes.
+14. Contact Information & Legal Entity
+Legal Business Name: NextCall
+Legal Form: Sole proprietorship (Bangladesh)
+Trade License No: TRAD/BCC/30653/2026
+Customers served: United States only
+Official Website: https://www.getnextcall.com
+Official Contact Email: support@getnextcall.com
+Trade Licence issued by: Barishal City Corporation on 27 September 2026, valid until 30 June 2027
+Business Address: Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh
+Data controller: NextCall (sole proprietorship of Md. Emon Akon), acting from the business address above. Write to us at support@getnextcall.com for any privacy request.
+[LEGAL REVIEW] The transfer and retention wording in sections 7 and 10 is being checked by a lawyer against the vendors NextCall actually uses. Nothing in this policy claims an approval that has not been given.
