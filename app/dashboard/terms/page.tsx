@@ -83,7 +83,7 @@ export default function TermsPage() {
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">8. Customer Data & Privacy</h2>
-                        <p>You retain all right, title, and interest in and to your Customer Data. By submitting Customer Data, you grant NextCall a limited, non-exclusive license to host, process, transmit, and analyze the data solely for the purpose of providing and improving the Service. Your data is stored securely via DataStax AstraDB. We comply with the General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA) to the extent they apply to your use of the Service. Enterprise customers requiring a Data Processing Agreement (DPA) may request one at support@getnextcall.com. For full details, see our Privacy Policy.</p>
+                        <p>You retain all right, title, and interest in and to your Customer Data. By submitting Customer Data, you grant NextCall a limited, non-exclusive license to host, process, transmit, and analyze the data solely for the purpose of providing and improving the Service. Your data is stored securely via DataStax AstraDB. We follow the data protection laws that apply to us and to the customers we serve, including the California Consumer Privacy Act (CCPA) where it applies to your use of the Service. Enterprise customers requiring a Data Processing Agreement (DPA) may request one at support@getnextcall.com. For full details, see our Privacy Policy.</p>
                     </section>
 
                     <section>
