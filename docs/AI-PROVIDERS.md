@@ -139,13 +139,12 @@ several model turns. Two guarantees apply:
 
 ## Inbound SMS deduplication
 
-`app/api/webhooks/twilio/sms-inbound/route.ts` claims Twilio's stable
-`MessageSid` through `claimWebhookEventOnce()` (in `lib/astra.ts`) **before** any
-work happens:
+`app/api/webhooks/telnyx/sms-inbound/route.ts` claims Telnyx's stable message id
+through `claimWebhookEventOnce()` (in `lib/astra.ts`) **before** any work happens:
 
 * The claim is a single insert against a unique `_id` — **atomic** and safe under
   concurrent/duplicate deliveries (unlike a find-then-insert race).
-* A duplicate returns the empty TwiML response and stops; no duplicate reply, no
+* A duplicate returns an empty 200 response and stops; no duplicate reply, no
   duplicate booking.
 * If the storage layer errors for an unrecognised reason the guard **fails open**
   (the message is processed) rather than silently dropping a customer message.
