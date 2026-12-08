@@ -364,23 +364,21 @@ export function PartnerApplicationForm({
             <select
               id="tax_form_type"
               name="tax_form_type"
-              required
               defaultValue={values.tax_form_type}
               aria-invalid={Boolean(errors.tax_form_type)}
               aria-describedby={describedBy('tax_form_type', errors.tax_form_type, true)}
               className={inputClass(Boolean(errors.tax_form_type))}
             >
-              <option value="" disabled>
-                Select a form type
-              </option>
+              <option value="">Not sure yet — confirm with NextCall</option>
               <option value="W-9">W-9 — U.S. taxpayer</option>
               <option value="W-8BEN">W-8BEN — individual outside the U.S.</option>
               <option value="W-8BEN-E">W-8BEN-E — entity outside the U.S.</option>
             </select>
             <p id="tax_form_type-help" className="mt-1.5 text-[11px] leading-relaxed text-zinc-600">
-              Pick the form that matches you; this only helps us identify what we may
-              need. We will confirm the exact documents required for your country
-              before a payout. Not tax advice.
+              Optional. Pick the form that matches you if you know it — this is a hint,
+              not a requirement. No single form is mandatory for every partner; we
+              confirm the exact documents for your country before a payout. Not tax
+              advice.
             </p>
             <FieldError field="tax_form_type" message={errors.tax_form_type} />
           </div>

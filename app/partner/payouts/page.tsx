@@ -7,7 +7,7 @@ import { isPartnerPayoutsEnabled, isPartnerProgramEnabled } from '@/lib/partner/
 import { formatCents } from '@/lib/partner/money';
 import { getPartnerPayoutPageData } from '@/lib/partner/payout-store';
 import { partnerPayoutStatusLabel } from '@/lib/partner/payouts';
-import { partnerPayoutBlock, partnerPayoutBlockNotice } from '@/lib/partner/risk';
+import { partnerCanEarnCommissions, partnerPayoutBlock, partnerPayoutBlockNotice } from '@/lib/partner/risk';
 import { payoutVerificationState } from '@/lib/partner/profile';
 import { getPartnerByClerkUserId } from '@/lib/partner/store';
 import type { PartnerDoc, PayoutStatus } from '@/lib/partner/types';
@@ -110,7 +110,8 @@ export default async function PartnerPayoutsPage() {
     console.error('Partner payout partner lookup failed:', error);
     return <Unavailable />;
   }
-  if (!partner || partner.status !== 'approved') redirect('/partner');
+  // A partner who left still withdraws what they already earned.
+  if (!partner || !partnerCanEarnCommissions(partner)) redirect('/partner');
 
   let data;
   try {

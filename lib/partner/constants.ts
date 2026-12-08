@@ -82,7 +82,9 @@ export const PARTNER_NOTIFICATION_STATUSES = [
   'skipped',
 ] as const;
 
-export const PARTNER_STATUSES = ['pending', 'approved', 'rejected', 'suspended'] as const;
+// `left`: voluntarily ended participation, account kept open, so renewals of
+// already-attributed customers keep earning (see docs/partner/FOUNDER-RISK-ACCEPTANCE.md).
+export const PARTNER_STATUSES = ['pending', 'approved', 'rejected', 'suspended', 'left'] as const;
 export const PARTNER_TYPES = ['affiliate'] as const;
 
 export const PARTNER_AUDIT_ACTIONS = [
@@ -99,6 +101,8 @@ export const PARTNER_AUDIT_ACTIONS = [
   'payout.fail',
   'partner.suspend',
   'partner.reinstate',
+  'partner.left',
+  'partner.return',
   'partner.risk',
   'settings.update',
   'code.change',
@@ -107,6 +111,9 @@ export const PARTNER_AUDIT_ACTIONS = [
   'notification.terms_broadcast',
   'notification.tax_reminder',
 ] as const;
+
+/** Statuses whose partners may still earn commission (renewals for `left`). */
+export const PARTNER_EARNING_STATUSES = ['approved', 'left'] as const;
 
 export type PartnerStatus = (typeof PARTNER_STATUSES)[number];
 export type PartnerType = (typeof PARTNER_TYPES)[number];

@@ -17,7 +17,7 @@ export default function TermsPage() {
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">1. Agreement to Terms</h2>
                         <p>These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity (&quot;you&quot;) and NextCall (Trade License No: TRAD/BCC/30653/2026), concerning your access to and use of the https://www.getnextcall.com website as well as any related application or service.</p>
-                        <p className="mt-3">NextCall is a sole proprietorship owned and operated by {LEGAL_ENTITY.proprietor} from Bangladesh under Trade Licence No. {LEGAL_ENTITY.licenceNumber}, issued by {LEGAL_ENTITY.licenceAuthority}. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 4).</p>
+                        <p className="mt-3">NextCall is a sole proprietorship owned and operated by {LEGAL_ENTITY.proprietor} from Bangladesh under Trade Licence No. {LEGAL_ENTITY.licenceNumber}, issued by {LEGAL_ENTITY.licenceAuthority}. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 5).</p>
                     </section>
 
                     <section>

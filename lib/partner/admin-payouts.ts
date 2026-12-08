@@ -9,7 +9,7 @@ import { payoutGuardIdFor } from './ids';
 import { buildPartnerPayoutDisplayRows, payoutReferenceFor, validatePartnerPayoutAction, validatePartnerPayoutAllocationSet, type PartnerPayoutAdminAction, type PartnerPayoutDisplayRow } from './payouts';
 import { payoutVerificationState, validatePartnerPayoutEmail } from './profile';
 import { maskPayoutEmail, normalizeReviewReason } from './review';
-import { partnerPayoutBlock } from './risk';
+import { partnerCanEarnCommissions, partnerPayoutBlock } from './risk';
 import { getPartnerById, getPartnerCollection } from './store';
 import type { PartnerCommissionDoc, PartnerDoc, PartnerPayoutDoc, PartnerPayoutItemDoc } from './types';
 
@@ -304,7 +304,9 @@ export async function transitionPartnerPayout(input: {
 
   if (validation.targetStatus !== 'rejected' && validation.targetStatus !== 'failed') {
     const partner = await getPartnerById(payout.partner_id);
-    if (!partner || partner.status !== 'approved') {
+    // A partner who left still owns the commission already earned on attributed
+    // customers, so their payout must clear (Partner Terms section 11).
+    if (!partner || !partnerCanEarnCommissions(partner)) {
       throw new PartnerPayoutAdminError('The partner account is not active.', 409);
     }
     const riskBlock = partnerPayoutBlock(partner);
@@ -459,8 +461,10 @@ export async function verifyPartnerPayoutMethod(input: {
 
   const partner = await getPartnerById(input.partnerId);
   if (!partner) throw new PartnerPayoutAdminError('Partner not found.', 404);
-  if (partner.status !== 'approved') {
-    throw new PartnerPayoutAdminError('Only approved partners can be verified.', 409);
+  // A partner who left the program keeps drawing earned commission, so their
+  // payout email must still be verifiable (Partner Terms section 11).
+  if (partnerCanEarnCommissions(partner) === false) {
+    throw new PartnerPayoutAdminError('Only active partners can be verified.', 409);
   }
   const email = validatePartnerPayoutEmail(partner.payout_email);
   if (!email.ok) throw new PartnerPayoutAdminError(email.message, 400);
@@ -468,7 +472,7 @@ export async function verifyPartnerPayoutMethod(input: {
   const now = (input.now ?? new Date()).toISOString();
   const result = (await withRetry(() =>
     partnersCollection().updateOne(
-      { _id: partner._id, entity: PARTNER_ENTITIES.partners, status: 'approved' },
+      { _id: partner._id, entity: PARTNER_ENTITIES.partners, status: partner.status },
       {
         $set: {
           payout_method_verified_at: now,

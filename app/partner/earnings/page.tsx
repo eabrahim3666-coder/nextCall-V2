@@ -6,6 +6,7 @@ import { AlertCircle, ArrowRight, Clock3, Mail } from 'lucide-react';
 import { getPartnerEarnings } from '@/lib/partner/earnings-store';
 import { isPartnerProgramEnabled } from '@/lib/partner/flags';
 import { getPartnerByClerkUserId } from '@/lib/partner/store';
+import { partnerCanEarnCommissions } from '@/lib/partner/risk';
 import type { PartnerDoc } from '@/lib/partner/types';
 import { PartnerEarnings } from './_components/PartnerEarnings';
 
@@ -80,7 +81,8 @@ export default async function PartnerEarningsPage() {
     console.error('Partner earnings lookup failed:', error);
     return <Unavailable />;
   }
-  if (!partner || partner.status !== 'approved') redirect('/partner');
+  // A partner who left can still read their ledger and statements.
+  if (!partner || !partnerCanEarnCommissions(partner)) redirect('/partner');
 
   let data;
   try {

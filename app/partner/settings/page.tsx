@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { auth } from '@clerk/nextjs/server';
 import { AlertCircle, ArrowLeft, FileText, ShieldCheck, UserRound } from 'lucide-react';
 
+import { partnerCanEarnCommissions } from '@/lib/partner/risk';
 import { payoutVerificationState } from '@/lib/partner/profile';
 import { getPartnerByClerkUserId } from '@/lib/partner/store';
 import { isPartnerProgramEnabled } from '@/lib/partner/flags';
@@ -79,7 +80,8 @@ export default async function PartnerSettingsPage() {
     );
   }
 
-  if (!partner || partner.status !== 'approved') {
+  // Payout details stay editable after leaving so earned commission can still be sent.
+  if (!partner || !partnerCanEarnCommissions(partner)) {
     redirect('/partner');
   }
 

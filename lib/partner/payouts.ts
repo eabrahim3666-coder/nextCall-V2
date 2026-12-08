@@ -271,8 +271,11 @@ export function validatePartnerPayoutRequest(input: {
   mixedCurrency?: boolean;
   currencyCode?: string;
 }): PartnerPayoutValidation {
-  if (input.partnerStatus !== 'approved') {
-    return { ok: false, code: 'partner_not_approved', message: 'Only approved partners can request a payout.' };
+  // `left` partners keep the commission they already earned on attributed
+  // customers (Partner Terms section 11), so they must still be able to draw it.
+  // A suspended or otherwise inactive partner cannot.
+  if (input.partnerStatus !== 'approved' && input.partnerStatus !== 'left') {
+    return { ok: false, code: 'partner_not_approved', message: 'Only active partners can request a payout.' };
   }
   if (typeof input.payoutEmail !== 'string' || !input.payoutEmail.trim()) {
     return { ok: false, code: 'payout_method_missing', message: 'Add the email connected to your Payoneer account.' };

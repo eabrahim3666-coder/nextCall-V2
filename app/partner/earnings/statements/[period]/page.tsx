@@ -4,6 +4,7 @@ import { auth } from '@clerk/nextjs/server';
 import { isPartnerStatementPeriod } from '@/lib/partner/earnings';
 import { getPartnerEarnings } from '@/lib/partner/earnings-store';
 import { isPartnerProgramEnabled } from '@/lib/partner/flags';
+import { partnerCanEarnCommissions } from '@/lib/partner/risk';
 import { getPartnerByClerkUserId } from '@/lib/partner/store';
 import type { PartnerDoc } from '@/lib/partner/types';
 import { PartnerStatement } from '../../_components/PartnerStatement';
@@ -31,7 +32,8 @@ export default async function PartnerStatementPage({
     console.error('Partner statement partner lookup failed:', error);
     throw error;
   }
-  if (!partner || partner.status !== 'approved') redirect('/partner/earnings');
+  // History stays readable after leaving the program.
+  if (!partner || !partnerCanEarnCommissions(partner)) redirect('/partner/earnings');
 
   let data;
   try {

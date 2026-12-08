@@ -78,7 +78,7 @@ export async function createPartnerApplication(
     audience: input.application.audience,
     promotion_plan: input.application.promotion_plan,
     payout_email: input.application.payout_email,
-    tax_form_type: input.application.tax_form_type,
+    ...(input.application.tax_form_type ? { tax_form_type: input.application.tax_form_type } : {}),
     terms_version: termsVersion,
     terms_accepted_at: now,
     status: 'pending',

@@ -21,7 +21,8 @@
 ## 3. Application
 
 - Partner signs in with Clerk and submits `/partners/apply`.
-- Required: business name, email, country, website/social, audience, promotion plan, Payoneer email, tax form type, terms acceptance.
+- Required: business name, email, country, website/social, audience, promotion plan, Payoneer email, terms acceptance.
+- Optional: tax form type. Partner Program Terms section 07 says no single form is mandatory for every partner while the US withholding position is under review.
 - No instant approval. Admin reviews and either approves, rejects, or requests more information.
 - One application per partner/business; duplicate applications are blocked.
 
@@ -133,7 +134,8 @@ Vested unpaid commissions are honored unless the partner agreement or applicable
 ## 11. Taxes
 
 - Partner is responsible for its own income tax and any local registrations.
-- NextCall may collect W-9 (US) or W-8BEN (non-US) before payout.
+- Tax form type is optional at application time and collected or confirmed before payout.
+- NextCall may collect W-9 (US) or W-8BEN/W-8BEN-E (non-US) before payout; the actual requirement is still under review.
 - Tax withholding, VAT, treaty, and foreign-exchange treatment must be confirmed by a Bangladesh CA/lawyer.
 - NextCall does not provide tax advice.
 
@@ -141,7 +143,8 @@ Vested unpaid commissions are honored unless the partner agreement or applicable
 
 - Either party may terminate with 30 days written notice.
 - Approved but unpaid vested commissions remain payable, subject to holds, refunds, and fraud review.
-- Future commissions stop after termination.
+- Future commissions on new customers stop after termination.
+- A partner who leaves (`left`) keeps earning on renewals of customers already attributed, and keeps dashboard access to the ledger, statements, payout details, and payout requests so that balance can be withdrawn.
 - Partner must stop using NextCall marks and remove referral links.
 - Surviving clauses: payment, tax, confidentiality, IP, indemnity, limitation of liability, dispute resolution.
 

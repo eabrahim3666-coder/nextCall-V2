@@ -52,7 +52,8 @@ export type PartnerApplicationDoc = {
   audience: string;
   promotion_plan: string;
   payout_email: string;
-  tax_form_type: TaxFormType;
+  /** Optional: Terms section 07 says no single tax form is mandatory. */
+  tax_form_type?: TaxFormType;
   terms_version: string;
   terms_accepted_at: string;
   status: PartnerApplicationStatus;

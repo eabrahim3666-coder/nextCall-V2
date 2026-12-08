@@ -1,8 +1,8 @@
 ==============================================================================
-NEXTCALL TERMS OF SERVICE — full published text
+NEXTCALL TERMS OF SERVICE â€” full published text
 ==============================================================================
-Source page : app/terms/page.tsx  →  https://www.getnextcall.com/terms
-Version     : v3 · Last updated December 9, 2026
+Source page : app/terms/page.tsx  â†’  https://www.getnextcall.com/terms
+Version     : v4 Â· Last updated December 9, 2026
 Captured    : from the running dev server (localhost:3100).
 
 ------------------------------------------------------------------------------
@@ -20,7 +20,7 @@ Terms of Service
 Last updated: December 9, 2026
 1. Agreement to Terms
 These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and NextCall (Trade License No: TRAD/BCC/30653/2026), concerning your access to and use of the https://www.getnextcall.com website as well as any related application or service.
-NextCall is a sole proprietorship owned and operated by Md. Emon Akon from Bangladesh under Trade Licence No. TRAD/BCC/30653/2026, issued by Barishal City Corporation. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 4).
+NextCall is a sole proprietorship owned and operated by Md. Emon Akon from Bangladesh under Trade Licence No. TRAD/BCC/30653/2026, issued by Barishal City Corporation. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 5).
 2. Definitions
 "Customer Data" means all data, text, and information submitted by you to the Service, including your Knowledge Base and business profile.
 "Call Data" means audio recordings, transcripts, metadata, and AI-generated outputs derived from phone calls processed through the Service.
@@ -36,16 +36,16 @@ Eligibility: The Service is currently offered to customers located in the United
 Subscription Plans: The Service is offered on a recurring subscription basis (e.g., Standard, Premium). Paid subscriptions automatically renew at the end of each monthly billing cycle unless cancelled before the renewal date.
 Recurring consent: Before a paid checkout, you must affirmatively confirm that you understand the subscription renews monthly at the price shown plus applicable tax until cancelled, and that you authorize Paddle to charge your payment method for each renewal. The consent box is not pre-checked. The 3-day trial is $0, requires a card, and does not auto-convert; you must choose a paid plan manually.
 Payment Processing: Payments are processed securely via Paddle (our Merchant of Record) or other authorized payment providers. You agree to pay all applicable fees and taxes. Paddle's Buyer Terms also apply.
-Minute Limits: Each plan includes a set number of minutes per billing cycle. If you reach your plan's minute limit, the Service is temporarily paused until you purchase additional minutes or upgrade your plan — you are never billed beyond your plan price without an explicit purchase.
-Cancellation: You may cancel anytime from Dashboard → Settings → Billing by choosing Manage or cancel subscription. This opens Paddle's secure customer portal. Cancellation stops future charges, and paid access continues until the end of the current billing period.
+Minute Limits: Each plan includes a set number of minutes per billing cycle. If you reach your plan's minute limit, the Service is temporarily paused until you purchase additional minutes or upgrade your plan â€” you are never billed beyond your plan price without an explicit purchase.
+Cancellation: You may cancel anytime from Dashboard â†’ Settings â†’ Billing by choosing Manage or cancel subscription. This opens Paddle's secure customer portal. Cancellation stops future charges, and paid access continues until the end of the current billing period.
 Failed Payments: If a payment fails, we reserve the right to suspend your access to the Service until the outstanding balance is paid.
 Price Changes: We may modify our pricing upon reasonable advance notice to you.
 Refunds: Subscription fees are non-refundable, except as expressly set forth in the Refund Policy (Section 6) or required by applicable law.
 6. Refund Policy
 Subscription Billing: NextCall subscriptions are billed monthly in advance through Paddle. At paid checkout, you give affirmative consent to the recurring charge and authorize Paddle to charge your designated payment method for each renewal until you cancel.
-Cancellation: You may cancel at any time from Dashboard → Settings → Billing by choosing Manage or cancel subscription, or by contacting support if you cannot access the portal. Upon cancellation, your subscription remains active until the end of the current billing period, no further charges are made, and unused time is not automatically refunded unless required by law.
-Voluntary 7-day refund: If you are unsatisfied with the Service, you may request a refund within 7 days of your initial paid subscription purchase by emailing support@getnextcall.com. We review the request based on usage and the circumstances; approval is not automatic. If approved, Paddle processes the refund to the original payment method, typically within 5–10 business days after approval.
-Mandatory consumer rights: Nothing in this policy excludes or limits a refund, cancellation, or withdrawal right that applicable law says cannot be excluded. If you are a consumer with a statutory cooling-off right — for example, the EU/UK 14-day withdrawal right where it applies — that right prevails over our voluntary 7-day policy. Where the law permits a digital service to begin immediately, we may ask you to expressly request that start and acknowledge that the withdrawal right ends after full performance. Paddle's Buyer Terms also apply.
+Cancellation: You may cancel at any time from Dashboard â†’ Settings â†’ Billing by choosing Manage or cancel subscription, or by contacting support if you cannot access the portal. Upon cancellation, your subscription remains active until the end of the current billing period, no further charges are made, and unused time is not automatically refunded unless required by law.
+Voluntary 7-day refund: If you are unsatisfied with the Service, you may request a refund within 7 days of your initial paid subscription purchase by emailing support@getnextcall.com. We review the request based on usage and the circumstances; approval is not automatic. If approved, Paddle processes the refund to the original payment method, typically within 5â€“10 business days after approval.
+Mandatory consumer rights: Nothing in this policy excludes or limits a refund, cancellation, or withdrawal right that applicable law says cannot be excluded. If you are a consumer with a statutory cooling-off right â€” for example, the EU/UK 14-day withdrawal right where it applies â€” that right prevails over our voluntary 7-day policy. Where the law permits a digital service to begin immediately, we may ask you to expressly request that start and acknowledge that the withdrawal right ends after full performance. Paddle's Buyer Terms also apply.
 Additional Minutes & Metered Usage: NextCall incurs real-time costs from third-party providers (Telnyx, OpenAI, Retell AI). Additional minute packs you explicitly purchase are non-refundable once purchased, except where a mandatory consumer right applies or the charge was duplicate or erroneous.
 Account Termination: We reserve the right to suspend or terminate your account without a refund if you violate these Terms, engage in fraudulent activity, or abuse the telephony infrastructure, subject to any mandatory law that applies.
 Data Deletion: If you cancel your subscription, your data is retained for 30 days before permanent deletion. No refunds are provided for data retention or deletion processes.

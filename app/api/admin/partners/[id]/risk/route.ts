@@ -3,7 +3,9 @@ import { requireAdmin } from '@/lib/admin-auth';
 import { partnerRiskSnapshot } from '@/lib/partner/risk';
 import {
   PartnerRiskError,
+  markPartnerLeft,
   reinstatePartner,
+  returnPartner,
   setPartnerRiskState,
   suspendPartner,
 } from '@/lib/partner/risk-store';
@@ -30,6 +32,20 @@ export async function POST(request: Request, { params }: Params) {
     }
     if (action === 'reinstate') {
       const partner = await reinstatePartner({ partnerId: id, reason: body.reason, adminId });
+      return NextResponse.json({
+        ok: true,
+        partner: { status: partner.status, risk: partnerRiskSnapshot(partner) },
+      });
+    }
+    if (action === 'leave') {
+      const partner = await markPartnerLeft({ partnerId: id, reason: body.reason, adminId });
+      return NextResponse.json({
+        ok: true,
+        partner: { status: partner.status, risk: partnerRiskSnapshot(partner) },
+      });
+    }
+    if (action === 'return') {
+      const partner = await returnPartner({ partnerId: id, reason: body.reason, adminId });
       return NextResponse.json({
         ok: true,
         partner: { status: partner.status, risk: partnerRiskSnapshot(partner) },

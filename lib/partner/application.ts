@@ -52,7 +52,8 @@ export type ValidatedPartnerApplication = {
   promotion_plan: string;
   payout_email: string;
   payout_email_key: string;
-  tax_form_type: TaxFormType;
+  /** Optional: Terms section 07 says no single tax form is mandatory. */
+  tax_form_type?: TaxFormType;
 };
 
 export type PartnerApplicationValidationResult =
@@ -220,10 +221,6 @@ export function validatePartnerApplication(
     fieldErrors.payout_email = 'Enter the email connected to your Payoneer account.';
   }
 
-  if (!PARTNER_TAX_FORM_TYPES.includes(taxFormType as TaxFormType)) {
-    fieldErrors.tax_form_type = 'Choose the tax form type that applies to you.';
-  }
-
   if (!termsAccepted) {
     fieldErrors.terms_accepted = 'You must accept the Partner Program Terms to apply.';
   }
@@ -259,7 +256,9 @@ export function validatePartnerApplication(
       promotion_plan: promotionPlan,
       payout_email: payoutEmail,
       payout_email_key: payoutEmail,
-      tax_form_type: taxFormType as TaxFormType,
+      tax_form_type: (PARTNER_TAX_FORM_TYPES as readonly string[]).includes(taxFormType)
+        ? (taxFormType as TaxFormType)
+        : undefined,
     },
   };
 }

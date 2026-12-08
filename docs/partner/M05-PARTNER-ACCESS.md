@@ -8,10 +8,15 @@
 
 ## Purpose
 
-M05 opens the partner dashboard only to approved partners. Every other applicant sees
-a safe state that explains what is happening without exposing partner data. Approved
+M05 opens the partner dashboard to approved partners. Every other applicant sees a
+safe state that explains what is happening without exposing partner data. Approved
 partners can review their immutable application snapshot and change only the email
 connected to their Payoneer account.
+
+A partner who left the program (`left`) keeps access to the ledger, statements, payout
+settings, and payout requests, because commission keeps accruing on renewals of
+customers already attributed to them (Partner Program Terms section 11). They do not
+receive new referrals and their overview stays in the paused state.
 
 ```text
 signed out              → Clerk sign-in with /partner return URL
@@ -28,7 +33,7 @@ program flag off        → paused state
 | Route | Purpose | Access |
 |---|---|---|
 | `/partner` | Gate and approved partner overview | Signed in; approved for dashboard data |
-| `/partner/settings` | Read-only profile and payout email form | Approved partner only |
+| `/partner/settings` | Read-only profile and payout email form | Approved or `left` partner |
 | `POST /api/partner/payout-method` | Validate and save the Payoneer email | Signed in and approved; JSON |
 
 The layout redirects signed-out visitors to
@@ -49,6 +54,7 @@ recordings, or transcripts are displayed.
 | Pending application | Reference, business name, submitted date, support link |
 | Rejected application | Same reference details plus a neutral not-approved message |
 | Suspended or other partner status | Paused state; dashboard and settings are locked |
+| Left the program | Overview is paused; ledger, statements, payout settings, and payout requests stay open |
 | Approved | Business profile, code, approval date, payout destination, verification state |
 | Lookup failed | Retry/support state; no partial data is shown |
 

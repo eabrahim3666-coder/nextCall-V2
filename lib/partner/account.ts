@@ -40,7 +40,9 @@ export async function updatePartnerPayoutEmail(input: {
 
   const partner = await getPartnerByClerkUserId(clerkUserId);
   if (!partner) throw new PartnerAccountError('Partner account not found.', 404);
-  if (partner.status !== 'approved') {
+  // A partner who left the program keeps earning on renewals, so they must still
+  // be able to fix the payout email their monthly statement is sent to.
+  if (partner.status !== 'approved' && partner.status !== 'left') {
     throw new PartnerAccountError('This partner account is not active.', 403);
   }
 
@@ -63,7 +65,7 @@ export async function updatePartnerPayoutEmail(input: {
         _id: partner._id,
         entity: PARTNER_ENTITIES.partners,
         clerk_user_id: clerkUserId,
- status: 'approved',
+        status: partner.status,
  ...(partner.payout_email_key ? { payout_email_key: partner.payout_email_key } : {}),
       },
       { $set: update }

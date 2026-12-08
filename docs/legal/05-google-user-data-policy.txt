@@ -1,7 +1,7 @@
 ==============================================================================
-NEXTCALL GOOGLE USER DATA & LIMITED USE POLICY — full published text
+NEXTCALL GOOGLE USER DATA & LIMITED USE POLICY â€” full published text
 ==============================================================================
-Source page : app/google-user-data/page.tsx  →  https://www.getnextcall.com/google-user-data
+Source page : app/google-user-data/page.tsx  â†’  https://www.getnextcall.com/google-user-data
 Version     : Last updated December 9, 2026
 Captured    : from the running dev server (localhost:3100).
 
@@ -48,7 +48,7 @@ All communications with Google occur over encrypted HTTPS/TLS connections.
 Owner access to the NextCall dashboard is protected by authentication.
 The refresh token required to keep the Google integration connected is stored in NextCall's managed data store, on the server only.
 6. User Control
-Business owners can disconnect the Google integration at any time from Settings → Integrations in the NextCall dashboard.
+Business owners can disconnect the Google integration at any time from Settings â†’ Integrations in the NextCall dashboard.
 Disconnecting removes the stored Google connection credentials (including the refresh token) from NextCall and stops both appointment calendar-event creation and automated review responses going forward. Disconnecting does not erase calendar events already created, responses already posted, or Google's own copy of the OAuth grant. To fully revoke NextCall's access to a Google account, an owner can visit Google's "Third-party apps & services" page in their Google Account and remove NextCall there.
 7. Contact
 If you have questions about how NextCall handles Google data, contact us at support@getnextcall.com, or use the contact form on the homepage.

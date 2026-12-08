@@ -12,6 +12,7 @@ import { PARTNER_ENTITIES } from './constants';
 import { isPartnerProgramEnabled } from './flags';
 import { attributionIdFor, normalizePartnerCode } from './ids';
 import { verifyPartnerReferralCookie } from './referral';
+import { partnerCanReceiveReferrals } from './risk';
 import { getPartnerByCode, getPartnerCollection, isDuplicateKeyError } from './store';
 import { getPartnerTrackingSecret } from './tracking';
 import type { PartnerAttributionDoc } from './types';
@@ -85,6 +86,10 @@ export async function claimPartnerSignupAttribution(input: {
 
   const partner = await getPartnerByCode(payload.code);
   if (!partner || partner.partner_id !== payload.partner_id) {
+    return { status: 'skipped', reason: 'partner_not_eligible' };
+  }
+  // A partner who left keeps earning on existing customers but gets no new ones.
+  if (!partnerCanReceiveReferrals(partner)) {
     return { status: 'skipped', reason: 'partner_not_eligible' };
   }
 

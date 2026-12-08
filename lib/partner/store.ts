@@ -5,6 +5,7 @@ import {
   PARTNER_COLLECTIONS,
   PARTNER_DEFAULT_SETTINGS_ID,
   PARTNER_ENTITIES,
+  PARTNER_EARNING_STATUSES,
   type PartnerCollectionKey,
 } from './constants';
 import { codeReservationIdFor, isValidPartnerCode, normalizePartnerCode } from './ids';
@@ -113,12 +114,17 @@ export async function getPartnerByClerkUserId(clerkUserId: string): Promise<Part
   )) as PartnerDoc | null;
 }
 
+/**
+ * Lookup by partner code. `approved` partners are active in the program; `left`
+ * partners keep earning on already-attributed customers but get no new ones
+ * (see partnerCanEarnCommissions / partnerCanReceiveReferrals).
+ */
 export async function getPartnerByCode(code: string): Promise<PartnerDoc | null> {
   return (await withRetry(() =>
     getPartnerCollection('partners').findOne({
       entity: PARTNER_ENTITIES.partners,
       code: normalizePartnerCode(code),
-      status: 'approved',
+      status: { $in: PARTNER_EARNING_STATUSES },
     })
   )) as PartnerDoc | null;
 }

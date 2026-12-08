@@ -64,14 +64,13 @@ describe('partner application validation', () => {
         'audience',
         'promotion_plan',
         'payout_email',
-        'tax_form_type',
         'terms_accepted',
       ])
     );
     expect(result.values).toEqual(emptyPartnerApplicationValues());
   });
 
-  it('rejects malformed emails, URLs, tax forms, and unchecked terms', () => {
+  it('rejects malformed emails, URLs, and unchecked terms', () => {
     const result = validatePartnerApplication(
       {
         ...VALID_INPUT,
@@ -79,7 +78,6 @@ describe('partner application validation', () => {
         website: 'ftp://example.com',
         social: 'https://user:pass@example.com',
         payout_email: 'pay@example',
-        tax_form_type: '1099',
         terms_accepted: 'off',
       },
       'v1'
@@ -92,8 +90,24 @@ describe('partner application validation', () => {
     expect(result.fieldErrors.website).toBeTruthy();
     expect(result.fieldErrors.social).toBeTruthy();
     expect(result.fieldErrors.payout_email).toBeTruthy();
-    expect(result.fieldErrors.tax_form_type).toBeTruthy();
     expect(result.fieldErrors.terms_accepted).toBeTruthy();
+  });
+
+  it('accepts an application with no tax form selected', () => {
+    // Partner Program Terms section 07: no single tax form is mandatory.
+    const result = validatePartnerApplication({ ...VALID_INPUT, tax_form_type: '' }, 'v1');
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.tax_form_type).toBeUndefined();
+  });
+
+  it('ignores a tax form value outside the supported list', () => {
+    const result = validatePartnerApplication({ ...VALID_INPUT, tax_form_type: '1099' }, 'v1');
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.tax_form_type).toBeUndefined();
   });
 
   it('blocks a stale terms version even when the checkbox is checked', () => {

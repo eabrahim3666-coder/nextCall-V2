@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LEGAL_LAST_UPDATED_LABEL } from "@/lib/legal";
+import { PARTNER_ATTRIBUTION_WINDOW_DAYS } from "@/lib/partner/constants";
 
 export default function PrivacyPage() {
     return (
@@ -154,7 +155,7 @@ export default function PrivacyPage() {
                                         <td className="py-2 pr-4 font-mono text-[11px]"><code>nc_partner_ref</code></td>
                                         <td className="py-2 pr-4">Attribution of a partner referral; no contact or payment data</td>
                                         <td className="py-2 pr-4">NextCall</td>
-                                        <td className="py-2">Up to 90 days</td>
+                                        <td className="py-2">Up to {PARTNER_ATTRIBUTION_WINDOW_DAYS} days</td>
                                     </tr>
                                     <tr>
                                         <td className="py-2 pr-4 font-mono text-[11px]"><code>paddle</code> checkout cookies</td>

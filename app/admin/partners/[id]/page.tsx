@@ -21,6 +21,7 @@ const STATUS_BADGES: Record<PartnerStatus, string> = {
   approved: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300',
   rejected: 'border-rose-500/20 bg-rose-500/10 text-rose-300',
   suspended: 'border-zinc-500/20 bg-zinc-500/10 text-zinc-300',
+  left: 'border-sky-500/20 bg-sky-500/10 text-sky-300',
 };
 
 const COMMISSION_BADGES: Record<CommissionStatus, string> = {

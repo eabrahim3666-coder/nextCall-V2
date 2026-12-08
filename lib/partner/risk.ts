@@ -109,11 +109,14 @@ export function commissionRiskSnapshot(
 
 export type PartnerPayoutBlock = 'inactive' | 'review' | 'payout_hold' | null;
 
-/** Payout money may move only for an approved partner with no risk block. */
+/**
+ * Payout money may move only for a partner who can still hold commission
+ * (`approved`, or `left` with an open balance) and has no risk block.
+ */
 export function partnerPayoutBlock(
   partner: Pick<PartnerDoc, 'status' | 'risk_status'>
 ): PartnerPayoutBlock {
-  if (partner.status !== 'approved') return 'inactive';
+  if (!partnerCanEarnCommissions(partner)) return 'inactive';
   if (partner.risk_status === 'review') return 'review';
   if (partner.risk_status === 'payout_hold') return 'payout_hold';
   // Unknown non-empty values fail closed rather than enabling money movement.
@@ -121,19 +124,40 @@ export function partnerPayoutBlock(
   return null;
 }
 
-/** Suspended partners keep their history but must not create new commissions. */
+/**
+ * Whether a partner may earn commission on a *new* payment event.
+ *
+ * `left` is a partner who voluntarily ended participation but kept the account
+ * active. Per the Partner Terms they keep earning on renewals of customers
+ * already attributed to them; only NextCall termination (`suspended`) stops
+ * earning. New referrals are blocked separately by `partnerCanReceiveReferrals`.
+ */
 export function partnerCanEarnCommissions(
+  partner: Pick<PartnerDoc, 'status'>
+): boolean {
+  return partner.status === 'approved' || partner.status === 'left';
+}
+
+/** New attributed customers may only be created while active in the program. */
+export function partnerCanReceiveReferrals(
   partner: Pick<PartnerDoc, 'status'>
 ): boolean {
   return partner.status === 'approved';
 }
 
-/** A review freezes releases; a mere payout hold does not stop the 30-day clock. */
+/**
+ * A review freezes releases; a mere payout hold does not stop the 30-day clock.
+ *
+ * `left` is included because the Partner Terms promise that a partner who ends
+ * participation keeps the commission already earned on attributed customers.
+ * Their risk_status must still be clear: leaving the program does not lift an
+ * open review, and a suspension still blocks every release.
+ */
 export function partnerCanReleaseCommissions(
   partner: Pick<PartnerDoc, 'status' | 'risk_status'>
 ): boolean {
   return (
-    partner.status === 'approved' &&
+    partnerCanEarnCommissions(partner) &&
     (!partner.risk_status || partner.risk_status === 'clear')
   );
 }

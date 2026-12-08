@@ -26,6 +26,8 @@ export const ADMIN_AUDIT_ACTION_LABELS: Record<PartnerAuditAction, string> = {
   'payout.fail': 'Payout failed',
   'partner.suspend': 'Partner suspended',
   'partner.reinstate': 'Partner reinstated',
+  'partner.left': 'Partner left the program',
+  'partner.return': 'Partner returned to the program',
   'partner.risk': 'Partner risk changed',
   'settings.update': 'Settings updated',
   'code.change': 'Partner code changed',

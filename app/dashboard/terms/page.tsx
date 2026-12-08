@@ -17,7 +17,7 @@ export default function TermsPage() {
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">1. Agreement to Terms</h2>
                         <p>These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity (&quot;you&quot;) and NextCall (Trade License No: TRAD/BCC/30653/2026), concerning your access to and use of the https://www.getnextcall.com website as well as any related application or service.</p>
-                        <p className="mt-3">NextCall is a sole proprietorship owned and operated by {LEGAL_ENTITY.proprietor} from Bangladesh under Trade Licence No. {LEGAL_ENTITY.licenceNumber}, issued by {LEGAL_ENTITY.licenceAuthority}. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 4).</p>
+                        <p className="mt-3">NextCall is a sole proprietorship owned and operated by {LEGAL_ENTITY.proprietor} from Bangladesh under Trade Licence No. {LEGAL_ENTITY.licenceNumber}, issued by {LEGAL_ENTITY.licenceAuthority}. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 5).</p>
                     </section>
 
                     <section>
@@ -52,12 +52,12 @@ export default function TermsPage() {
                             <li><strong>Cancellation:</strong> You may cancel anytime from Dashboard → Settings → Billing by choosing <strong>Manage or cancel subscription</strong>. This opens Paddle&apos;s secure customer portal. Cancellation stops future charges, and paid access continues until the end of the current billing period.</li>
                             <li><strong>Failed Payments:</strong> If a payment fails, we reserve the right to suspend your access to the Service until the outstanding balance is paid.</li>
                             <li><strong>Price Changes:</strong> We may modify our pricing upon reasonable advance notice to you.</li>
-                            <li><strong>Refunds:</strong> Subscription fees are non-refundable, except as expressly set forth in the Refund Policy (Section 6) or required by applicable law.</li>
+                            <li><strong>Refunds:</strong> Subscription fees are non-refundable, except as expressly set forth in the Refund Policy (Section 5) or required by applicable law.</li>
                         </ul>
                     </section>
 
                     <section className="border border-white/5 rounded-2xl p-6 bg-black">
-                        <h2 className="text-lg font-medium text-white mb-3">5. Refund Policy</h2>
+                        <h2 id="refund-policy" className="text-lg font-medium text-white mb-3">5. Refund Policy</h2>
                         <ul className="list-disc list-inside space-y-3 mt-3">
                             <li><strong>Subscription Billing:</strong> NextCall subscriptions are billed monthly in advance through Paddle. At paid checkout, you give affirmative consent to the recurring charge and authorize Paddle to charge your designated payment method for each renewal until you cancel.</li>
                             <li><strong>Cancellation:</strong> You may cancel at any time from Dashboard → Settings → Billing by choosing <strong>Manage or cancel subscription</strong>, or by contacting support if you cannot access the portal. Upon cancellation, your subscription remains active until the end of the current billing period, no further charges are made, and unused time is not automatically refunded unless required by law.</li>
@@ -136,7 +136,6 @@ export default function TermsPage() {
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">17. Governing Law</h2>
                         <p>These Terms are governed by the laws of Bangladesh, without regard to its conflict-of-law principles, because NextCall is operated from Bangladesh as a sole proprietorship and is not a US company. The courts located in Barishal, Bangladesh, have jurisdiction over any claims not subject to arbitration under Section 16. Nothing in this section removes a consumer protection right that the law of your own country gives you and that cannot be waived by agreement.</p>
-                        <p className="mt-3"><strong>[LEGAL REVIEW]</strong> This clause reflects NextCall&apos;s actual structure at the date of publication. A lawyer qualified in Bangladesh and in the United States must confirm the final wording before it is relied on.</p>
                         <p className="mt-3"><strong>[LEGAL REVIEW]</strong> This clause reflects NextCall&apos;s actual structure at the date of publication. A lawyer qualified in Bangladesh and in the United States must confirm the final wording before it is relied on.</p>
                     </section>
 

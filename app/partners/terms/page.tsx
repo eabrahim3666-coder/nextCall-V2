@@ -21,7 +21,7 @@ const IS_DRAFT = PARTNER_TERMS_STATUS === 'draft';
 const SITE_URL = 'https://www.getnextcall.com';
 const pageDescription = IS_DRAFT
   ? 'Draft NextCall Partner Program Terms for legal review. Applications, referrals, and commission offers are not active until the final terms are approved.'
-  : 'The NextCall Partner Program Terms for V1: 20% commission on eligible net revenue, 90-day first-touch attribution, 30-day holds, and monthly Payoneer payouts.';
+  : `The NextCall Partner Program Terms for V1: ${RATE_LABEL} commission on eligible net revenue, ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch attribution, ${PARTNER_HOLD_DAYS}-day holds, and monthly Payoneer payouts.`;
 
 export const metadata: Metadata = {
   title: IS_DRAFT ? 'Draft Partner Program Terms | Next Call' : 'Partner Program Terms | Next Call',
@@ -717,7 +717,9 @@ export default function PartnerTermsPage() {
                   valid, except where the restriction is caused by fraud or a breach that
                   affects that commission. You can contact us at{' '}
                   {LEGAL_ENTITY.supportEmail} to ask about a restriction, and you may close
-                  your own partner account at any time from the partner dashboard.
+                  your own partner account at any time by writing to that address. Closing
+                  an account is handled by the partner team; there is no self-service
+                  closing control in the dashboard.
                 </p>
               </TermSection>
 
@@ -740,13 +742,15 @@ export default function PartnerTermsPage() {
                 </p>
                 <p>
                   <strong className="font-medium text-zinc-300">Leaving the program yourself.</strong>{' '}
-                  If you end your participation, commission keeps accruing on renewals of
-                  customers already attributed to you while their subscriptions stay active,
-                  as long as your partner account is not closed. Choose “keep my account
-                  active after leaving” in your partner dashboard to keep it open; its
-                  balance keeps growing and you receive the monthly statement and payout.
-                  Referral links stop working, you stop receiving new customers, and new
-                  customer relationships do not earn commission after you leave.
+                  You can end your participation by writing to{' '}
+                  {LEGAL_ENTITY.supportEmail} with 30 days’ notice. The partner team
+                  records your account as left; there is no self-service leaving control in
+                  the dashboard. After you leave, commission keeps accruing on renewals of
+                  customers already attributed to you while their subscriptions stay
+                  active, and the dashboard stays open for your ledger, statements, payout
+                  details, and payout requests so that balance can be withdrawn. Referral
+                  links stop working, you stop receiving new customers, and new customer
+                  relationships do not earn commission after you leave.
                 </p>
                 <p>
                   <strong className="font-medium text-zinc-300">Termination by NextCall.</strong>{' '}
@@ -895,7 +899,8 @@ export default function PartnerTermsPage() {
                     Privacy Policy
                   </Link>{' '}
                   also applies. Referral links use a signed first-touch cookie, and the
-                  Privacy Policy explains the 90-day tracking window.
+                  Privacy Policy explains the {PARTNER_ATTRIBUTION_WINDOW_DAYS}-day tracking
+                  window.
                 </p>
                 <p>
                   Partner-facing reports use business names only. We do not provide partners

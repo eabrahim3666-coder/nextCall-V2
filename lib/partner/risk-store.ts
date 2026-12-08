@@ -27,7 +27,14 @@ export class PartnerRiskError extends Error {
   }
 }
 
-export type PartnerRiskAdminAction = 'review' | 'payout_hold' | 'clear' | 'suspend' | 'reinstate';
+export type PartnerRiskAdminAction =
+  | 'review'
+  | 'payout_hold'
+  | 'clear'
+  | 'suspend'
+  | 'reinstate'
+  | 'leave'
+  | 'return';
 export type CommissionRiskAdminAction = 'review' | 'clear' | 'void';
 
 function text(value: unknown): string {
@@ -297,6 +304,98 @@ export async function reinstatePartner(input: {
   return updated;
 }
 
+/**
+ * A partner ends participation voluntarily but keeps the account open. Terms:
+ * renewals of already-attributed customers keep earning, the monthly statement
+ * continues, and the dashboard stays open so the balance can be requested and
+ * paid out; no new referrals are attributed.
+ */
+export async function markPartnerLeft(input: {
+  partnerId: unknown;
+  reason: unknown;
+  adminId: string;
+  ipHash?: string;
+}): Promise<PartnerDoc> {
+  const adminId = text(input.adminId);
+  if (!adminId) throw new PartnerRiskError('Unauthorized', 401);
+  const reason = normalizeRiskReason(input.reason);
+  if (!reason.ok) throw new PartnerRiskError(reason.message, 400);
+  const partner = await readPartner(input.partnerId);
+  if (partner.status === 'left') {
+    throw new PartnerRiskError('This partner has already left the program.', 409);
+  }
+  if (partner.status !== 'approved') {
+    throw new PartnerRiskError('Only an approved partner can be marked as left.', 409);
+  }
+
+  const now = new Date().toISOString();
+  const result = (await withRetry(() =>
+    getPartnerCollection('partners').updateOne(
+      { _id: partner._id, entity: PARTNER_ENTITIES.partners, status: 'approved' },
+      {
+        $set: {
+          status: 'left',
+          left_at: now,
+          left_reason: reason.reason,
+          updated_at: now,
+        },
+      }
+    )
+  )) as { matchedCount?: number };
+  if (!result.matchedCount) throw riskUpdateError('exit');
+
+  const updated = await readPartner(partner.partner_id);
+  await writePartnerAudit({
+    adminId,
+    action: 'partner.left',
+    target: partner.partner_id,
+    reason: reason.reason,
+    before: { status: partner.status, left_at: (partner as Record<string, unknown>).left_at ?? null },
+    after: { status: updated.status, left_at: (updated as Record<string, unknown>).left_at ?? null },
+    ipHash: input.ipHash,
+    actionLabel: 'partner exit',
+  });
+  return updated;
+}
+
+/** A partner who left rejoins, so new referrals can be attributed again. */
+export async function returnPartner(input: {
+  partnerId: unknown;
+  reason: unknown;
+  adminId: string;
+  ipHash?: string;
+}): Promise<PartnerDoc> {
+  const adminId = text(input.adminId);
+  if (!adminId) throw new PartnerRiskError('Unauthorized', 401);
+  const reason = normalizeRiskReason(input.reason);
+  if (!reason.ok) throw new PartnerRiskError(reason.message, 400);
+  const partner = await readPartner(input.partnerId);
+  if (partner.status !== 'left') {
+    throw new PartnerRiskError('Only a partner who left can return.', 409);
+  }
+
+  const now = new Date().toISOString();
+  const result = (await withRetry(() =>
+    getPartnerCollection('partners').updateOne(
+      { _id: partner._id, entity: PARTNER_ENTITIES.partners, status: 'left' },
+      { $set: { status: 'approved', returned_at: now, updated_at: now } }
+    )
+  )) as { matchedCount?: number };
+  if (!result.matchedCount) throw riskUpdateError('return');
+
+  const updated = await readPartner(partner.partner_id);
+  await writePartnerAudit({
+    adminId,
+    action: 'partner.return',
+    target: partner.partner_id,
+    reason: reason.reason,
+    before: { status: partner.status },
+    after: { status: updated.status },
+    ipHash: input.ipHash,
+    actionLabel: 'partner return',
+  });
+  return updated;
+}
 export async function setCommissionRiskState(input: {
   commissionId: unknown;
   state: unknown;

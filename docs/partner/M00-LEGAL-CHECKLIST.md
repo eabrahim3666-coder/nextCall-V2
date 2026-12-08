@@ -98,5 +98,5 @@ Do not launch paid partner acquisition or enable payouts until:
 - CA and lawyer sign-off are recorded.
 - Partner Terms and privacy/cookie pages are live.
 - Paddle and Payoneer gates in [M00-PAYOUT-SOP.md](./M00-PAYOUT-SOP.md) are green.
-- W-9/W-8BEN collection is tested.
+- Tax-form handling is tested: the application accepts no form selected (section 07 keeps no form mandatory until the US withholding position is settled), and the partner record stores a form type when one is chosen.
 - Refund/chargeback/negative-balance handling is tested.

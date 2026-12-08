@@ -8,6 +8,7 @@ import {
   commissionRiskSnapshot,
   normalizeRiskReason,
   partnerCanEarnCommissions,
+  partnerCanReceiveReferrals,
   partnerCanReleaseCommissions,
   partnerPayoutBlock,
   partnerPayoutBlockNotice,
@@ -96,6 +97,14 @@ describe('partner risk policy', () => {
     expect(partnerCanReleaseCommissions(partner({ status: 'suspended' }))).toBe(false);
     expect(partnerCanReleaseCommissions(partner({ risk_status: 'unknown' as never }))).toBe(false);
     expect(partnerPayoutBlock(partner({ risk_status: 'unknown' as never }))).toBe('review');
+  });
+
+  it('keeps releasing already-earned commission to a partner who left', () => {
+    // Partner Terms section 11: leaving keeps commission accruing on renewals.
+    expect(partnerCanEarnCommissions(partner({ status: 'left' }))).toBe(true);
+    expect(partnerCanReleaseCommissions(partner({ status: 'left' }))).toBe(true);
+    expect(partnerCanReleaseCommissions(partner({ status: 'left', risk_status: 'review' }))).toBe(false);
+    expect(partnerCanReceiveReferrals(partner({ status: 'left' }))).toBe(false);
   });
 
   it('normalizes risk snapshots and labels unknown stored values as clear', () => {
