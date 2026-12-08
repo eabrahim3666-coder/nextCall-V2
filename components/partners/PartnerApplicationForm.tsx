@@ -410,7 +410,8 @@ export function PartnerApplicationForm({
             />
             <div className="text-xs leading-relaxed text-zinc-400">
               <label htmlFor="terms_accepted" className="cursor-pointer">
-                I have read and accept the
+                I am at least 18, the information I gave is accurate, and I have read and
+                accept the
               </label>{' '}
               <Link
                 href="/partners/terms"

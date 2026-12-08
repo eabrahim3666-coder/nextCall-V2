@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEGAL_LAST_UPDATED_LABEL } from "@/lib/legal";
+import { LEGAL_ENTITY, LEGAL_LAST_UPDATED_LABEL } from "@/lib/legal";
 
 export default function TermsPage() {
     return (
@@ -17,7 +17,7 @@ export default function TermsPage() {
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">1. Agreement to Terms</h2>
                         <p>These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity (&quot;you&quot;) and NextCall (Trade License No: TRAD/BCC/30653/2026), concerning your access to and use of the https://www.getnextcall.com website as well as any related application or service.</p>
-                        <p className="mt-3">NextCall is a sole proprietorship owned and operated from Bangladesh. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 4).</p>
+                        <p className="mt-3">NextCall is a sole proprietorship owned and operated by {LEGAL_ENTITY.proprietor} from Bangladesh under Trade Licence No. {LEGAL_ENTITY.licenceNumber}, issued by {LEGAL_ENTITY.licenceAuthority}. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 4).</p>
                     </section>
 
                     <section>
@@ -135,7 +135,8 @@ export default function TermsPage() {
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">18. Governing Law</h2>
-                        <p>These Terms are governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict-of-law principles. The courts located in Delaware shall have exclusive jurisdiction over any appeals from an arbitration award or any claims not subject to arbitration.</p>
+                        <p>These Terms are governed by the laws of Bangladesh, without regard to its conflict-of-law principles, because NextCall is operated from Bangladesh as a sole proprietorship and is not a US company. The courts located in Barishal, Bangladesh, have jurisdiction over any claims not subject to arbitration under Section 17. Nothing in this section removes a consumer protection right that the law of your own country gives you and that cannot be waived by agreement.</p>
+                        <p className="mt-3"><strong>[LEGAL REVIEW]</strong> This clause reflects NextCall&apos;s actual structure at the date of publication. A lawyer qualified in Bangladesh and in the United States must confirm the final wording before it is relied on.</p>
                     </section>
 
                     <section>
@@ -157,7 +158,7 @@ export default function TermsPage() {
                         <h2 className="text-lg font-medium text-white mb-3">21. Contact Information & Legal Notices</h2>
                         <p>If you have any questions, notices, or legal requests regarding these Terms or the Service, please contact us at:</p>
                         <p className="mt-3">
-                            Legal name: NextCall<br />Legal form: Sole proprietorship (Bangladesh)<br />Trade Licence: TRAD/BCC/30653/2026<br />Customers served: United States only<br />Official Website: <a href="https://www.getnextcall.com" className="text-indigo-400 hover:text-indigo-300">https://www.getnextcall.com</a><br />Support Email: <a href="mailto:support@getnextcall.com" className="text-indigo-400 hover:text-indigo-300">support@getnextcall.com</a><br />Physical Business Address: Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh
+                            Trade name: {LEGAL_ENTITY.tradeName}<br />Legal form: {LEGAL_ENTITY.legalForm}<br />Proprietor: {LEGAL_ENTITY.proprietor}<br />Trade Licence: {LEGAL_ENTITY.licenceNumber}, issued by {LEGAL_ENTITY.licenceAuthority} on {LEGAL_ENTITY.licenceIssuedOn}, valid until {LEGAL_ENTITY.licenceValidUntil}<br />Customers served: {LEGAL_ENTITY.customerMarket}<br />Official Website: <a href={LEGAL_ENTITY.website} className="text-indigo-400 hover:text-indigo-300">{LEGAL_ENTITY.website}</a><br />Support Email: <a href={`mailto:${LEGAL_ENTITY.supportEmail}`} className="text-indigo-400 hover:text-indigo-300">{LEGAL_ENTITY.supportEmail}</a><br />Physical Business Address: {LEGAL_ENTITY.address}
                         </p>
                     </section>
                 </div>

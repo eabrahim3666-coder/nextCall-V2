@@ -10,6 +10,7 @@ import {
   Check,
   Clock3,
   FileText,
+  Globe,
   Mail,
   ShieldCheck,
   Wallet,
@@ -79,6 +80,11 @@ const REQUIREMENTS = [
     body: 'Who you reach, how you will promote NextCall, and how you will disclose the relationship.',
   },
   {
+    icon: Globe,
+    title: 'Your country and audience',
+    body: 'Any country can apply. NextCall sells to US customers only, so tell us how you reach US businesses.',
+  },
+  {
     icon: Wallet,
     title: 'Your Payoneer email',
     body: 'The email connected to your Payoneer account. Never send bank, card, or login details.',
@@ -86,7 +92,7 @@ const REQUIREMENTS = [
   {
     icon: FileText,
     title: 'Your tax form type',
-    body: 'W-9, W-8BEN, or W-8BEN-E. We may request the completed form before payout.',
+    body: 'W-9, W-8BEN, or W-8BEN-E — pick the one that matches you. No single form is mandatory for every partner; we confirm the exact documents for your country before a payout.',
   },
 ] as const;
 

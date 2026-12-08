@@ -32,12 +32,13 @@ export default function PrivacyPage() {
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">3. How We Use Your Information & Legal Basis</h2>
-                        <p>We use your data for the following purposes, based on the corresponding legal bases required by GDPR:</p>
+                        <p>NextCall is operated from Bangladesh and is currently offered to customers in the United States only. We process personal information for the following purposes. Where a purpose needs your consent, we ask for it separately and you can withdraw it; where the Service cannot work without it, processing is part of the contract; and some processing is required by law.</p>
                         <ul className="list-disc list-inside space-y-2 mt-3">
-                            <li><strong>To provide and maintain the Service:</strong> Processing transactions, routing calls, and delivering core functionality <em>(Contractual Necessity)</em>.</li>
-                            <li><strong>To configure and personalize the AI agent:</strong> Using your provided Knowledge Base to route calls and generate responses <em>(Contractual Necessity)</em>.</li>
-                            <li><strong>To send critical notifications:</strong> Emergency escalations, appointment reminders, and account alerts <em>(Legitimate Interest)</em>.</li>
-                            <li><strong>To monitor usage and prevent fraud:</strong> Enforcing our Terms of Service and securing the platform <em>(Legitimate Interest & Legal Obligation)</em>.</li>
+                            <li><strong>To provide and maintain the Service:</strong> Processing transactions, routing calls, and delivering core functionality <em>(performance of our contract with you)</em>.</li>
+                            <li><strong>To configure and personalize the AI agent:</strong> Using your provided Knowledge Base to route calls and generate responses <em>(performance of our contract with you)</em>.</li>
+                            <li><strong>To send critical notifications:</strong> Emergency escalations, appointment reminders, and account alerts <em>(our legitimate interest in running the Service safely, and your request for the notification)</em>.</li>
+                            <li><strong>To monitor usage and prevent fraud:</strong> Enforcing our Terms of Service and securing the platform <em>(our legitimate interest, and legal obligations where they apply)</em>.</li>
+                            <li><strong>To pay partner commission:</strong> Reviewing partner applications and paying commission through Payoneer <em>(our contract with the partner, and legal obligations for tax and fraud checks)</em>.</li>
                         </ul>
                     </section>
 
@@ -66,7 +67,7 @@ export default function PrivacyPage() {
                         <h2 className="text-lg font-medium text-white mb-3">5. AI Processing, Automated Decision-Making & Call Recordings</h2>
                         <p>Calls handled through our platform may be recorded, transcribed, analyzed, and summarized by AI systems (utilizing Retell AI and OpenAI) to provide core service functionality.</p>
                         <p className="mt-3 font-semibold text-white">Consent Responsibility: You, the business owner, are solely responsible for obtaining any legally required consent from callers before recording or AI-processing conversations. NextCall assumes no liability for your failure to comply with local, state, or federal call recording consent laws.</p>
-                        <p className="mt-3"><strong>Automated Decision-Making (GDPR Art. 22):</strong> The Service utilizes AI to route calls, generate sentiment scores, and trigger emergency escalations. These automated decisions are made to fulfill the core service provision. You have the right to request human intervention regarding these automated decisions.</p>
+                        <p className="mt-3"><strong>Automated processing:</strong> The Service utilizes AI to route calls, generate sentiment scores, and trigger emergency escalations. These automated decisions are made to fulfill the core service provision. You have the right to request human intervention regarding these automated decisions.</p>
                         <p className="mt-3">AI-generated outputs (summaries, sentiment, auto-replies) may contain inaccuracies and should not be relied upon as the sole source of truth for critical business decisions.</p>
                     </section>
 
@@ -127,14 +128,14 @@ export default function PrivacyPage() {
                             <li>Encrypted data transmission (TLS/HTTPS) for all API and web traffic.</li>
                             <li>Strict access controls and authentication mechanisms via Clerk.</li>
                             <li>Secure, isolated cloud infrastructure utilizing DataStax AstraDB.</li>
-                            <li>Ring-fenced Twilio sub-accounts to isolate telephony data per business.</li>
+                            <li>Telephony numbers and calls routed through Telnyx, with access limited to the business that owns the number.</li>
                         </ul>
                         <p className="mt-3">Google OAuth credentials are handled server-side and are not exposed to the client-side application. Access to connected Google services is restricted to the authenticated business account associated with the integration.</p>
                     </section>
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">9. Your Privacy Rights</h2>
-                        <p>Depending on your location (e.g., EU/UK or California), you have specific rights regarding your personal data:</p>
+                        <p>Depending on your location (for example, California or another U.S. state with a privacy law), you have specific rights regarding your personal data:</p>
                         <ul className="list-disc list-inside space-y-2 mt-3">
                             <li><strong>Access & Portability:</strong> Request access to or an export of the personal information we hold about you.</li>
                             <li><strong>Rectification:</strong> Request correction of inaccurate or incomplete data.</li>
@@ -142,8 +143,8 @@ export default function PrivacyPage() {
                             <li><strong>Objection & Restriction:</strong> Object to or restrict the processing of your data.</li>
                             <li><strong>Withdraw Consent:</strong> Withdraw consent for AI processing at any time (which may limit Service functionality).</li>
                         </ul>
-                        <p className="mt-3"><strong>Right to Complain:</strong> You have the right to lodge a complaint with your local Data Protection Authority (DPA) or supervisory authority (e.g., the ICO in the UK) if you believe our processing of your personal information violates applicable law.</p>
-                        <p className="mt-3">To exercise these rights, contact us at support@getnextcall.com.</p>
+                        <p className="mt-3"><strong>Right to Complain:</strong> If you believe our processing of your personal information violates the law that applies to you, you may complain to the data protection or consumer protection authority that covers you, or contact NextCall at support@getnextcall.com and we will try to resolve it first.</p>
+                        <p className="mt-3">To exercise these rights, contact us at support@getnextcall.com. We respond to verified requests within the time the law that applies to you requires.</p>
                     </section>
 
                     <section>
@@ -157,6 +158,41 @@ export default function PrivacyPage() {
                         <p className="mt-3"><strong>Partner referral cookie.</strong> If you arrive through a NextCall partner referral link, we may set a first-party cookie named <code className="rounded bg-white/[0.06] px-1 py-0.5 text-[11px]">nc_partner_ref</code> for up to <strong>90 days</strong>. It is HttpOnly, SameSite=Lax, and signed so it cannot be read or altered by page scripts. The cookie stores a partner code, a click identifier, and issue and expiry times. It does not store your name, email address, phone number, or payment details.</p>
                         <p className="mt-3">We use this cookie, together with a server-side click record, to attribute a later signup or purchase to the referring partner and calculate commission. The cookie is first-party and is not used for cross-site behavioural advertising. If you block or delete it, the referral may not be attributed and the partner may not earn a commission. Our backend attribution record may outlive the cookie so that a valid attribution and commission can be verified.</p>
                         <p className="mt-3"><strong>Partner data.</strong> Partners may live in any country. For partners we collect application details, country, contact details, the email connected to a Payoneer account, and tax information or documentation needed to pay commission.</p>
+                        <p className="mt-3"><strong>Cookies we set.</strong> The table lists the cookies that can be set on a NextCall page in day-to-day use. We do not use advertising or cross-site tracking cookies.</p>
+                        <div className="overflow-x-auto mt-4">
+                            <table className="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr className="border-b border-white/10">
+                                        <th className="py-2 pr-4 font-medium text-white">Cookie</th>
+                                        <th className="py-2 pr-4 font-medium text-white">Purpose</th>
+                                        <th className="py-2 pr-4 font-medium text-white">Set by</th>
+                                        <th className="py-2 font-medium text-white">Lifetime</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="text-neutral-400">
+                                    <tr className="border-b border-white/5">
+                                        <td className="py-2 pr-4 font-mono text-[11px]"><code>__session</code>, <code>__client_uat</code></td>
+                                        <td className="py-2 pr-4">Sign-in session and account security</td>
+                                        <td className="py-2 pr-4">Clerk</td>
+                                        <td className="py-2">Session, refreshed while you stay signed in</td>
+                                    </tr>
+                                    <tr className="border-b border-white/5">
+                                        <td className="py-2 pr-4 font-mono text-[11px]"><code>nc_partner_ref</code></td>
+                                        <td className="py-2 pr-4">Attribution of a partner referral; no contact or payment data</td>
+                                        <td className="py-2 pr-4">NextCall</td>
+                                        <td className="py-2">Up to 90 days</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="py-2 pr-4 font-mono text-[11px]"><code>paddle</code> checkout cookies</td>
+                                        <td className="py-2 pr-4">Fraud prevention and completion of a checkout</td>
+                                        <td className="py-2 pr-4">Paddle</td>
+                                        <td className="py-2">For the length of the checkout</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p className="mt-3">You can block or delete cookies in your browser. Blocking the session cookies means you cannot stay signed in, and blocking the referral cookie means a partner referral cannot be attributed.</p>
+                        <p className="mt-3"><strong>[LEGAL REVIEW]</strong> Confirm that this list matches the cookie banner and the cookies actually set in production before launch.</p>
                     </section>
 
                     <section>
@@ -178,8 +214,11 @@ export default function PrivacyPage() {
                             <li><strong>Customers served:</strong> United States only</li>
                             <li><strong>Official Website:</strong> https://www.getnextcall.com</li>
                             <li><strong>Official Contact Email:</strong> support@getnextcall.com</li>
+                            <li><strong>Trade Licence issued by:</strong> Barishal City Corporation on 27 September 2026, valid until 30 June 2027</li>
                             <li><strong>Business Address:</strong> Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh</li>
                         </ul>
+                        <p className="mt-3"><strong>Data controller:</strong> NextCall (sole proprietorship of Md. Emon Akon), acting from the business address above. Write to us at support@getnextcall.com for any privacy request.</p>
+                        <p className="mt-3"><strong>[LEGAL REVIEW]</strong> The transfer and retention wording in sections 7 and 10 is being checked by a lawyer against the vendors NextCall actually uses. Nothing in this policy claims an approval that has not been given.</p>
                     </section>
 
                 </div>

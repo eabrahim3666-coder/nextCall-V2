@@ -6,7 +6,7 @@
 
 **Reviewer notes (not part of the operative terms):** Bangladesh counsel should confirm the trade-licence description, the enforceability of the liability cap and indemnity, the exclusion of arbitration, and the governing-law/jurisdiction clause for partners based in other countries. Tax counsel should confirm whether NextCall (a Bangladesh sole proprietorship, not a US entity) must collect US tax forms or file US information returns for partners. Paddle and Payoneer terms should be checked separately.
 
-**Open placeholders — fill from the approved trade licence only, never by assumption:** proprietor's name; issuing authority of the trade licence.
+**Entity details verified** against the E-Trade Licence (online copy) issued by Barishal City Corporation: proprietor Md. Emon Akon, licence issued 27 September 2026, valid until 30 June 2027. No placeholders remain in the entity block.
 
 ## 1. Contracting parties and scope
 
@@ -17,8 +17,8 @@ These Partner Program Terms (“Terms”) are between **NextCall**, a **sole pro
 | Legal form | Sole proprietorship (Bangladesh). NextCall is not a US company, LLC, or corporation. |
 | Trade name | NextCall |
 | Trade Licence | TRAD/BCC/30653/2026 |
-| Proprietor | [PLACEHOLDER — proprietor’s name] |
-| Issuing authority | [PLACEHOLDER — authority that issued the trade licence] |
+| Proprietor | Md. Emon Akon |
+| Issuing authority | Barishal City Corporation (issued 27 September 2026, valid until 30 June 2027) |
 | Business address | Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh |
 | Support | support@getnextcall.com |
 
@@ -182,7 +182,7 @@ These Terms and any dispute arising from them or the program are governed by the
 
 Subject to mandatory law, the courts located in Barishal, Bangladesh have exclusive jurisdiction over a dispute that is not resolved through that process.
 
-**LEGAL REVIEW (open): governing law and jurisdiction.** Bangladesh law and the courts of Barishal are the starting position because NextCall is operated from there and is not a US company. Partners may live anywhere, so whether a foreign court applies this clause or a mandatory law of the partner’s country is for Bangladesh counsel to confirm. The final wording is not approved yet.
+**LEGAL REVIEW (open): governing law and jurisdiction.** Bangladesh law and the courts of Barishal are the position taken on the published page because NextCall is operated from there and is not a US company. Partners may live anywhere, so whether a foreign court applies this clause, or a mandatory law of the partner’s country overrides it, is for Bangladesh counsel to confirm. The final wording is not approved yet.
 
 **Notices.** NextCall may notify you at the email address on your partner account or through the partner dashboard. Legal notices to NextCall must be sent to support@getnextcall.com and to NextCall, Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh.
 

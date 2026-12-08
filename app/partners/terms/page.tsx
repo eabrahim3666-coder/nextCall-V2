@@ -12,6 +12,7 @@ import {
   PARTNER_TERMS_VERSION,
 } from '@/lib/partner/constants';
 import { formatCents } from '@/lib/partner/money';
+import { LEGAL_ENTITY } from '@/lib/legal';
 
 const RATE_LABEL = String(PARTNER_BASE_RATE_BPS / 100) + '%';
 const MINIMUM_PAYOUT_LABEL = formatCents(PARTNER_MIN_PAYOUT_CENTS).replace('.00', '');
@@ -197,27 +198,26 @@ export default function PartnerTermsPage() {
               </p>
               <dl className="mt-3 grid gap-1.5 text-xs text-zinc-500 sm:grid-cols-[150px_minmax(0,1fr)]">
                 <dt>Legal form</dt>
-                <dd className="text-zinc-400">Sole proprietorship (Bangladesh)</dd>
+                <dd className="text-zinc-400">{LEGAL_ENTITY.legalForm}</dd>
                 <dt>Trade name</dt>
-                <dd className="text-zinc-400">NextCall</dd>
-                <dt>Trade Licence</dt>
-                <dd className="text-zinc-400">TRAD/BCC/30653/2026</dd>
+                <dd className="text-zinc-400">{LEGAL_ENTITY.tradeName}</dd>
                 <dt>Proprietor</dt>
-                <dd className="text-amber-300/80">[PLACEHOLDER: proprietor&rsquo;s name]</dd>
-                <dt>Issuing authority</dt>
-                <dd className="text-amber-300/80">[PLACEHOLDER: authority that issued the trade licence]</dd>
-                <dt>Business address</dt>
+                <dd className="text-zinc-400">{LEGAL_ENTITY.proprietor}</dd>
+                <dt>Trade Licence</dt>
                 <dd className="text-zinc-400">
-                  Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar,
-                  Barishal - 8200, Bangladesh
+                  {LEGAL_ENTITY.licenceNumber}, issued by {LEGAL_ENTITY.licenceAuthority} on{' '}
+                  {LEGAL_ENTITY.licenceIssuedOn} and valid until {LEGAL_ENTITY.licenceValidUntil}
                 </dd>
+                <dt>Business address</dt>
+                <dd className="text-zinc-400">{LEGAL_ENTITY.address}</dd>
                 <dt>Support</dt>
-                <dd className="text-zinc-400">support@getnextcall.com</dd>
+                <dd className="text-zinc-400">{LEGAL_ENTITY.supportEmail}</dd>
               </dl>
               <p className="mt-2 text-[11px] leading-relaxed text-zinc-600">
-                The two placeholders above are filled in only from the approved trade
-                licence and are subject to legal review. Website:
-                https://www.getnextcall.com
+                These details are taken from NextCall&rsquo;s E-Trade Licence (online copy)
+                issued by {LEGAL_ENTITY.licenceAuthority}. Trade licences in Bangladesh are
+                renewed annually, and the current one is valid until{' '}
+                {LEGAL_ENTITY.licenceValidUntil}. Website: {LEGAL_ENTITY.website}
               </p>
             </div>
 
@@ -333,6 +333,20 @@ export default function PartnerTermsPage() {
                   One application per partner or business is permitted. Duplicate or
                   misleading applications may be rejected.
                 </p>
+
+                <p><strong className="font-medium text-zinc-200">What you agree to when you apply.</strong></p>
+                <p>
+                  When you apply, you confirm that the information you give is accurate and
+                  that you accept these Partner Program Terms, the NextCall Privacy Policy,
+                  and the disclosure rules in Section 08. You also agree to receive service
+                  and program emails about your application, your referral link, and your
+                  payouts at the email address you provide.
+                </p>
+                <p>
+                  Marketing consent is separate. We do not add you to product or promotional
+                  mailing lists because you applied, and you can withdraw any optional
+                  marketing consent at any time without affecting your application.
+                </p>
               </TermSection>
 
               <TermSection
@@ -413,6 +427,12 @@ export default function PartnerTermsPage() {
                 <p>
                   We use finalized payment totals. We do not calculate commission from a
                   frontend price, a plan price, or a locally estimated tax amount.
+                </p>
+                <p>
+                  Client-facing fees charged by Paddle, our Merchant of Record, are handled
+                  on NextCall’s side and are never shown to you as a line item. Your
+                  dashboard shows the eligible amount and the commission that follows from
+                  it, so you can check the result yourself.
                 </p>
                 <List>
                   <li>
@@ -657,6 +677,47 @@ export default function PartnerTermsPage() {
                   we may terminate participation and void only the affected commission, to
                   the extent permitted by law. We will not use a review as a pretext to keep
                   commission that is validly owed.
+                </p>
+
+                <p><strong className="font-medium text-zinc-200">When your partner account can be restricted.</strong></p>
+                <p>
+                  NextCall is operated by its proprietor, and partner accounts are reviewed
+                  by a small team. A partner account can be restricted in these cases:
+                </p>
+                <List>
+                  <li>
+                    <strong className="font-medium text-zinc-300">Unverified identity or payout data.</strong>{' '}
+                    The account, business, Payoneer email, or tax details cannot be verified
+                    or do not match.
+                  </li>
+                  <li>
+                    <strong className="font-medium text-zinc-300">Fraud or self-referral.</strong>{' '}
+                    Fake signups, paid reviews, cookie manipulation, referring your own
+                    business or a related business, or any attempt to influence attribution.
+                  </li>
+                  <li>
+                    <strong className="font-medium text-zinc-300">Prohibited conduct.</strong>{' '}
+                    Spam, misleading claims, undisclosed commission, brand misuse, or a
+                    breach of these terms.
+                  </li>
+                  <li>
+                    <strong className="font-medium text-zinc-300">Legal, sanctions, or payment limits.</strong>{' '}
+                    A legal obligation, a sanctions check, or a Payoneer restriction that
+                    prevents payment.
+                  </li>
+                  <li>
+                    <strong className="font-medium text-zinc-300">Inactivity or repeated errors.</strong>{' '}
+                    A partner account with no referral activity for twelve months, or
+                    repeated payment-error returns, may be paused until you confirm you
+                    still want to participate.
+                  </li>
+                </List>
+                <p>
+                  A restriction does not take away commission that was already earned and
+                  valid, except where the restriction is caused by fraud or a breach that
+                  affects that commission. You can contact us at{' '}
+                  {LEGAL_ENTITY.supportEmail} to ask about a restriction, and you may close
+                  your own partner account at any time from the partner dashboard.
                 </p>
               </TermSection>
 
