@@ -88,13 +88,10 @@ Request a payout once your available balance clears the minimum. Payouts are rev
 Commission formula
 How the number is built
 V1 policy
-gross_payment finalized transaction total
-−
-applicable_taxes + processing_fees not estimated from the frontend
-=
-eligible_net_revenue the base for your commission
-×
-20% commission $20.00 on $100.00 eligible
+eligible_cents = finalized_gross_cents − applicable_taxes − processing_fees
+both are taken from the finalized payment, never estimated on this page
+commission_cents = round(eligible_cents × 2000 / 10000)
+20% commission: $20.00 on $100.00 eligible
 Payout path
 Payment →
 30d hold →
