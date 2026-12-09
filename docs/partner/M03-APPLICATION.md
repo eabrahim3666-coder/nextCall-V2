@@ -95,9 +95,9 @@ On success the application stores:
 - `terms_version`: the version accepted
 - `terms_accepted_at`: the server timestamp of acceptance
 
-The terms page is still labelled draft until legal sign-off. Enabling the program
-flag before that point would accept applications against unreviewed terms and is
-not allowed.
+The terms page stays labelled draft until the owner publishes the final terms.
+Enabling the program flag before that point would accept applications against
+unpublished terms and is not allowed.
 
 ## Stored document
 

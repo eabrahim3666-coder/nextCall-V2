@@ -35,7 +35,7 @@ export async function submitPartnerApplication(
 ): Promise<PartnerApplicationFormState> {
   if (!isPartnerProgramEnabled() || PARTNER_TERMS_STATUS !== 'approved') {
     return errorState(
-      'Applications are not open yet. The partner terms are still under legal review.'
+      'Applications are not open yet. The partner terms are drafted and waiting to be published.'
     );
   }
 

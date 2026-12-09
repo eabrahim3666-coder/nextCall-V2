@@ -40,7 +40,7 @@ describe('billing renewal mode', () => {
 
 describe('legal revision date', () => {
   it('renders a fixed, locale-independent label', () => {
-    expect(LEGAL_POLICY_VERSION).toBe('v4');
+    expect(LEGAL_POLICY_VERSION).toBe('v5');
     // Fixed revision dates only: a `new Date()` label would re-date the policy daily.
     expect(LEGAL_LAST_UPDATED_ISO).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(LEGAL_LAST_UPDATED_LABEL).toBe(formatLongDate(LEGAL_LAST_UPDATED_ISO));

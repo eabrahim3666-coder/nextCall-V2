@@ -1,10 +1,17 @@
 # NextCall Partner Program Terms — Draft v1
 
-> **DRAFT — NOT LEGAL ADVICE. NOT EFFECTIVE UNTIL APPROVED AFTER BANGLADESH LAWYER REVIEW.**
-> This draft is a preview. No application, referral, or commission is active under it.
-> Effective date: the date published on the final terms page after written legal approval.
+> **DRAFT — NOT LEGAL ADVICE. NOT EFFECTIVE UNTIL THE OWNER PUBLISHES IT.**
+> This draft records the owner-approved V1 business decisions. No application, referral,
+> or commission is active under it.
+> Effective date: the date the owner publishes the final terms page.
 
-**Reviewer notes (not part of the operative terms):** Bangladesh counsel should confirm the trade-licence description, the enforceability of the liability cap and indemnity, the exclusion of arbitration, and the governing-law/jurisdiction clause for partners based in other countries. Tax counsel should confirm whether NextCall (a Bangladesh sole proprietorship, not a US entity) must collect US tax forms or file US information returns for partners. Paddle and Payoneer terms should be checked separately.
+**Decision record (not part of the operative terms).** The V1 positions in this draft were
+approved by the owner on 2026-12-09 as business decisions. They are not a lawyer's or
+accountant's opinion, and nothing here claims a professional approval that has not been
+given. The disputes, indemnity, commission, consent, and payout positions below are closed
+for V1 and are not open review items; background questions that a professional would
+normally answer are listed once in [M00-LEGAL-CHECKLIST.md](./M00-LEGAL-CHECKLIST.md) as
+context, not as launch conditions.
 
 **Entity details verified** against the E-Trade Licence (online copy) issued by Barishal City Corporation: proprietor Md. Emon Akon, licence issued 27 September 2026, valid until 30 June 2027. No placeholders remain in the entity block.
 
@@ -78,7 +85,7 @@ The V1 base commission is **20%** of Eligible Net Revenue, or 2,000 basis points
 
 **Lifetime commission.** Subject to this section and Section 11, your 20% rate stays attached to every validly attributed customer for as long as that customer keeps paying for NextCall. “Lifetime” means the duration of that customer relationship under these Terms. It ends only if NextCall terminates your account for fraud, a material breach, legal or sanctions risk, or if the program is discontinued. Leaving the program yourself does not end it (see Section 11). The rate is never paid twice on one payment, and a refund, chargeback, or reversed payment removes the commission for that payment.
 
-**Eligible Net Revenue** is Paddle’s finalized transaction total, minus applicable taxes and Paddle processing fees, minus excluded items. We use finalized payment totals only; we do not calculate commission from a frontend price, a plan price, or a locally estimated tax amount.
+**Eligible Net Revenue** is Paddle’s finalized transaction total, minus applicable taxes and Paddle processing fees, minus excluded items. We use finalized payment totals only; we do not calculate commission from a frontend price, a plan price, or a locally estimated tax amount. `applicable_taxes` is the transaction tax Paddle collected from the customer and records on the finalized transaction; `processing_fees` is Paddle's own payment processing fee on that same transaction. They are separate amounts, each deducted once — one is never taken out of the other. If Paddle has not recorded one of them, the commission stays pending until it does instead of being estimated.
 
 - Commission is created only from a Paddle `transaction.completed` event. Trials, top-ups, one-time fees, taxes, and processing fees are excluded.
 - Renewals of the same attributed customer subscription earn commission for the original partner, including after an upgrade or downgrade.
@@ -110,7 +117,7 @@ The V1 base commission is **20%** of Eligible Net Revenue, or 2,000 basis points
 
 - You are responsible for your own income tax, VAT/GST, filings, and local registrations where you live. NextCall does not provide tax, legal, or accounting advice.
 - NextCall may ask for tax information or documentation before payout. Which documents are required depends on your country and status; no single form is mandatory for every partner today. It may withhold amounts where required by law.
-- **TAX REVIEW (open):** NextCall is a Bangladesh sole proprietorship and not a US company. Whether it must collect a US tax form or file a US information return for a partner is being reviewed with a tax adviser. The final terms will list exactly what is required.
+- **Owner-approved V1 position:** NextCall is a Bangladesh sole proprietorship and not a US company. Whether it must collect a US tax form or file a US information return depends on the partner's country and status, so no single form is mandatory for every partner and no commission is held back only because a form has not been filed. NextCall asks for what a specific payout requires under applicable law and nothing more.
 - V1 commission and payouts are denominated in USD. Your bank or Payoneer may apply conversion rates and fees; NextCall is not responsible for those third-party charges.
 
 ## 10. Marketing, FTC disclosure, and CAN-SPAM
@@ -182,7 +189,7 @@ These Terms and any dispute arising from them or the program are governed by the
 
 Subject to mandatory law, the courts located in Barishal, Bangladesh have exclusive jurisdiction over a dispute that is not resolved through that process.
 
-**LEGAL REVIEW (open): governing law and jurisdiction.** Bangladesh law and the courts of Barishal are the position taken on the published page because NextCall is operated from there and is not a US company. Partners may live anywhere, so whether a foreign court applies this clause, or a mandatory law of the partner’s country overrides it, is for Bangladesh counsel to confirm. The final wording is not approved yet.
+**Owner-approved V1 position: governing law and jurisdiction.** Bangladesh law and the courts of Barishal apply because NextCall is operated from there and is not a US company. Partners may live anywhere, so a court where a partner lives may apply a mandatory law that this clause cannot override; that possibility is not excluded. This is the owner's V1 decision, not a legal opinion.
 
 **Notices.** NextCall may notify you at the email address on your partner account or through the partner dashboard. Legal notices to NextCall must be sent to support@getnextcall.com and to NextCall, Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh.
 

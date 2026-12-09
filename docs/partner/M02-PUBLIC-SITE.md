@@ -149,5 +149,6 @@ Manual checks completed:
 A public marketing page is not launch approval. Before accepting applications
 or enabling payouts, the M00 external gates still apply: Payoneer payout
 destination confirmed, Payoneer send capability verified, a $1 test payout
-recorded, CA/lawyer sign-off completed, and Partner Terms v1 approved.
+recorded, the owner's V1 decisions recorded in `M00-LEGAL-CHECKLIST.md`, and Partner
+Terms v1 published by the owner.
 `PARTNER_PAYOUTS_ENABLED` stays off until those gates clear.

@@ -232,7 +232,7 @@ export default function PartnersPage() {
               <div className="mb-6 rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] p-4">
                 <p className="flex items-center gap-2 text-sm font-semibold text-amber-200">
                   <ShieldCheck className="size-4" aria-hidden />
-                  Preview only — terms in legal review
+                  Preview only — terms awaiting publication
                 </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-amber-200/65">
                   Applications, referral tracking, and commission offers are not active
@@ -586,7 +586,8 @@ export default function PartnersPage() {
                 <div className="rounded-lg border border-white/[0.06] bg-black/30 px-3.5 py-3 text-zinc-400">
                   eligible_cents = finalized_gross_cents − applicable_taxes − processing_fees
                   <span className="mt-1 block text-zinc-600">
-                    both are taken from the finalized payment, never estimated on this page
+                    transaction tax and Paddle&apos;s processing fee, each taken from the
+                    finalized payment once — if either is missing, the commission waits
                   </span>
                 </div>
                 <div className="rounded-lg border border-[#ff4b00]/20 bg-[#ff4b00]/[0.05] px-3.5 py-3 text-[#ffb38f]">
@@ -834,7 +835,7 @@ export default function PartnersPage() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">
                 {IS_DRAFT
-                  ? 'The Partner Program Terms are still under legal review. Read the proposed terms now; we will open applications only after the final version is approved.'
+                  ? 'The Partner Program Terms are drafted and waiting to be published. Read the proposed terms now; we will open applications only after the owner publishes them.'
                   : 'Applications are reviewed manually. Tell us where you will promote NextCall and how you will disclose the partnership. We will contact you if there is a fit.'}
               </p>
             </div>

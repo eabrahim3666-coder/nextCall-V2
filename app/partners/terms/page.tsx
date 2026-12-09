@@ -20,7 +20,7 @@ const IS_DRAFT = PARTNER_TERMS_STATUS === 'draft';
 
 const SITE_URL = 'https://www.getnextcall.com';
 const pageDescription = IS_DRAFT
-  ? 'Draft NextCall Partner Program Terms for legal review. Applications, referrals, and commission offers are not active until the final terms are approved.'
+  ? 'Draft NextCall Partner Program Terms reflecting owner-approved V1 decisions. Applications, referrals, and commission offers are not active until the owner publishes the final terms.'
   : `The NextCall Partner Program Terms for V1: ${RATE_LABEL} commission on eligible net revenue, ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch attribution, ${PARTNER_HOLD_DAYS}-day holds, and monthly Payoneer payouts.`;
 
 export const metadata: Metadata = {
@@ -226,13 +226,14 @@ export default function PartnerTermsPage() {
                 <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden />
                 <div>
                   <p className="text-sm font-semibold text-amber-200">
-                    Draft for legal review — not effective
+                    Draft — owner-approved V1 wording, not yet effective
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-amber-200/65">
                     This is the Version {PARTNER_TERMS_VERSION} draft of the Partner
-                    Program Terms. It is under legal and tax review and does not create a
-                    binding obligation until it is approved and published as final terms.
-                    No application, referral, or commission is active under this draft.
+                    Program Terms. The wording reflects owner-approved V1 business
+                    decisions and does not create a binding obligation until the owner
+                    publishes it as final. No application, referral, or commission is
+                    active under this draft.
                     The effective date will be published here when the final terms are
                     approved. Program details may change before launch.
                   </p>
@@ -429,6 +430,15 @@ export default function PartnerTermsPage() {
                   frontend price, a plan price, or a locally estimated tax amount.
                 </p>
                 <p>
+                  <strong className="font-medium text-zinc-300">applicable_taxes</strong> is
+                  the transaction tax Paddle collected from the customer and records on the
+                  finalized transaction. <strong className="font-medium text-zinc-300">processing_fees</strong>{' '}
+                  is Paddle&apos;s own payment processing fee on that same transaction. They
+                  are separate amounts, each deducted once — one is never taken out of the
+                  other. If Paddle has not recorded one of them, the commission stays
+                  pending until it does instead of being estimated.
+                </p>
+                <p>
                   Client-facing fees charged by Paddle, our Merchant of Record, are handled
                   on NextCall’s side and are never shown to you as a line item. Your
                   dashboard shows the eligible amount and the commission that follows from
@@ -545,13 +555,15 @@ export default function PartnerTermsPage() {
                 </p>
                 <p>
                   <strong className="font-medium text-zinc-300">
-                    [TAX REVIEW] US withholding and information returns.
+                    [OWNER-APPROVED V1 — not a legal opinion] US withholding and
+                    information returns.
                   </strong>{' '}
                   NextCall is a sole proprietorship operated from Bangladesh and is not a US
                   company. Whether NextCall must collect a US tax form or file a US
-                  information return for a partner depends on the partner’s country and
-                  status. That position is still being reviewed, so no form is mandatory for
-                  every partner today; we will list what is required in the final terms.
+                  information return depends on the partner’s country and status, so no
+                  single form is mandatory for every partner and no commission is held back
+                  only because a form has not been filed. We ask for what a specific payout
+                  requires under applicable law and nothing more.
                 </p>
                 <p>
                   V1 commissions and payouts are denominated in USD. Your bank or Payoneer
@@ -943,14 +955,14 @@ export default function PartnerTermsPage() {
                 </p>
                 <p>
                   <strong className="font-medium text-zinc-300">
-                    [LEGAL REVIEW] Governing law and jurisdiction.
+                    [OWNER-APPROVED V1 — not a legal opinion] Governing law and
+                    jurisdiction.
                   </strong>{' '}
-                  Bangladesh law and the courts of Barishal are the starting position above
-                  because NextCall is operated from there as a sole proprietorship and is not
-                  a US company. A partner may live in any country, and whether a foreign court
-                  would apply this clause or a mandatory law of your own country cannot be
-                  promised. Our lawyer will confirm the final wording before these Terms take
-                  effect.
+                  Bangladesh law and the courts of Barishal apply because NextCall is operated
+                  from there as a sole proprietorship and is not a US company. A partner may
+                  live in any country, so a court where you live may apply a mandatory law
+                  that this clause cannot override; that possibility is not excluded by the
+                  paragraph above.
                 </p>
                 <p>
                   If a provision is unenforceable, the rest remains in effect. A failure to
@@ -968,7 +980,7 @@ export default function PartnerTermsPage() {
               </p>
               <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-zinc-400">
                 {IS_DRAFT
-                  ? 'The terms are still under legal review. Applications and commission offers are not active. You can review the proposed program and return when the final terms are published.'
+                  ? 'The terms are drafted and waiting for the owner to publish them. Applications and commission offers are not active. You can review the proposed program and return when the final terms are published.'
                   : 'Applications are reviewed manually. We will contact you if there is a fit.'}
               </p>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
@@ -991,7 +1003,7 @@ export default function PartnerTermsPage() {
             <p className="mt-6 text-[10px] leading-relaxed text-zinc-600">
               Version {PARTNER_TERMS_VERSION} ·{' '}
               {IS_DRAFT
-                ? 'Draft for legal review — not effective. This page is a draft and does not constitute legal advice. Program availability, commission, and payout terms remain subject to final legal and tax approval.'
+                ? 'Draft — not effective. This page records the owner-approved V1 program terms and is not legal advice. Program availability, commission, and payout terms take effect only when the owner publishes these Terms.'
                 : 'Effective. These Terms govern participation in the program from their effective date.'}
             </p>
           </div>

@@ -136,7 +136,7 @@ export default function TermsPage() {
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">18. Governing Law</h2>
                         <p>These Terms are governed by the laws of Bangladesh, without regard to its conflict-of-law principles, because NextCall is operated from Bangladesh as a sole proprietorship and is not a US company. The courts located in Barishal, Bangladesh, have jurisdiction over any claim that is not resolved under Section 17. Nothing in this section removes a consumer protection right that the law of your own country gives you and that cannot be waived by agreement, including any right you have to bring a claim in the courts or before a consumer authority where you live.</p>
-                        <p className="mt-3"><strong>[LEGAL REVIEW]</strong> This clause reflects NextCall&apos;s actual structure at the date of publication. A lawyer qualified in Bangladesh and in the United States must confirm the final wording before it is relied on.</p>
+                        <p className="mt-3">[OWNER-APPROVED V1 — not a legal opinion] This clause reflects NextCall&apos;s actual structure as a Bangladesh sole proprietorship. Where the law of your own country gives you a right that cannot be waived by agreement, that right is unaffected.</p>
                     </section>
 
                     <section>

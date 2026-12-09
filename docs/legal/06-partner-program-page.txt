@@ -16,7 +16,7 @@ and the FAQ answers about eligibility, taxes and payout.
 BEGIN PUBLISHED TEXT
 ==============================================================================
 
-Preview only — terms in legal review
+Preview only — terms awaiting publication
 Applications, referral tracking, and commission offers are not active yet. The figures below are proposed and may change before launch.
 NextCall Partner Program · Preview
 A preview of the partner program. Not open yet.
@@ -89,7 +89,7 @@ Commission formula
 How the number is built
 V1 policy
 eligible_cents = finalized_gross_cents − applicable_taxes − processing_fees
-both are taken from the finalized payment, never estimated on this page
+transaction tax and Paddle's processing fee, each taken from the finalized payment once — if either is missing, the commission waits
 commission_cents = round(eligible_cents × 2000 / 10000)
 20% commission: $20.00 on $100.00 eligible
 Payout path
@@ -163,7 +163,7 @@ How are taxes handled?
 Partners are independent contractors and are responsible for their own taxes. We may require a tax form and valid payout information before releasing a payout. The program does not provide tax advice.
 Program preview
 Applications are not open yet.
-The Partner Program Terms are still under legal review. Read the proposed terms now; we will open applications only after the final version is approved.
+The Partner Program Terms are drafted and waiting to be published. Read the proposed terms now; we will open applications only after the final version is approved.
 Read the draft terms
 Review program status
 This page is a preview, not an offer. No application is accepted and no commission is earned until the final Partner Program Terms are approved.

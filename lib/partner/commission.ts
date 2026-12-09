@@ -119,32 +119,31 @@ function readCurrencyCode(value: unknown): string {
 }
 
 /**
- * Paddle totals are read once at the webhook boundary. A missing or malformed
- * fee is fee_pending, never zero: M10 must not make an unverified commission
- * available for payout. Gross and tax remain useful for reconciliation.
+ * Paddle totals are read once at the webhook boundary.
+ *
+ * `total` is the finalized amount the customer paid, `tax` is the transaction
+ * tax Paddle collected from that customer, and `fee` is Paddle's processing
+ * fee. They are three separate fields of the same finalized transaction, so
+ * each one is deducted exactly once — the fee never contains the tax, and
+ * earnings is never used on top of them (that would deduct twice).
+ *
+ * A missing or unparseable value makes the snapshot fee_pending, never zero:
+ * M10 must not release a commission that was calculated from an incomplete
+ * transaction. Tax is included in that rule — a transaction with no tax field
+ * is unknown, not untaxed.
  */
 export function parsePaddleCommissionTotals(
   totals: PaddleCommissionTotals | null | undefined
 ): ParsedPaddleCommissionTotals {
   const gross = readCents(totals?.total);
-  const taxRaw = totals?.tax;
-  const tax = readCents(taxRaw);
+  const tax = readCents(totals?.tax);
   const fee = readCents(totals?.fee);
 
   const grossCents = gross !== null && gross >= 0 ? gross : 0;
-  const taxCents = taxRaw === null || taxRaw === undefined
-    ? 0
-    : tax !== null && tax >= 0
-      ? tax
-      : 0;
+  const taxKnown = tax !== null && tax >= 0;
+  const taxCents = taxKnown ? tax : 0;
   const feeKnown = fee !== null && fee >= 0;
-  const complete =
-    gross !== null &&
-    gross >= 0 &&
-    (taxRaw === null || taxRaw === undefined
-      ? true
-      : tax !== null && tax >= 0) &&
-    feeKnown;
+  const complete = gross !== null && gross >= 0 && taxKnown && feeKnown;
   // Do not keep a fee value next to an incomplete gross/tax snapshot: M10
   // must never calculate a payout from a partially parsed transaction.
   const paddleFeeCents = complete && fee !== null ? fee : null;

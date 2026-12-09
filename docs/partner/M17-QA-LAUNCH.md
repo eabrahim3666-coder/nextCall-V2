@@ -278,8 +278,8 @@ All must be true before production traffic:
 - [ ] Smoke test passes against the production origin.
 - [ ] `npm run partners:init -- --verify` passes; collection reachable; no missing fields.
 - [ ] `CRON_SECRET`, Resend key, sender, and support reply-to verified.
-- [ ] Partner Terms v1 approved; `PARTNER_TERMS_STATUS` changed to `approved` only with
-  written legal sign-off, and the terms version bumped if the text changed.
+- [ ] Partner Terms v1 published: the owner sets `PARTNER_TERMS_STATUS` to `approved`,
+  bumps the version if the text changed, and records the date.
 - [ ] Paddle → Payoneer destination and Bangladesh payout eligibility confirmed.
 - [ ] `$1` test payout evidence recorded.
 - [ ] Three friendly partners completed, with no manual data repair.

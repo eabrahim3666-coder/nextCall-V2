@@ -241,7 +241,7 @@ Assumptions: Paddle ~5% + $0.50; COGS standard ~$28, premium ~$67; fees approxim
 6. 20% lifetime + prospective change—agree?
 7. $50/month/30-day hold—agree?
 8. Masked customer names—agree?
-9. Legal/CA sign-off.
+9. Owner sign-off on the V1 legal/tax positions (`docs/partner/M00-LEGAL-CHECKLIST.md` §2).
 
 ## 13. Sources
 

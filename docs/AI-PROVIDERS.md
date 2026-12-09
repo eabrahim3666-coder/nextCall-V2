@@ -178,6 +178,14 @@ Guarantees that live in code:
 * `/api/webhooks/retell/call-ended` stores an empty transcript and a null
   recording URL when a call carries a `telnyx_call_sid` with no accepted
   consent record, and fails closed if that lookup errors.
+* The gate is universal and has no off switch: every inbound number goes
+  through `app/api/webhooks/telnyx/voice/[secret]/route.ts`, and that route
+  is the only place a business lookup leads to Retell. There is no
+  per-business setting, dashboard toggle, or customer preference that skips
+  the disclosure or reaches `registerPhoneCall` another way. The only
+  `registerPhoneCall` call site in the app is the consent route, and
+  `registerPhoneCall` itself rejects a call without
+  `recording_consent: 'granted'`.
 
 Provider-side settings that cannot be proven from the repository and must be
 confirmed in the portals before launch:

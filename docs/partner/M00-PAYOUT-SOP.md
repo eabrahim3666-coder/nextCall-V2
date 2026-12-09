@@ -26,8 +26,8 @@ Customer → Paddle → NextCall (Paddle payout destination)
 | G5 | Payoneer can send to a Bangladesh-based partner's eligible receiving account | Payoneer support + small test | ⏳ pending |
 | G6 | $1 test payment completed and reconciled | Paddle payout + Payoneer send + bank receipt | ⏳ pending |
 | G7 | Fees, FX, and timing documented | Payoneer quote + statement | ⏳ pending |
-| G8 | CA/lawyer clears tax, FX, and outward payment treatment | Signed checklist | ⏳ pending |
-| G9 | Partner Terms v1 approved | Legal sign-off | ⏳ pending |
+| G8 | Tax, FX, and outward payment treatment recorded as owner V1 decisions | `M00-LEGAL-CHECKLIST.md` §2–§4 | ✅ recorded |
+| G9 | Partner Terms v1 wording published | Owner sets `PARTNER_TERMS_STATUS` | ⏳ pending |
 | G10 | Payout lock, audit, and statement tested | M12/M17 QA | ⏳ pending |
 
 ## 3. $1 test — exact procedure
@@ -154,17 +154,31 @@ Monthly:
 - Report missing, orphan, duplicate, or amount-mismatch rows.
 - Resolve before the next payout run.
 
-## 11. Evidence to keep
+## 11. The monthly payout record
+
+Every paid month is written into the partner ledger so the number can be checked later
+without opening Payoneer. Each record keeps:
+
+| Field | Source in the data |
+|---|---|
+| Partner identity | `partner_id`, plus the partner's business name in the statement |
+| Payoneer destination | `destination_masked` (the full address stays on the partner profile, not in the payout row) |
+| Amount and currency | `amount_cents`, `currency_code` (USD in V1) |
+| Dates | `requested_at`, `approved_at`, `paid_at` |
+| Provider reference | `reference` — the Payoneer transaction ID when Payoneer returns one |
+| Status | `status` plus the covered `payout_items` |
+
+## 12. Evidence to keep
 
 - Paddle payout statement
 - Payoneer send confirmation
 - Bank/Payoneer receipt
 - Payout approval audit log
-- Partner tax form status
+- Partner tax form status, if one was requested and received
 - Monthly reconciliation report
 
-Retention: follow finance/legal policy; do not store full bank credentials.
+Retention: keep the records with the business books; never store full bank credentials.
 
-## 12. Current verdict
+## 13. Current verdict
 
-**Payout is not launch-ready.** The SOP is ready, but G1–G9 are external and must be cleared with evidence.
+**Payout is not launch-ready.** The SOP is ready, but the external gates G1–G7 and G9 are pending and must be cleared with evidence. G8 (tax/FX treatment) is recorded as an owner V1 decision, not a professional sign-off.

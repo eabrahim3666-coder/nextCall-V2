@@ -183,17 +183,23 @@ export default function PrivacyPage() {
                                         <td className="py-2 pr-4">NextCall</td>
                                         <td className="py-2">Up to {PARTNER_ATTRIBUTION_WINDOW_DAYS} days</td>
                                     </tr>
-                                    <tr>
+                                    <tr className="border-b border-white/5">
                                         <td className="py-2 pr-4 font-mono text-[11px]"><code>paddle</code> checkout cookies</td>
                                         <td className="py-2 pr-4">Fraud prevention and completion of a checkout</td>
                                         <td className="py-2 pr-4">Paddle</td>
                                         <td className="py-2">For the length of the checkout</td>
                                     </tr>
+                                    <tr>
+                                        <td className="py-2 pr-4 font-mono text-[11px]"><code>oauth_state</code></td>
+                                        <td className="py-2 pr-4">Protects the redirect when you connect an integration (Meta) to your account</td>
+                                        <td className="py-2 pr-4">NextCall</td>
+                                        <td className="py-2">Minutes, until the connection finishes</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
                         <p className="mt-3">You can block or delete cookies in your browser. Blocking the session cookies means you cannot stay signed in, and blocking the referral cookie means a partner referral cannot be attributed.</p>
-                        <p className="mt-3"><strong>[LEGAL REVIEW]</strong> Confirm that this list matches the cookie banner and the cookies actually set in production before launch.</p>
+                        <p className="mt-3">[OWNER-APPROVED V1 — not a legal opinion] This table lists the cookies the application sets today. We do not set advertising or third-party analytics cookies; adding one would be published in this table first.</p>
                     </section>
 
                     <section>
@@ -219,7 +225,7 @@ export default function PrivacyPage() {
                             <li><strong>Business Address:</strong> Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh</li>
                         </ul>
                         <p className="mt-3"><strong>Data controller:</strong> NextCall (sole proprietorship of Md. Emon Akon), acting from the business address above. Write to us at support@getnextcall.com for any privacy request.</p>
-                        <p className="mt-3"><strong>[LEGAL REVIEW]</strong> The transfer and retention wording in sections 7 and 10 is being checked by a lawyer against the vendors NextCall actually uses. Nothing in this policy claims an approval that has not been given.</p>
+                        <p className="mt-3">[OWNER-APPROVED V1 — not a legal opinion] The transfer and retention wording in Sections 7 and 10 describes the vendors the Service actually uses today. If that vendor list changes, this policy is updated in the same release.</p>
                     </section>
 
                 </div>

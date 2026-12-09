@@ -11,8 +11,8 @@
 | [V1-FINAL-SPEC.md](./V1-FINAL-SPEC.md) | Final V1 scope, modules, data model, event map, tests |
 | [M00-POLICY.md](./M00-POLICY.md) | Partner program policy v1 |
 | [M00-PAYOUT-SOP.md](./M00-PAYOUT-SOP.md) | Manual Payoneer payout SOP and $1 test |
-| [M00-LEGAL-CHECKLIST.md](./M00-LEGAL-CHECKLIST.md) | CA/lawyer questions and legal document checklist |
-| [PARTNER-TERMS-DRAFT.md](./PARTNER-TERMS-DRAFT.md) | Draft partner terms for legal review |
+| [M00-LEGAL-CHECKLIST.md](./M00-LEGAL-CHECKLIST.md) | Owner-approved V1 legal/tax decisions, obligations, and operational checks |
+| [PARTNER-TERMS-DRAFT.md](./PARTNER-TERMS-DRAFT.md) | Draft partner terms — owner-approved V1 wording, not yet published |
 | [M01-FOUNDATION.md](./M01-FOUNDATION.md) | Collections, IDs, money, settings, flags, audit base |
 | [M02-PUBLIC-SITE.md](./M02-PUBLIC-SITE.md) | Public `/partners` and `/partners/terms` pages, SEO, access, checks |
 | [M03-APPLICATION.md](./M03-APPLICATION.md) | Clerk-authenticated application, validation, duplicates, terms acceptance |
@@ -39,7 +39,7 @@
 | 2 | Paddle payout method set to Payoneer | ⏳ external |
 | 3 | Payoneer Pay / Send Payments enabled and confirmed for Bangladesh | ⏳ external |
 | 4 | $1 Payoneer payout test completed with evidence | ⏳ external |
-| 5 | CA/lawyer sign-off on tax, FX, terms, privacy, FTC | ⏳ external |
+| 5 | Legal/tax positions decided by the owner for V1 (see `M00-LEGAL-CHECKLIST.md` §2) | ✅ recorded — no professional sign-off claimed |
 | 6 | Partner Terms v1 approved | ⏳ draft |
 | 7 | Payout SOP approved | ✅ documented |
 
@@ -224,7 +224,7 @@ no credentials and performs no writes.
 ## Next step
 
 All M00–M17 code is complete on `feature/partner-program-v1`. There is no remaining module.
-The next work is external launch execution: legal and payout sign-off, the Astra allow-list
+The next work is external launch execution: the operational checks in `M00-LEGAL-CHECKLIST.md` §5, the Astra allow-list
 migration, three friendly partners, the `$1` payout test, a monitored demo line and real
 screenshots, then enabling the flags in the documented order. Do not merge or enable flags
 until that review is recorded. See [M17-QA-LAUNCH.md](./M17-QA-LAUNCH.md).

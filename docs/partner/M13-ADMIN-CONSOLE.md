@@ -157,8 +157,8 @@ Do not enable `PARTNER_PROGRAM_ENABLED` or `PARTNER_PAYOUTS_ENABLED` until these
 1. Paddle payout destination is set to Payoneer.
 2. Payoneer **Pay / Send Payments** is enabled and confirmed for Bangladesh.
 3. A `$1` test payout is completed with evidence.
-4. CA/lawyer signs off on tax, FX, terms, privacy, and FTC disclosures.
-5. Partner Terms v1 is approved.
+4. The owner's V1 legal/tax decisions are recorded in `M00-LEGAL-CHECKLIST.md` §2–§4.
+5. Partner Terms v1 is published by the owner (`PARTNER_TERMS_STATUS` set to `approved`).
 
 The flags are safety kill switches, not missing features. M13 can be reviewed and tested
 with both flags off.

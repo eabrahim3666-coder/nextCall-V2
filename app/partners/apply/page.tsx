@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     ? 'Partner applications are not open yet | Next Call'
     : 'Apply to the NextCall Partner Program',
   description: IS_DRAFT
-    ? 'The NextCall Partner Program Terms are still under legal review, so applications are not open yet.'
+    ? 'The NextCall Partner Program Terms are drafted and waiting to be published, so applications are not open yet.'
     : 'Apply to refer businesses to NextCall. Every application is reviewed manually.',
   robots: { index: false, follow: false },
 };

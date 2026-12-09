@@ -167,7 +167,7 @@ export default function PrivacyPage() {
                             </table>
                         </div>
                         <p className="mt-3">You can block or delete cookies in your browser. Blocking the session cookies means you cannot stay signed in, and blocking the referral cookie means a partner referral cannot be attributed.</p>
-                        <p className="mt-3"><strong>[LEGAL REVIEW]</strong> Confirm that this list matches the cookie banner and the cookies actually set in production before launch.</p>
+                        <p className="mt-3">[OWNER-APPROVED V1 — not a legal opinion] This table lists the cookies the application sets today. We do not set advertising or third-party analytics cookies; adding one would be published in this table first.</p>
                     </section>
 
                     <section>

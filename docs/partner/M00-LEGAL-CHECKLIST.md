@@ -1,102 +1,80 @@
-# M00 — Legal, Tax, and Compliance Checklist
+# M00 — Legal, Tax, and Compliance Record (V1)
 
-> **Important:** This is a preparation checklist, not legal or tax advice. A Bangladesh CA/lawyer must review and sign off before launch.
+> **Status:** owner-approved V1 business decisions, recorded 2026-12-09.
+> This file is not legal or tax advice, and no lawyer or accountant has reviewed or
+> approved the partner program. It records what the owner decided for V1 and the
+> obligations NextCall already carries as a Bangladesh sole proprietorship.
+> V1 does not wait on a professional sign-off, and no open review task is a launch
+> condition.
 
 ## 1. Entity and program facts
 
-| Item | Current value / action |
+| Item | Value |
 |---|---|
-| Legal entity | NextCall (verify exact registered name) |
-| Trade license | `TRAD/BCC/30653/2026` (verify) |
-| Location | Barishal, Bangladesh |
-| Product | AI voice receptionist / call handling SaaS |
-| Merchant of Record | Paddle |
-| Partner payout | Payoneer only, manual, V1 |
-| Partner type | Independent contractor; referral partner |
+| Legal entity | NextCall — sole proprietorship of Md. Emon Akon, Bangladesh |
+| Trade licence | `TRAD/BCC/30653/2026` — issued 2026-09-27, valid to 2027-06-30 |
+| Address | Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh |
+| Contact | support@getnextcall.com |
+| Product | AI voice receptionist / call handling SaaS for businesses |
+| Customer market | United States |
+| Merchant of Record | Paddle (collects tax, issues the customer receipt) |
+| Partner payout | Payoneer only — manual, monthly, USD |
+| Partner type | Independent contractor, referral partner |
 | Commission | 20% of eligible net revenue; no tiers in V1 |
 | Attribution | 90-day first-touch; lifetime renewal |
-| Minimum payout | $50 monthly; 30-day hold |
-| Customer visibility | Business name only; no personal data |
+| Minimum payout | $50, monthly, 30-day hold |
+| Customer visibility | Business name only; no partner-side personal data |
 
-## 2. Questions for the CA
+## 2. Owner-approved V1 decisions
 
-### Tax and payments
+| # | Decision | Implemented in |
+|---|---|---|
+| D1 | **Disputes:** written notice → 30 days of good-faith negotiation → Bangladesh law → courts in Barishal, subject to mandatory consumer rights. There is no arbitration agreement. | Terms §17–18, Partner Terms §11 |
+| D2 | **Indemnity:** the indemnified parties are "NextCall, its proprietor, employees, and contractors". No directors or officers. | Terms §15, Partner Terms §08 |
+| D3 | **Commission:** `applicable_taxes` is the transaction tax Paddle collected from the customer and records on the finalized transaction; `processing_fees` is Paddle's own processing fee. Both are separate amounts from the same finalized transaction and each is deducted once. A missing or unparseable value leaves the commission pending — it is never estimated. | `lib/partner/commission.ts`, `tests/partner-commission.test.ts`, Partner Terms §06 |
+| D4 | **Call recording consent:** universal consent-first gate for every US customer. Disclosure before Retell, Press 1 accepts, Press 2 transfers unrecorded where a number is configured, timeout/invalid means no consent, no recording or transcript is stored before consent. No per-state configuration and no customer switch to turn the gate off. | `app/api/webhooks/telnyx/voice/[secret]/` routes, `lib/call-consent*`, `docs/AI-PROVIDERS.md` |
+| D5 | **Payouts:** Payoneer is the only V1 method, manual and monthly in USD. Each payout record keeps partner identity, the masked Payoneer destination, amount and currency, request/paid dates, reference where the provider gives one, and status. No tax form is mandatory for every partner; NextCall may ask for tax information when a payout requires it under applicable law. | `lib/partner/payout-store.ts`, `lib/partner/admin-payouts.ts`, Partner Terms §07/§09 |
+| D6 | **Governing law:** Bangladesh law and the courts of Barishal, with a mandatory-law carve-out for a partner's own country. | Terms §18, Partner Terms §11 |
 
-1. How is the Paddle payout treated for Bangladesh income tax and VAT?
-2. Is the partner commission a deductible marketing/acquisition expense? What documentation is required?
-3. Is there withholding tax (WHT) on partner commissions? At what rate?
-4. Do US partners need a W-9 and 1099? Does Paddle's Merchant of Record status change this?
-5. Do non-US partners need W-8BEN or W-8BEN-E? Who collects and stores it?
-6. Is there a US–Bangladesh tax treaty benefit? How is it documented?
-7. How should invoices/self-billing work for partner commissions?
-8. What VAT/GST treatment applies to partner services, if any?
-9. How should refunds, chargebacks, and negative balances be treated for tax?
-10. Are there transfer-pricing or permanent-establishment issues if a partner is outside Bangladesh?
+## 3. Position on the questions that used to block launch
 
-### Foreign exchange and banking
+| Question | V1 position |
+|---|---|
+| Do US partners need a W-9, and does NextCall file 1099? | No universal form and no filing duty is assumed in V1. NextCall asks for tax information only when a specific payout requires it under applicable law, and records what it received. |
+| Do non-US partners need W-8BEN / W-8BEN-E? | Same rule. The application lets a partner pick a form type or leave it blank; no form is mandatory to apply or to be paid. |
+| Which country's courts decide a dispute? | Barishal courts, subject to a mandatory consumer right that cannot be waived. This is the owner's V1 decision. |
+| Is there an arbitration clause? | No. It was removed, and the Terms say so in plain words. |
+| Is a cookie banner needed before launch? | The Service sets only session, partner-referral, Paddle-checkout, and short-lived OAuth-state cookies — no advertising or cross-site analytics cookies. A banner is added with the first such cookie, not before. |
+| Who verifies call recording settings? | The owner, in the Telnyx and Retell portals, plus one real inbound call on a US number. This is an operational check (section 5), not a legal review. |
 
-11. If Paddle pays into a Bangladesh bank account, what export-proceeds declaration and reporting apply?
-12. If Paddle pays into Payoneer, how should the funds be documented and brought into Bangladesh?
-13. What Bangladesh Bank / FE circular rules apply to outward partner payments via Payoneer?
-14. What is the correct purpose code and supporting documentation for partner commission payments?
-15. Are there limits, approvals, or reporting duties for monthly payouts to foreign partners?
-16. How should FX gains/losses be recorded?
+## 4. Genuinely mandatory, owned by NextCall
 
-## 3. Questions for the lawyer
+These are real obligations that do not depend on anyone's review:
 
-### Partner agreement
+- Keep the trade licence in force (expires 2027-06-30) and keep the business address current.
+- File and pay Bangladesh income tax on NextCall's income, and keep Paddle settlement statements with the payout records that support them.
+- Keep the records the bank requires for outward remittances to partners, and answer a bank query about a specific payout when it comes.
+- Keep customer receipts and tax handling with Paddle as Merchant of Record; NextCall does not add its own sales tax to a price.
+- Honour a supported data request from a partner or customer received at support@getnextcall.com.
 
-1. Does the draft Partner Terms properly establish independent-contractor status?
-2. Are commission, hold, refund, chargeback, negative-balance, and termination clauses enforceable?
-3. Is the 90-day first-touch attribution and lifetime renewal commission clearly defined?
-4. Is the “one partner per customer” rule enforceable?
-5. Are audit, suspension, void, and clawback rights sufficient?
-6. Is the limitation-of-liability clause appropriate?
-7. What governing law and dispute-resolution clause should apply?
-8. Are sanctions, anti-bribery, and prohibited-marketing clauses needed?
+## 5. Operational checks before the owner launches
 
-### Privacy and marketing
+- [ ] Telnyx: the voice connection has call recording disabled.
+- [ ] Retell: the agent's data-storage setting matches `docs/AI-PROVIDERS.md`.
+- [ ] One real inbound call on the production US number answers with the disclosure.
+- [ ] Press 1 records and reaches the agent; Press 2 transfers without recording; timeout and an invalid key end the call with no recording.
+- [ ] Clerk-protected dashboard pages load for a signed-in test account.
+- [ ] `PARTNER_PROGRAM_ENABLED`, `PARTNER_PAYOUTS_ENABLED`, `PARTNER_EMAILS_ENABLED` stay `false` until the owner enables them.
+- [ ] `PARTNER_TERMS_STATUS` stays unset (draft) until the owner publishes the final terms.
 
-9. Does the 90-day referral cookie require consent, notice, or a cookie banner?
-10. What is the lawful basis and retention period for click data (IP hash, UA hash, country, path)?
-11. Is showing only the business name (no personal data) sufficient for partner reporting?
-12. What privacy-policy and cookie-policy updates are required?
-13. Does the partner disclosure satisfy FTC/affiliate disclosure requirements?
-14. Are there Bangladesh data-protection or cross-border transfer requirements?
-15. Do partner marketing assets need trademark/license terms?
+## 6. Review status
 
-## 4. Documents to prepare
+| Area | V1 status |
+|---|---|
+| Commercial policy | Approved by the owner — section 2 |
+| Lawyer review | Not obtained and not required for V1 launch; no approval is claimed anywhere |
+| Accountant / tax review | Not obtained and not required for V1 launch; routine tax handling is in section 4 |
+| Paddle account terms | Handled operationally in [M00-PAYOUT-SOP.md](./M00-PAYOUT-SOP.md) |
+| Payoneer account | Handled operationally in [M00-PAYOUT-SOP.md](./M00-PAYOUT-SOP.md) |
 
-- [ ] Partner Program Terms v1
-- [ ] Privacy Policy update (partner/click data, cookies)
-- [ ] Cookie Policy update (90-day referral cookie)
-- [ ] Affiliate disclosure / FTC text
-- [ ] Partner marketing guidelines
-- [ ] Independent contractor / no-employment clause
-- [ ] Tax form collection policy (W-9/W-8BEN/W-8BEN-E)
-- [ ] Invoice/self-billing template
-- [ ] Payout policy and payout schedule
-- [ ] Refund/chargeback/negative-balance policy
-- [ ] Sanctions and prohibited-marketing policy
-- [ ] Data retention and deletion policy
-- [ ] Payout reconciliation and audit policy
-
-## 5. Sign-off
-
-| Reviewer | Area | Status | Date | Notes |
-|---|---|---|---|---|
-| Bangladesh CA | Tax, VAT, WHT, FX, banking | ⏳ pending | | |
-| Bangladesh lawyer | Contract, privacy, marketing, enforceability | ⏳ pending | | |
-| Paddle | Payout method, acceptable use, tax forms | ⏳ pending | | |
-| Payoneer | Pay/Send Payments, recipient eligibility, fees | ⏳ pending | | |
-| NextCall founder | Commercial policy | ✅ documented | | |
-
-## 6. Launch blocker
-
-Do not launch paid partner acquisition or enable payouts until:
-
-- CA and lawyer sign-off are recorded.
-- Partner Terms and privacy/cookie pages are live.
-- Paddle and Payoneer gates in [M00-PAYOUT-SOP.md](./M00-PAYOUT-SOP.md) are green.
-- Tax-form handling is tested: the application accepts no form selected (section 07 keeps no form mandatory until the US withholding position is settled), and the partner record stores a form type when one is chosen.
-- Refund/chargeback/negative-balance handling is tested.
+If a concrete requirement appears later — a withholding demand, a state filing, a bank query — handle it then, record the answer here, and adjust the Terms in a version bump.

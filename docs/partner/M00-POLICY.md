@@ -1,6 +1,8 @@
 # NextCall Partner Program — Policy v1
 
-> **Status:** product policy approved for implementation. Legal/tax wording still needs CA/lawyer sign-off.
+> **Status:** product policy approved for implementation. The V1 legal/tax wording records
+> owner-approved business decisions (see [M00-LEGAL-CHECKLIST.md](./M00-LEGAL-CHECKLIST.md));
+> no lawyer or accountant approval is claimed.
 > **Version:** `v1`. Material changes are prospective with at least 30 days notice.
 
 ## 1. Program scope
@@ -22,7 +24,7 @@
 
 - Partner signs in with Clerk and submits `/partners/apply`.
 - Required: business name, email, country, website/social, audience, promotion plan, Payoneer email, terms acceptance.
-- Optional: tax form type. Partner Program Terms section 07 says no single form is mandatory for every partner while the US withholding position is under review.
+- Optional: tax form type. Partner Program Terms section 07 says no single form is mandatory for every partner; NextCall asks for a form only when a specific payout requires it.
 - No instant approval. Admin reviews and either approves, rejects, or requests more information.
 - One application per partner/business; duplicate applications are blocked.
 
@@ -55,6 +57,8 @@ commission_cents = round(eligible_cents * rate_bps / 10000)
 - Use Paddle finalized totals and fee. Never use frontend price, plan price, or a locally calculated tax estimate.
 - Excluded: trials, top-ups, one-time fees, taxes, Paddle fees.
 - Renewals earn commission for the original attributed partner.
+- `tax_cents` is the transaction tax Paddle collected from the customer and `paddle_fee_cents` is Paddle's processing fee; they are separate fields of the same finalized transaction and each is deducted once.
+- If Paddle does not provide `total`, `tax`, or `fee`, the commission is stored as `fee_pending` with no eligible amount, no commission, and no `available_at`; it is never estimated from a partial record.
 - Commission records are immutable snapshots: rate, gross, tax, fee, eligible amount, policy version, currency.
 - Refunds and chargebacks reverse commission proportionally.
 - If commission was already paid, a negative balance is carried forward against future commissions.
@@ -134,9 +138,9 @@ Vested unpaid commissions are honored unless the partner agreement or applicable
 ## 11. Taxes
 
 - Partner is responsible for its own income tax and any local registrations.
-- Tax form type is optional at application time and collected or confirmed before payout.
-- NextCall may collect W-9 (US) or W-8BEN/W-8BEN-E (non-US) before payout; the actual requirement is still under review.
-- Tax withholding, VAT, treaty, and foreign-exchange treatment must be confirmed by a Bangladesh CA/lawyer.
+- Tax form type is optional at application time. No single form is mandatory for every partner, and a payout is not held back only because a form has not been filed.
+- NextCall may ask for tax information or documentation when a specific payout requires it under applicable law, and records what it received.
+- NextCall withholds only where the law requires it. Currency conversion and bank charges are third-party costs.
 - NextCall does not provide tax advice.
 
 ## 12. Termination
@@ -154,6 +158,6 @@ Vested unpaid commissions are honored unless the partner agreement or applicable
 - Changes are prospective; historical commission snapshots are not recalculated.
 - Continued participation after the notice period means acceptance.
 
-## 14. Open legal items
+## 14. Decisions and obligations
 
-See [M00-LEGAL-CHECKLIST.md](./M00-LEGAL-CHECKLIST.md). This policy is not legal advice and is not effective until the legal review is complete.
+The V1 decisions behind this policy, and the obligations NextCall keeps in force, are recorded in [M00-LEGAL-CHECKLIST.md](./M00-LEGAL-CHECKLIST.md). This policy is not legal advice; it is the owner's V1 position, and it takes effect when the owner enables the program.

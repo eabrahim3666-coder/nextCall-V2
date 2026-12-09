@@ -36,6 +36,8 @@ Legal entity object.. lib/legal.ts  →  LEGAL_ENTITY (single source of truth)
 STATUS REMINDERS
 ----------------
 * Partner Program Terms are a DRAFT (PARTNER_TERMS_STATUS = 'draft'); partner flags are OFF.
-* Text marked [LEGAL REVIEW] or [TAX REVIEW] still needs a lawyer / tax adviser.
+* Text marked [OWNER-APPROVED V1 — not a legal opinion] records an owner business
+  decision. It is not a lawyer's or accountant's opinion, and no such approval is
+  claimed anywhere in these pages.
 * Formatting notes: page tables were converted to block form, e.g.
   '  Cookie: nc_partner_ref' lines. Nothing else was rewritten.

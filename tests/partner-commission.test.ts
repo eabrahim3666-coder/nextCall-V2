@@ -101,6 +101,37 @@ describe('Paddle commission totals', () => {
     expect(commission).not.toHaveProperty('available_at');
   });
 
+  it('does not finalize a commission when the Paddle tax is missing', () => {
+    const totals = parsePaddleCommissionTotals({ total: '299', fee: '10' });
+    expect(totals).toMatchObject({
+      grossCents: 29900,
+      taxCents: 0,
+      paddleFeeCents: null,
+      feeStatus: 'fee_pending',
+    });
+
+    const commission = buildPartnerCommission({
+      ...commissionInput(),
+      totals,
+    });
+    expect(commission).toMatchObject({
+      gross_cents: 29900,
+      fee_status: 'fee_pending',
+      eligible_cents: null,
+      commission_cents: null,
+    });
+    expect(commission).not.toHaveProperty('available_at');
+  });
+
+  it('deducts the transaction tax and Paddle fee once each', () => {
+    const totals = parsePaddleCommissionTotals({ total: '100', tax: '10', fee: '5' });
+    const commission = buildPartnerCommission({ ...commissionInput(), totals });
+
+    // 100.00 gross - 10.00 tax - 5.00 fee = 85.00 eligible, 20% = 17.00.
+    expect(commission.eligible_cents).toBe(8500);
+    expect(commission.commission_cents).toBe(1700);
+  });
+
   it('allows zero tax and a zero fee', () => {
     const totals = parsePaddleCommissionTotals({ total: '100', tax: '0', fee: '0' });
     expect(totals).toMatchObject({
