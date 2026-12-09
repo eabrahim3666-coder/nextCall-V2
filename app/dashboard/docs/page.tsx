@@ -453,7 +453,7 @@ export default function DocsPage() {
                             Call Recording & Consent
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-[#A7ADBB] space-y-3 pb-4">
-                            <p>You are solely responsible for complying with call recording laws in your jurisdiction.</p>
+                            <p>Every call to a NextCall number first hears a recording disclosure and must press 1 before the AI assistant or any recording starts; pressing 2, an unrecognised key, or giving no input means no AI session and no recording. You are still responsible for complying with the remaining call recording and disclosure laws that apply where your callers are located, and for any recording you make outside NextCall.</p>
                             <ul className="list-disc list-inside space-y-1.5 ml-1">
                                 <li><strong className="text-white">One-Party Consent States</strong>: You may record calls if you are a participant. Most US states fall under this.</li>
                                 <li><strong className="text-white">Two-Party Consent States</strong>: California, Florida, Illinois, Maryland, Massachusetts, Montana, New Hampshire, Pennsylvania, Washington. All parties must consent.</li>

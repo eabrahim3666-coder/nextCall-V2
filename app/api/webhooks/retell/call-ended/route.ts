@@ -10,6 +10,7 @@ import { executeWithRecovery } from '@/lib/recovery/engine';
 import { registerOperationExecutor, registerRecoveryActionExecutor } from '@/lib/recovery/registry';
 import { zonedTimeToUtc, businessTimezone } from '@/lib/timezone';
 import { recordCallerProfile } from '@/lib/caller-context';
+import { hasAcceptedCallConsent } from '@/lib/call-consent-store';
 
 // Recovery integration: a 401/403 from the Calendar API refreshes the OAuth
 // token explicitly (the business's refresh token is stored on the business doc)
@@ -64,6 +65,14 @@ export async function POST(request: Request) {
 
     const metadata = body.metadata || {};
     const callId = body.call_id;
+
+    // The consent gate stamps the Telnyx call id onto every call it lets
+    // through. A call that carries one but has no accepted consent record is
+    // stored without its transcript or recording (fail closed on a lookup
+    // error too). Outbound campaigns and dashboard web calls never pass the
+    // gate, so they carry no Telnyx id and are unaffected.
+    const gatedCallSid = typeof metadata.telnyx_call_sid === 'string' ? metadata.telnyx_call_sid : '';
+    const consentGranted = gatedCallSid ? await hasAcceptedCallConsent(gatedCallSid) : true;
     
     if (!callId) {
       return NextResponse.json({ error: "Missing call_id" }, { status: 400 });
@@ -92,7 +101,7 @@ export async function POST(request: Request) {
     // Lazy initialize Resend to prevent Vercel build crashes
     const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-    const transcript = body.transcript || "No transcript available.";
+    const transcript = consentGranted ? body.transcript || "No transcript available." : "";
     
     // Safely parse timestamps to prevent NaN crashes on bad payloads
     const startTime = Number(body.start_timestamp);
@@ -146,48 +155,52 @@ export async function POST(request: Request) {
     let quote_given = false;
     let quote_amount: string | null = null;
 
-    try {
-      const { completion } = await chatCompletion({
-        messages: [
-          {
-            role: "system",
-            content: `You are a call analyst. Analyze the transcript and provide:
-1. A 1-sentence summary
-2. Sentiment (Positive, Neutral, or Negative)
-3. Lead quality: "hot" (ready to buy/book), "warm" (interested), "cold" (just asking)
-4. Appointment booked: true if an appointment was scheduled, false otherwise
-5. Customer email if mentioned, or null
-6. Customer name if mentioned, or null
-7. Is emergency: true if the caller mentioned emergency keywords, false otherwise
-8. Appointment date and time in ISO 8601 format (e.g., 2024-12-25T14:00:00 — naive LOCAL time, no timezone offset) if mentioned, otherwise null. TODAY IS ${new Date().toISOString().split('T')[0]}. Interpret relative dates like "tomorrow", "next week", "this Friday" based on TODAY. NEVER use dates in the past or from training data.
-9. Appointment duration in minutes if mentioned, or 60 by default.
-10. Quote given: true if a price, estimate, or price range was discussed with the customer (e.g., "$89 diagnostic", "$150-300 depending on the part"), false otherwise
-11. Quote details: if a quote was given, a short string of the exact price or range discussed (e.g., "$150-300"), otherwise null
-12. Appointment requested: true if the caller asked to book/reschedule or started giving a date or time, EVEN IF the call ended before the appointment was confirmed; false otherwise
-Output ONLY valid JSON.`
-          },
-          { role: "user", content: transcript }
-        ],
-        response_format: { type: "json_object" }
-      }, { tier: plan });
+    // No consent record means no transcript and no recording: skip the
+    // analysis rather than summarizing something we are not allowed to hold.
+    if (consentGranted) {
+      try {
+        const { completion } = await chatCompletion({
+          messages: [
+            {
+              role: "system",
+              content: `You are a call analyst. Analyze the transcript and provide:
+  1. A 1-sentence summary
+  2. Sentiment (Positive, Neutral, or Negative)
+  3. Lead quality: "hot" (ready to buy/book), "warm" (interested), "cold" (just asking)
+  4. Appointment booked: true if an appointment was scheduled, false otherwise
+  5. Customer email if mentioned, or null
+  6. Customer name if mentioned, or null
+  7. Is emergency: true if the caller mentioned emergency keywords, false otherwise
+  8. Appointment date and time in ISO 8601 format (e.g., 2024-12-25T14:00:00 — naive LOCAL time, no timezone offset) if mentioned, otherwise null. TODAY IS ${new Date().toISOString().split('T')[0]}. Interpret relative dates like "tomorrow", "next week", "this Friday" based on TODAY. NEVER use dates in the past or from training data.
+  9. Appointment duration in minutes if mentioned, or 60 by default.
+  10. Quote given: true if a price, estimate, or price range was discussed with the customer (e.g., "$89 diagnostic", "$150-300 depending on the part"), false otherwise
+  11. Quote details: if a quote was given, a short string of the exact price or range discussed (e.g., "$150-300"), otherwise null
+  12. Appointment requested: true if the caller asked to book/reschedule or started giving a date or time, EVEN IF the call ended before the appointment was confirmed; false otherwise
+  Output ONLY valid JSON.`
+            },
+            { role: "user", content: transcript }
+          ],
+          response_format: { type: "json_object" }
+        }, { tier: plan });
 
-      const aiResult = JSON.parse(completion.choices[0].message.content || "{}");
-      summary = aiResult.summary || "Summary unavailable.";
-      sentiment = aiResult.sentiment || "Neutral";
-      leadQuality = aiResult.lead_quality || "warm";
-      appointmentBooked = aiResult.appointment_booked || false;
-      // A dropped call (balance exhausted, carrier drop) never confirms the
-      // appointment — but the intent is what the next call must resume from.
-      appointmentRequested = Boolean(aiResult.appointment_requested) || appointmentBooked;
-      customerEmail = aiResult.customer_email || null;
-      customerName = aiResult.customer_name || null;
-      isEmergency = aiResult.is_emergency || false;
-      appointmentDateTimeStr = aiResult.appointment_date_time || null;
-      appointmentDuration = aiResult.appointment_duration_minutes || 60;
-      quote_given = aiResult.quote_given || false;
-      quote_amount = aiResult.quote_details || null;
-    } catch (openAiError) {
-      console.error("OpenAI analysis failed for call, using fallback values:", openAiError);
+        const aiResult = JSON.parse(completion.choices[0].message.content || "{}");
+        summary = aiResult.summary || "Summary unavailable.";
+        sentiment = aiResult.sentiment || "Neutral";
+        leadQuality = aiResult.lead_quality || "warm";
+        appointmentBooked = aiResult.appointment_booked || false;
+        // A dropped call (balance exhausted, carrier drop) never confirms the
+        // appointment — but the intent is what the next call must resume from.
+        appointmentRequested = Boolean(aiResult.appointment_requested) || appointmentBooked;
+        customerEmail = aiResult.customer_email || null;
+        customerName = aiResult.customer_name || null;
+        isEmergency = aiResult.is_emergency || false;
+        appointmentDateTimeStr = aiResult.appointment_date_time || null;
+        appointmentDuration = aiResult.appointment_duration_minutes || 60;
+        quote_given = aiResult.quote_given || false;
+        quote_amount = aiResult.quote_details || null;
+      } catch (openAiError) {
+        console.error("OpenAI analysis failed for call, using fallback values:", openAiError);
+      }
     }
 
     // 3. Save call record
@@ -210,7 +223,7 @@ Output ONLY valid JSON.`
       call_duration: callDuration,
       call_duration_minutes: callDurationMin,
       call_source: metadata.call_source || "unknown",
-      recording_url: body.recording_url,
+      recording_url: consentGranted ? body.recording_url : null,
       business_name: metadata.business_name,
       quote_given: quote_given,
       quote_amount: quote_amount,

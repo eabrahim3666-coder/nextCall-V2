@@ -2,10 +2,8 @@ import { NextResponse } from 'next/server';
 import { businessesCollection } from '@/lib/astra';
 import { verifyTexmlFetchSecret } from '@/lib/security';
 import { isTrialExpired } from '@/lib/business';
-import retellClient from '@/lib/retell';
 import { sendTelegramMessage } from '@/lib/telegram';
-import { loadCallerMemory, composeGreeting } from '@/lib/caller-context';
-import { businessTimezone } from '@/lib/timezone';
+import { buildConsentDisclosureTexml, consentActionUrl } from '@/lib/call-consent';
 
 export const runtime = 'nodejs';
 
@@ -14,6 +12,10 @@ export const runtime = 'nodejs';
 // .../api/webhooks/telnyx/voice/txs_<TELNYX_TEXML_WEBHOOK_SECRET> — TeXML
 // instruction fetches carry no signature headers, so the secret in the URL is
 // the authentication (verified in constant time).
+//
+// This handler only screens the call and plays the recording disclosure. It
+// deliberately never dials Retell: the AI session starts in ./consent/route.ts
+// and only after the caller presses 1.
 export async function POST(request: Request, ctx: RouteContext<'/api/webhooks/telnyx/voice/[secret]'>) {
   try {
     // Fail-fast config guard: without an agent id every inbound call fails at
@@ -34,7 +36,6 @@ export async function POST(request: Request, ctx: RouteContext<'/api/webhooks/te
     const formData = await request.formData();
     const callerNumber = (formData.get('From') as string) || '';
     const telnyxNumber = (formData.get('To') as string) || '';
-    const callSid = (formData.get('CallSid') as string) || (formData.get('CallUUID') as string) || '';
 
     if (!callerNumber || !telnyxNumber) {
       return new NextResponse('<Response><Say>Invalid request.</Say></Response>', { status: 400, headers: { 'Content-Type': 'text/xml' } });
@@ -108,69 +109,16 @@ export async function POST(request: Request, ctx: RouteContext<'/api/webhooks/te
       return new NextResponse(limitTexml, { headers: { 'Content-Type': 'text/xml' } });
     }
 
-    // ============ RETURNING-CALLER MEMORY ============
-    // A call can drop mid-booking (balance exhausted, carrier drop, dead
-    // battery). Look up the last calls from this number before Retell answers,
-    // and inject what we already know into the prompt/greeting. Bounded and
-    // fail-open: a slow or broken lookup must never delay or drop the call.
-    const callerMemory = await loadCallerMemory({
-      businessId: business.business_id,
-      phone: callerNumber,
-      timeZone: businessTimezone(business),
+    // ============ CONSENT GATE (step 1 of 2) ============
+    // The caller hears the disclosure from Telnyx itself, before any SIP leg
+    // to Retell exists. No AI session, recording or transcript can start until
+    // the caller presses 1 — see ./consent/route.ts for step 2.
+    const actionUrl = consentActionUrl({
+      baseUrl: process.env.NEXT_PUBLIC_APP_URL?.trim() || new URL(request.url).origin,
+      secretSegment: secretSegment || '',
     });
 
-    // ============ RETELL REGISTER CALL (dial-to-SIP method) ============
-    // Register the call with Retell to get a call_id, then dial it into Retell's
-    // SIP server. Dynamic variables are injected into the Retell LLM prompt.
-    const phoneCallResponse = await retellClient.call.registerPhoneCall({
-      agent_id: process.env.RETELL_AGENT_ID as string,
-      from_number: callerNumber,
-      to_number: telnyxNumber,
-      direction: 'inbound',
-      metadata: {
-        business_id: business.business_id,
-        business_name: business.business_name,
-        call_source: telnyxNumber,
-        owner_phone: business.owner_phone || "",
-        telnyx_call_sid: callSid,
-        returning_caller: callerMemory.isReturning ? "true" : "false",
-        unfinished_booking: callerMemory.unfinishedBooking ? "true" : "false",
-      },
-      retell_llm_dynamic_variables: {
-        business_name: business.business_name || "",
-        business_type: business.business_type || "",
-        service_area: business.service_area || "",
-        owner_phone: business.owner_phone || "",
-        business_id: business.business_id || "",
-        customer_phone: callerNumber,
-        knowledge_base: business.knowledge_base_text || "",
-        greeting: composeGreeting(business.greeting_text || "", callerMemory.greetingAddon),
-        greeting_tone: business.greeting_tone || "friendly",
-        routing_rules: JSON.stringify(business.routing_rules || {}),
-        call_source: telnyxNumber,
-        emergency_definition: business.emergency_definition || "a life-threatening situation or severe property damage",
-        // Returning-caller memory. Empty strings for first-time callers, so a
-        // prompt that references them simply renders nothing.
-        is_returning_caller: callerMemory.isReturning ? "true" : "false",
-        caller_name: callerMemory.callerName || "",
-        caller_history: callerMemory.historyText,
-        caller_unfinished_booking: callerMemory.unfinishedBooking ? "true" : "false",
-        caller_upcoming_appointment: callerMemory.upcomingAppointmentText || "",
-        // Kept as twilio_call_sid for Retell prompt/pattern continuity.
-        twilio_call_sid: callSid,
-      },
-    });
-
-    const texmlResponse = `<?xml version="1.0" encoding="UTF-8"?>
-      <Response>
-        <Dial>
-          <Sip>sip:${phoneCallResponse.call_id}@sip.retellai.com</Sip>
-        </Dial>
-      </Response>`;
-
-    console.log(`Inbound call registered for ${business.business_name} (retell call ${phoneCallResponse.call_id}, telnyx sid ${callSid})`);
-
-    return new NextResponse(texmlResponse, {
+    return new NextResponse(buildConsentDisclosureTexml(actionUrl), {
       headers: { 'Content-Type': 'text/xml' },
     });
 

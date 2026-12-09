@@ -584,31 +584,15 @@ export default function PartnersPage() {
 
               <div className="mt-6 space-y-2 font-mono text-[11px] sm:text-xs">
                 <div className="rounded-lg border border-white/[0.06] bg-black/30 px-3.5 py-3 text-zinc-400">
-                  gross_payment
+                  eligible_cents = finalized_gross_cents − applicable_taxes − processing_fees
                   <span className="mt-1 block text-zinc-600">
-                    finalized transaction total
+                    both are taken from the finalized payment, never estimated on this page
                   </span>
                 </div>
-                <p className="text-center text-zinc-700">−</p>
-                <div className="rounded-lg border border-white/[0.06] bg-black/30 px-3.5 py-3 text-zinc-400">
-                  applicable_taxes + processing_fees
-                  <span className="mt-1 block text-zinc-600">
-                    not estimated from the frontend
-                  </span>
-                </div>
-                <p className="text-center text-zinc-700">=</p>
-                <div className="rounded-lg border border-emerald-400/15 bg-emerald-400/[0.04] px-3.5 py-3 text-emerald-300">
-                  eligible_net_revenue
-                  <span className="mt-1 block text-emerald-600">
-                    the base for your commission
-                  </span>
-                </div>
-                <p className="text-center text-zinc-700">×</p>
                 <div className="rounded-lg border border-[#ff4b00]/20 bg-[#ff4b00]/[0.05] px-3.5 py-3 text-[#ffb38f]">
-                  {RATE_LABEL} commission
+                  commission_cents = round(eligible_cents × {PARTNER_BASE_RATE_BPS} / 10000)
                   <span className="mt-1 block text-[#a86f55]">
-                    {formatCents(EXAMPLE_COMMISSION_CENTS)} on{' '}
-                    {formatCents(EXAMPLE_ELIGIBLE_CENTS)} eligible
+                    {formatCents(EXAMPLE_COMMISSION_CENTS)} on {formatCents(EXAMPLE_ELIGIBLE_CENTS)} eligible
                   </span>
                 </div>
               </div>

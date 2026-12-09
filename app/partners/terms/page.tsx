@@ -418,9 +418,9 @@ export default function PartnerTermsPage() {
                 </p>
                 <p>Eligible net revenue is calculated from the finalized payment:</p>
                 <div className="break-words rounded-xl border border-white/[0.07] bg-black/30 px-4 py-3 font-mono text-[11px] leading-relaxed text-zinc-400">
-                  gross_cents = finalized payment total
+                  finalized_gross_cents = finalized payment total
                   <br />
-                  eligible_cents = gross_cents − applicable_taxes − processing_fees
+                  eligible_cents = finalized_gross_cents − applicable_taxes − processing_fees
                   <br />
                   commission_cents = round(eligible_cents × {PARTNER_BASE_RATE_BPS} / 10000)
                 </div>
@@ -837,7 +837,7 @@ export default function PartnerTermsPage() {
               <TermSection id="disclaimers" number="14" title="Indemnity and limitation of liability">
                 <p>
                   <strong className="font-medium text-zinc-300">Indemnity.</strong> You will
-                  defend, indemnify, and hold harmless NextCall and its officers, employees,
+                  defend, indemnify, and hold harmless NextCall, its proprietor, employees,
                   and contractors from third-party claims, losses, liabilities, damages,
                   costs, and reasonable legal fees arising from: your marketing, content,
                   audience, or website; your breach of these Terms or applicable law; your

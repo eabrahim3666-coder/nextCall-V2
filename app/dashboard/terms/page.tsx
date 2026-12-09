@@ -77,7 +77,7 @@ export default function TermsPage() {
                     <section className="border border-white/5 rounded-2xl p-6 bg-black">
                         <h2 className="text-lg font-medium text-white mb-3">7. Call Recording, AI Processing & Legal Compliance</h2>
                         <p>You acknowledge that calls handled through the Service may be recorded, transcribed, analyzed, and processed by AI systems (utilizing Retell AI and OpenAI).</p>
-                        <p className="mt-3 font-semibold text-white">Caller Consent &amp; Disclosure: You are solely responsible for providing any legally required notices and obtaining any required consent (including two-party consent) from callers before recording or AI-processing communications. You must disclose to callers that they are interacting with an AI and that calls may be recorded.</p>
+                        <p className="mt-3 font-semibold text-white">Caller Consent &amp; Disclosure: When a call arrives at a NextCall number, NextCall first plays a disclosure stating that the call is answered by an AI assistant and may be recorded and transcribed, and asks the caller to press 1 to agree or press 2 to speak with a person with no recording. Nothing reaches the AI assistant, and NextCall does not record or transcribe the call, unless the caller presses 1. You must complete the rest of the disclosures and consents that the law where your callers are located requires, and you remain responsible for any recording you make outside the Service.</p>
                         <p className="mt-3">NextCall assumes no liability for your failure to comply with federal, state, or local call recording and disclosure laws.</p>
                     </section>
 
@@ -119,7 +119,7 @@ export default function TermsPage() {
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">14. Indemnification</h2>
-                        <p>You agree to defend, indemnify, and hold harmless NextCall and its officers, directors, and employees from and against any claims, damages, losses, and expenses (including reasonable attorneys&apos; fees) arising out of or in connection with your use of the Service, your violation of these Terms, your violation of applicable law, or your failure to obtain caller consent.</p>
+                        <p>You agree to defend, indemnify, and hold harmless NextCall, its proprietor, employees, and contractors from and against any claims, damages, losses, and expenses (including reasonable attorneys&apos; fees) arising out of or in connection with your use of the Service, your violation of these Terms, your violation of applicable law, or your failure to obtain caller consent.</p>
                     </section>
 
                     <section>
@@ -128,14 +128,14 @@ export default function TermsPage() {
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">16. Dispute Resolution, Arbitration & Class Action Waiver</h2>
-                        <p className="mb-3"><strong>Binding Arbitration:</strong> Any dispute, claim, or controversy arising out of or relating to these Terms or the Service shall be finally resolved by binding arbitration administered by the American Arbitration Association (AAA) under its Commercial Arbitration Rules. Either party may bring claims in small claims court if eligible. Any claim must be initiated within one (1) year of the event giving rise to it. You may opt out of this arbitration agreement within 30 days of first accepting these Terms by emailing support@getnextcall.com.</p>
-                        <p className="mb-3"><strong>Class Action Waiver:</strong> You and NextCall agree that each may bring claims against the other only in your or its individual capacity, and not as a plaintiff or class member in any purported class, consolidated, or representative proceeding.</p>
+                        <h2 className="text-lg font-medium text-white mb-3">16. Dispute Resolution</h2>
+                        <p className="mb-3"><strong>Talk to us first.</strong> If you have a dispute, claim, or complaint arising out of or relating to these Terms or the Service, send us a written notice at support@getnextcall.com describing the dispute and the outcome you are asking for. We will send any notice to you at the email address on your account. The party receiving the notice will respond within 30 days, and both sides will negotiate in good faith to resolve the dispute.</p>
+                        <p className="mb-3"><strong>If it is not resolved.</strong> If the dispute is not resolved within 30 days of the notice, either party may bring a claim in the courts described in Section 17. There is no arbitration agreement between you and NextCall, and nothing in this section requires you to give up a claim or to use a particular forum.</p>
                     </section>
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">17. Governing Law</h2>
-                        <p>These Terms are governed by the laws of Bangladesh, without regard to its conflict-of-law principles, because NextCall is operated from Bangladesh as a sole proprietorship and is not a US company. The courts located in Barishal, Bangladesh, have jurisdiction over any claims not subject to arbitration under Section 16. Nothing in this section removes a consumer protection right that the law of your own country gives you and that cannot be waived by agreement.</p>
+                        <p>These Terms are governed by the laws of Bangladesh, without regard to its conflict-of-law principles, because NextCall is operated from Bangladesh as a sole proprietorship and is not a US company. The courts located in Barishal, Bangladesh, have jurisdiction over any claim that is not resolved under Section 16. Nothing in this section removes a consumer protection right that the law of your own country gives you and that cannot be waived by agreement, including any right you have to bring a claim in the courts or before a consumer authority where you live.</p>
                         <p className="mt-3"><strong>[LEGAL REVIEW]</strong> This clause reflects NextCall&apos;s actual structure at the date of publication. A lawyer qualified in Bangladesh and in the United States must confirm the final wording before it is relied on.</p>
                     </section>
 

@@ -160,7 +160,7 @@ Partner-facing reports may show the business name, reference ID, plan, date, sta
 
 ## 15. Indemnity
 
-You will defend, indemnify, and hold harmless NextCall and its officers, employees, and contractors from third-party claims, losses, liabilities, damages, costs, and reasonable legal fees arising from: your marketing, content, audience, or website; your breach of these Terms or applicable law; your tax or payout representations; or your infringement or misuse of intellectual property or personal data.
+You will defend, indemnify, and hold harmless NextCall, its proprietor, employees, and contractors from third-party claims, losses, liabilities, damages, costs, and reasonable legal fees arising from: your marketing, content, audience, or website; your breach of these Terms or applicable law; your tax or payout representations; or your infringement or misuse of intellectual property or personal data.
 
 NextCall will notify you of a covered claim and may control its defence. You will cooperate, and you may not settle a claim in a way that admits NextCall’s fault or imposes a non-monetary obligation on NextCall without written consent.
 
