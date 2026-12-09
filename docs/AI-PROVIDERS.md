@@ -152,6 +152,42 @@ through `claimWebhookEventOnce()` (in `lib/astra.ts`) **before** any work happen
 No migration is needed: it reuses the existing `webhook_events` collection, and
 the in-memory fallback enforces the same unique-`_id` rule.
 
+## Inbound call consent gate
+
+`app/api/webhooks/telnyx/voice/[secret]/route.ts` no longer dials Retell. It
+screens the call (business lookup, trial, minutes) and returns a `<Gather>`
+that plays the recording/AI disclosure; the key press is posted back to
+`app/api/webhooks/telnyx/voice/[secret]/consent/route.ts`:
+
+| Caller does | What happens | What is stored |
+| --- | --- | --- |
+| presses 1 | decision is written first, then `registerPhoneCall`, then `<Dial><Sip>` to Retell | business id, caller number, dialed number, Telnyx call id, disclosure version, consent timestamp, Retell call id |
+| presses 2 | `<Dial record="do-not-record"><Number>{owner_phone}</Number>`, no AI leg | decision `declined`, no consent timestamp |
+| times out, or presses any other key | `<Say>` then `<Hangup />` | decision `no_input`, no consent timestamp |
+
+Guarantees that live in code:
+
+* No SIP leg to Retell exists until the consent record is written, so Retell
+  has nothing to record or transcribe beforehand. The disclosure is spoken by
+  Telnyx, outside the Retell session.
+* If the consent write fails, the call is treated as unconsented: no Retell
+  registration, no recording.
+* Both `<Dial>` legs carry `record="do-not-record"`. Telnyx records a dialled
+  leg only when the `record` attribute or a `<Record>` verb asks for it, and
+  neither is on these paths.
+* `/api/webhooks/retell/call-ended` stores an empty transcript and a null
+  recording URL when a call carries a `telnyx_call_sid` with no accepted
+  consent record, and fails closed if that lookup errors.
+
+Provider-side settings that cannot be proven from the repository and must be
+confirmed in the portals before launch:
+
+* Telnyx: portal-level call recording is **off** for the TeXML connection and
+  the SIP connection that carries the call to Retell.
+* Retell: the deployed agent's `data_storage_setting` (recording and
+  transcription are expected after consent, but the value should be recorded
+  next to this gate).
+
 ## Health endpoint
 
 `GET /api/health` reports whether **at least one** AI provider is configured.

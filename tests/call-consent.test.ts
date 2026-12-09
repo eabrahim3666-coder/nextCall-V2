@@ -58,13 +58,14 @@ describe('disclosure TeXML', () => {
 describe('consent outcomes', () => {
   it('bridges a consenting caller into the Retell SIP leg', () => {
     const xml = buildConsentAcceptedTexml('call_abc123');
-    expect(xml).toContain('<Dial>');
+    expect(xml).toContain('<Dial record="do-not-record">');
     expect(xml).toContain('<Sip>sip:call_abc123@sip.retellai.com</Sip>');
   });
 
   it('sends a declining caller straight to the human number', () => {
     const xml = buildHumanTransferTexml({ ownerPhone: '+15551234567' });
     expect(xml).toContain('<Number>+15551234567</Number>');
+    expect(xml).toContain('record="do-not-record"');
     expect(xml).toContain('Connecting you to a person');
     // Nothing on the human path reaches the AI provider.
     expect(xml).not.toContain('retellai.com');

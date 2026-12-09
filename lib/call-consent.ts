@@ -64,10 +64,14 @@ export function buildConsentDisclosureTexml(actionUrl: string): string {
   ]);
 }
 
-/** Step 2, press 1: consent is stored before this is returned. */
+/**
+ * Step 2, press 1: consent is stored before this is returned.
+ * `record` is spelled out even though it is the Telnyx default, so a later
+ * edit cannot turn call recording on by accident.
+ */
 export function buildConsentAcceptedTexml(retellCallId: string): string {
   return texml([
-    '  <Dial>',
+    '  <Dial record="do-not-record">',
     '    <Sip>sip:' + escapeHtml(retellCallId) + '@sip.retellai.com</Sip>',
     '  </Dial>',
   ]);
@@ -82,7 +86,7 @@ export function buildHumanTransferTexml(input: { ownerPhone: string; callerId?: 
   const callerId = input.callerId ? ' callerId="' + escapeHtml(input.callerId) + '"' : '';
   return texml([
     '  <Say voice="alice">' + escapeHtml(CALL_CONSENT_DECLINED_TEXT) + '</Say>',
-    '  <Dial' + callerId + '>',
+    '  <Dial record="do-not-record"' + callerId + '>',
     '    <Number>' + escapeHtml(input.ownerPhone) + '</Number>',
     '  </Dial>',
   ]);
