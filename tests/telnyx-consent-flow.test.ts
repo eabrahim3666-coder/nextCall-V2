@@ -7,6 +7,7 @@ const h = vi.hoisted(() => ({
   business: null as Record<string, unknown> | null,
   registerShouldFail: false,
   consentWriteShouldFail: false,
+  consentReadShouldFail: false,
 }));
 
 // Route modules import server-only guards; vitest runs outside a Server
@@ -26,7 +27,10 @@ vi.mock('@/lib/astra', () => ({
         h.consents.set(id, doc);
         return { insertedId: id };
       },
-      findOne: async (filter: { _id: string }) => h.consents.get(filter._id) ?? null,
+      findOne: async (filter: { _id: string }) => {
+        if (h.consentReadShouldFail) throw new Error('read down');
+        return h.consents.get(filter._id) ?? null;
+      },
       updateOne: async (filter: { _id: string }, update: { $set: Record<string, unknown> }) => {
         const doc = h.consents.get(filter._id);
         if (doc) Object.assign(doc, update.$set);
@@ -64,6 +68,7 @@ vi.mock('@/lib/telegram', () => ({ sendTelegramMessage: async () => {} }));
 
 import { POST as inbound } from '@/app/api/webhooks/telnyx/voice/[secret]/route';
 import { POST as consent } from '@/app/api/webhooks/telnyx/voice/[secret]/consent/route';
+import { hasAcceptedCallConsent } from '@/lib/call-consent-store';
 
 const SECRET = 'txs_test-secret';
 const TELNYX_NUMBER = '+15550002222';
@@ -87,6 +92,7 @@ beforeEach(() => {
   h.consents.clear();
   h.registerShouldFail = false;
   h.consentWriteShouldFail = false;
+  h.consentReadShouldFail = false;
   h.business = {
     business_id: 'biz_1',
     business_name: 'Acme Plumbing',
@@ -195,5 +201,19 @@ describe('consent step', () => {
     const res = await consent(texmlRequest({ ...baseFields, Digits: '1' }, ''), ctx('txs_wrong'));
     expect(res.status).toBe(401);
     expect(h.events).toEqual([]);
+  });
+});
+describe('post-call gate', () => {
+  it('reports consent only for a call that pressed 1, and fails closed on read errors', async () => {
+    expect(await hasAcceptedCallConsent('telnyx-declined')).toBe(false);
+
+    await consent(texmlRequest({ ...baseFields, CallSid: 'telnyx-declined', Digits: '2' }), ctx());
+    expect(await hasAcceptedCallConsent('telnyx-declined')).toBe(false);
+
+    await consent(texmlRequest({ ...baseFields, CallSid: 'telnyx-accepted', Digits: '1' }), ctx());
+    expect(await hasAcceptedCallConsent('telnyx-accepted')).toBe(true);
+
+    h.consentReadShouldFail = true;
+    expect(await hasAcceptedCallConsent('telnyx-accepted')).toBe(false);
   });
 });
