@@ -135,7 +135,7 @@ export async function POST(request: Request) {
     const business = await businessesCollection.findOne({ business_id: businessId });
     if (!business) return NextResponse.json({ error: "Unknown business" }, { status: 400 });
     const routingRules = business?.routing_rules || {};
-    const minutesLimit = business?.minutes_limit || 200;
+    const minutesLimit = business?.minutes_limit || 600;
     const currentMinutes = business?.total_minutes_used || 0;
     const newTotalMinutes = currentMinutes + callDurationMin;
     const plan = business?.plan_type || business?.plan || 'standard';

@@ -110,7 +110,7 @@ export default function DocsPage() {
 
                     <AccordionItem value="plan-standard" className="bg-black border border-white/5 rounded-xl px-5">
                         <AccordionTrigger className="text-sm font-medium text-white hover:text-[#ff4b00] py-4">
-                            <span className="flex items-center gap-3"><Badge tier="standard" /> Standard — $299 / month, 200 minutes
+                            <span className="flex items-center gap-3"><Badge tier="standard" /> Standard — $299 / month, 600 minutes
                             </span>
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-[#A7ADBB] space-y-3 pb-4">
@@ -127,13 +127,13 @@ export default function DocsPage() {
                                 <li><strong className="text-white">Buy extra minutes</strong> — purchase additional minutes anytime from Settings → Billing.</li>
                                 <li><strong className="text-white">Email support</strong> — 24/7 support from the nextCall team.</li>
                             </ul>
-                            <p className="text-[#A7ADBB] italic">200 minutes included per month. Need more? Buy extra minutes anytime. Unused minutes do not roll over.</p>
+                            <p className="text-[#A7ADBB] italic">600 minutes included per month. Need more? Buy extra minutes anytime. Unused minutes do not roll over.</p>
                         </AccordionContent>
                     </AccordionItem>
 
                     <AccordionItem value="plan-premium" className="bg-black border border-white/5 rounded-xl px-5">
                         <AccordionTrigger className="text-sm font-medium text-white hover:text-[#ff4b00] py-4">
-                            <span className="flex items-center gap-3"><Badge tier="premium" /> Premium — $399 / month, 500 minutes
+                            <span className="flex items-center gap-3"><Badge tier="premium" /> Premium — $399 / month, 1000 minutes
                             </span>
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-[#A7ADBB] space-y-3 pb-4">
@@ -145,7 +145,7 @@ export default function DocsPage() {
                                 <li><strong className="text-white">Zapier / Make / n8n webhooks</strong> — send call data to 5,000+ apps.</li>
                                 <li><strong className="text-white">Priority support chat</strong> — the in-app chat bubble, bridged to the nextCall team over Telegram, with photo support.</li>
                             </ul>
-                            <p className="text-[#A7ADBB] italic">500 minutes included per month. Need more? Buy extra minutes anytime.</p>
+                            <p className="text-[#A7ADBB] italic">1000 minutes included per month. Need more? Buy extra minutes anytime.</p>
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>

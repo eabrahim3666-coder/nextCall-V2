@@ -61,14 +61,14 @@ function generateReferralCode(businessName: string) {
 
 function getPlanLimits(planType: string) {
   if (planType === 'premium') {
-    return { minutesLimit: 500, overageRate: 0.40 };
+    return { minutesLimit: 1000, overageRate: 0.40 };
   }
 
   if (planType === 'trial') {
     return { minutesLimit: 30, overageRate: 0.00 };
   }
 
-  return { minutesLimit: 200, overageRate: 0.50 };
+  return { minutesLimit: 600, overageRate: 0.50 };
 }
 
 async function activateBusinessFromPaddleData(data: PaddleEventData) {

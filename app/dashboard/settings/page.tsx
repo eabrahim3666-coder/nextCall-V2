@@ -45,7 +45,7 @@ export default async function SettingsPage() {
         plan: business?.plan_type || business?.plan || "standard",
         plan_type: business?.plan_type || business?.plan || "standard",
         twilio_numbers: business?.twilio_numbers || [],
-        minutes_limit: business?.minutes_limit || 200,
+        minutes_limit: business?.minutes_limit || 600,
         total_minutes_used: business?.total_minutes_used || 0,
         paddle_customer_id: business?.paddle_customer_id || null,
         avg_job_value: business?.avg_job_value || 0,

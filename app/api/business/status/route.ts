@@ -36,14 +36,14 @@ async function verifyPaidTransaction(transactionId: string, userId: string) {
 
 function getPlanLimits(plan: string) {
     if (plan === "premium") {
-        return { minutes_limit: 500, overage_rate: 0.40 };
+        return { minutes_limit: 1000, overage_rate: 0.40 };
     }
 
     if (plan === "trial") {
         return { minutes_limit: 30, overage_rate: 0 };
     }
 
-    return { minutes_limit: 200, overage_rate: 0.50 };
+    return { minutes_limit: 600, overage_rate: 0.50 };
 }
 
 export async function GET(request: Request) {

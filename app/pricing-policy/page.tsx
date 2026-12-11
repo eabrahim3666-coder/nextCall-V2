@@ -33,7 +33,7 @@ export default function PricingPolicyPage() {
                             <div className="border border-white/[0.06] rounded-2xl p-6 bg-white/[0.02]">
                                 <h3 className="text-base font-medium text-white mb-2">Standard Plan ($299 / Month)</h3>
                                 <ul className="list-disc list-inside space-y-1 text-neutral-400">
-                                    <li>200 minutes included per month.</li>
+                                    <li>600 minutes included per month.</li>
                                     <li>Need more? Buy additional minute packs anytime.</li>
                                     <li>Follow-up emails, Google Calendar sync, Appointment reminders.</li>
                                     <li>Custom greeting & tone, Emergency call routing, Email support.</li>
@@ -43,7 +43,7 @@ export default function PricingPolicyPage() {
                             <div className="border border-indigo-500/20 rounded-2xl p-6 bg-indigo-500/[0.02]">
                                 <h3 className="text-base font-medium text-white mb-2">Premium Plan ($399 / Month)</h3>
                                 <ul className="list-disc list-inside space-y-1 text-neutral-400">
-                                    <li>500 minutes included per month.</li>
+                                    <li>1000 minutes included per month.</li>
                                     <li>Need more? Buy additional minute packs anytime.</li>
                                     <li>3 phone numbers, Priority call routing, Advanced analytics.</li>
                                     <li>Zapier / Webhooks integrations, Lead value tracking, Priority support chat.</li>

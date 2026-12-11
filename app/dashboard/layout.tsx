@@ -29,7 +29,7 @@ export default async function DashboardLayout({
     const user = await currentUser();
     const business = await findBusinessByUserId(userId);
     const isActiveBusiness = business?.status === "active";
-    const isAIActive = isActiveBusiness && Number(business?.total_minutes_used || 0) < Number(business?.minutes_limit || 200);
+    const isAIActive = isActiveBusiness && Number(business?.total_minutes_used || 0) < Number(business?.minutes_limit || 600);
 
     // Setup progression (sidebar widget) — hidden at 100%. `hasCalls` is false
     // here and the total_calls_processed counter inside the business doc
@@ -67,7 +67,7 @@ export default async function DashboardLayout({
                     {isActiveBusiness && business && (
                         <MinutesCounter
                             used={Number(business?.total_minutes_used || 0)}
-                            limit={Number(business?.minutes_limit || 200)}
+                            limit={Number(business?.minutes_limit || 600)}
                             planType={String(business?.plan_type || business?.plan || "standard")}
                             paddleCustomerId={business?.paddle_customer_id || null}
                         />

@@ -63,7 +63,7 @@ const FAQ_ITEMS = [
   {
     question: "What's included in the plan?",
     answer:
-      "Both plans include AI call answering, appointment scheduling, SMS follow-ups, and a real-time analytics dashboard. The Standard plan ($299/month) covers 200 minutes with full features, while the Premium plan ($399/month) includes 500 minutes plus advanced analytics, lead tracking, and priority support. Additional minutes are $0.40-$0.50 each. Most small businesses stay comfortably within their plan's included minutes.",
+      "Both plans include AI call answering, appointment scheduling, SMS follow-ups, and a real-time analytics dashboard. The Standard plan ($299/month) covers 600 minutes with full features, while the Premium plan ($399/month) includes 1000 minutes plus advanced analytics, lead tracking, and priority support. Additional minutes are $0.40-$0.50 each. Most small businesses stay comfortably within their plan's included minutes.",
   },
   {
     question: "Can I cancel anytime?",

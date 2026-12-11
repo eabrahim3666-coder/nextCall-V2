@@ -67,7 +67,7 @@ export default async function DashboardHome() {
 
     const isAIActive = business?.status === "active";
     const minutesUsed = business?.total_minutes_used || 0;
-    const minutesLimit = business?.minutes_limit || 200;
+    const minutesLimit = business?.minutes_limit || 600;
     const minutesRemaining = Math.max(0, minutesLimit - minutesUsed);
     const minutesPercent = minutesLimit > 0 ? Math.min(100, Math.round((minutesUsed / minutesLimit) * 100)) : 0;
 

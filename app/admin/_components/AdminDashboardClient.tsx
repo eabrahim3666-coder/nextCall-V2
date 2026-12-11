@@ -102,7 +102,7 @@ export default function AdminDashboardClient({ allBusinesses, totalCallsProcesse
     // Churn Risk Calculation
     const churnRiskUsers = allBusinesses.map(b => {
         const used = b.total_minutes_used || 0;
-        const limit = b.minutes_limit || 200;
+        const limit = b.minutes_limit || 600;
         const percent = limit > 0 ? (used / limit) : 0;
 
         let riskLevel: "high" | "medium" | null = null;
@@ -345,7 +345,7 @@ export default function AdminDashboardClient({ allBusinesses, totalCallsProcesse
                             ) : (
                                 filteredBusinesses.map((user) => {
                                     const used = user.total_minutes_used || 0;
-                                    const limit = user.minutes_limit || 200;
+                                    const limit = user.minutes_limit || 600;
                                     const percent = Math.round((used / limit) * 100);
                                     const c = user.cost;
                                     const mc = user.monthCost;

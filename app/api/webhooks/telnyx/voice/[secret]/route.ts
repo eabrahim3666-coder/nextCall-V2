@@ -84,7 +84,7 @@ export async function POST(request: Request, ctx: RouteContext<'/api/webhooks/te
 
     // ============ USAGE LIMIT PROTECTION ============
     const minutesUsed = Number(business?.total_minutes_used || 0);
-    const minutesLimit = Number(business?.minutes_limit || 200);
+    const minutesLimit = Number(business?.minutes_limit || 600);
 
     if (minutesUsed >= minutesLimit) {
       console.warn(`🛑 Call rejected for ${business.business_name}: Minute limit reached (${minutesUsed}/${minutesLimit})`);

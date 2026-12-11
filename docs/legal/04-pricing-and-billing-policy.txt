@@ -25,12 +25,12 @@ Free Trial ($0 / 3 Days)
 Basic call summaries and lead capture.
 A card is required at checkout. The trial itself is $0.
 Standard Plan ($299 / Month)
-200 minutes included per month.
+600 minutes included per month.
 Need more? Buy additional minute packs anytime.
 Follow-up emails, Google Calendar sync, Appointment reminders.
 Custom greeting & tone, Emergency call routing, Email support.
 Premium Plan ($399 / Month)
-500 minutes included per month.
+1000 minutes included per month.
 Need more? Buy additional minute packs anytime.
 3 phone numbers, Priority call routing, Advanced analytics.
 Zapier / Webhooks integrations, Lead value tracking, Priority support chat.

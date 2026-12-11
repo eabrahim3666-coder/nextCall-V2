@@ -376,7 +376,7 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
 
     // Calculate minute usage for billing tab
     const minutesUsed = data.total_minutes_used || 0;
-    const minutesLimit = data.minutes_limit || 200;
+    const minutesLimit = data.minutes_limit || 600;
     const minutesPercent = Math.min(100, Math.round((minutesUsed / minutesLimit) * 100));
 
     return (
