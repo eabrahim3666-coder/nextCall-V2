@@ -151,7 +151,7 @@ const PLANS = [
   {
     name: "Standard",
     subtitle: "For small businesses getting started with AI",
-    price: "$299",
+    price: "$275",
     period: "/month",
     minutes: "600 minutes/month · need more? add any time",
     badge: "Best Value",
@@ -182,7 +182,7 @@ const PLANS = [
   {
     name: "Premium",
     subtitle: "For growing businesses\nthat want to win every call",
-    price: "$399",
+    price: "$375",
     period: "/month",
     minutes: "1000 minutes/month · need more? add any time",
     badge: "Most Popular",

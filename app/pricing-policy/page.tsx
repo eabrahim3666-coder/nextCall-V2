@@ -31,7 +31,7 @@ export default function PricingPolicyPage() {
                             </div>
 
                             <div className="border border-white/[0.06] rounded-2xl p-6 bg-white/[0.02]">
-                                <h3 className="text-base font-medium text-white mb-2">Standard Plan ($299 / Month)</h3>
+                                <h3 className="text-base font-medium text-white mb-2">Standard Plan ($275 / Month)</h3>
                                 <ul className="list-disc list-inside space-y-1 text-neutral-400">
                                     <li>600 minutes included per month.</li>
                                     <li>Need more? Buy additional minute packs anytime.</li>
@@ -41,7 +41,7 @@ export default function PricingPolicyPage() {
                             </div>
 
                             <div className="border border-indigo-500/20 rounded-2xl p-6 bg-indigo-500/[0.02]">
-                                <h3 className="text-base font-medium text-white mb-2">Premium Plan ($399 / Month)</h3>
+                                <h3 className="text-base font-medium text-white mb-2">Premium Plan ($375 / Month)</h3>
                                 <ul className="list-disc list-inside space-y-1 text-neutral-400">
                                     <li>1000 minutes included per month.</li>
                                     <li>Need more? Buy additional minute packs anytime.</li>

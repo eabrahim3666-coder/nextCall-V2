@@ -110,7 +110,7 @@ export default function DocsPage() {
 
                     <AccordionItem value="plan-standard" className="bg-black border border-white/5 rounded-xl px-5">
                         <AccordionTrigger className="text-sm font-medium text-white hover:text-[#ff4b00] py-4">
-                            <span className="flex items-center gap-3"><Badge tier="standard" /> Standard — $299 / month, 600 minutes
+                            <span className="flex items-center gap-3"><Badge tier="standard" /> Standard — $275 / month, 600 minutes
                             </span>
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-[#A7ADBB] space-y-3 pb-4">
@@ -133,7 +133,7 @@ export default function DocsPage() {
 
                     <AccordionItem value="plan-premium" className="bg-black border border-white/5 rounded-xl px-5">
                         <AccordionTrigger className="text-sm font-medium text-white hover:text-[#ff4b00] py-4">
-                            <span className="flex items-center gap-3"><Badge tier="premium" /> Premium — $399 / month, 1000 minutes
+                            <span className="flex items-center gap-3"><Badge tier="premium" /> Premium — $375 / month, 1000 minutes
                             </span>
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-[#A7ADBB] space-y-3 pb-4">

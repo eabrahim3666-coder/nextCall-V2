@@ -164,7 +164,7 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
 
                         <div className="mb-6">
                             <div className="flex items-baseline justify-center gap-1">
-                                <span className="text-4xl font-semibold text-white">$299</span>
+                                <span className="text-4xl font-semibold text-white">$275</span>
                                 <span className="text-sm text-[#A7ADBB]">/mo</span>
                             </div>
                             <p className="text-[10px] text-neutral-600 mt-1">600 minutes/month · add more anytime</p>
@@ -212,7 +212,7 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
 
                             <div className="mb-6">
                                 <div className="flex items-baseline justify-center gap-1">
-                                    <span className="text-4xl font-semibold text-white">$399</span>
+                                    <span className="text-4xl font-semibold text-white">$375</span>
                                     <span className="text-sm text-[#A7ADBB]">/mo</span>
                                 </div>
                                 <p className="text-[10px] text-neutral-600 mt-1">1000 minutes/month · add more anytime</p>

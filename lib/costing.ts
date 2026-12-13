@@ -36,9 +36,9 @@ export function costRates(): CostRates {
 export function planRevenue(plan: string | undefined | null): number {
   switch (plan || "trial") {
     case "premium":
-      return 399;
+      return 375;
     case "standard":
-      return 299;
+      return 275;
     default:
       return 0;
   }
