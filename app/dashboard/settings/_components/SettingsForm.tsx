@@ -111,7 +111,7 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
     const [error, setError] = useState(searchParams.get("meta_error") || "");
     const [portalLoading, setPortalLoading] = useState(false);
     const [minutesLoading, setMinutesLoading] = useState(false);
-    const [minutesToBuy, setMinutesToBuy] = useState(50);
+    const [minutesToBuy, setMinutesToBuy] = useState(200);
     const [disconnecting, setDisconnecting] = useState("");
     const [copiedReferral, setCopiedReferral] = useState(false);
     const [needsReferralCode] = useState(
@@ -380,6 +380,8 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
     const minutesPercent = Math.min(100, Math.round((minutesUsed / minutesLimit) * 100));
 
     return (
+    // Same batches and rate the checkout API enforces (lib/plans.ts).
+    const minuteOptions = minutePurchaseOptions(data.plan === "premium" ? "premium" : "standard");
         <div className="space-y-6">
             {metaErrorBanner}
             {metaSuccessBanner}
@@ -590,20 +592,17 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
                         <div className="mb-6 p-5 rounded-xl bg-black border border-[#ff4b00]/20">
                             <div className="flex items-center justify-between mb-3">
                                 <p className="text-sm font-semibold text-white">Buy Additional Minutes</p>
-                                <span className="text-[10px] text-[#ff4b00] bg-[#ff4b00]/10 px-2 py-0.5 rounded-full">{data.plan === "premium" ? "$0.30/min" : "$0.40/min"}</span>
+                                <span className="text-[10px] text-[#ff4b00] bg-[#ff4b00]/10 px-2 py-0.5 rounded-full">${MINUTE_PRICE_USD.toFixed(2)}/min</span>
                             </div>
-                            <p className="text-xs text-[#A7ADBB] mb-4">Add minutes to your plan — minimum 50, up to your plan limit. Active immediately.</p>
+                            <p className="text-xs text-[#A7ADBB] mb-4">Add minutes to your plan — minimum {minuteOptions[0] ?? 200}, up to your plan limit. Active immediately.</p>
                             <div className="flex items-center gap-3">
                                 <select
                                     value={minutesToBuy}
                                     onChange={(e) => setMinutesToBuy(Number(e.target.value))}
                                     className="bg-black border border-white/5 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500/50"
                                 >
-                                    {Array.from(
-                                        { length: (data.plan === "premium" ? 500 : 200) / 50 },
-                                        (_, i) => (i + 1) * 50
-                                    ).map(n => (
-                                        <option key={n} value={n} className="bg-[#0a0a0a]">{n} min — ${(data.plan === "premium" ? n * 0.3 : n * 0.4).toFixed(0)}</option>
+                                    {minuteOptions.map(n => (
+                                        <option key={n} value={n} className="bg-[#0a0a0a]">{n} min — ${(n * MINUTE_PRICE_USD).toFixed(2)}</option>
                                     ))}
                                 </select>
                                 <button
