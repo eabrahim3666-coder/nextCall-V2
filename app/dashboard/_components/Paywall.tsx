@@ -1,7 +1,10 @@
 "use client";
 
 import { useUser } from "@clerk/nextjs";
+import { Clock } from "lucide-react";
 import { useState, useEffect } from "react";
+
+import { getPlan } from "@/lib/plans";
 
 type PaddleInstance = {
     Initialize: (config: { token?: string }) => void;
@@ -20,6 +23,10 @@ const getPaddle = (): PaddleInstance | null => {
 };
 
 const PADDLE_TRANSACTION_STORAGE_KEY = "nextcall_pending_paddle_transaction_id";
+
+// Shared with the marketing pricing section (lib/plans.ts).
+const trialPlan = getPlan("trial");
+const PAID_PLANS = [getPlan("standard"), getPlan("premium")];
 
 export default function Paywall({ refCode, allowTrial = true }: { refCode?: string; allowTrial?: boolean }) {
     const { user } = useUser();
@@ -102,40 +109,38 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
 
                 <div className={`grid gap-6 ${allowTrial ? "md:grid-cols-3" : "md:grid-cols-2 max-w-3xl mx-auto"}`}>
                     {/* Free Trial */}
+                    {/* Free Trial */}
                     {allowTrial && (
                     <div className="relative p-8 rounded-2xl bg-black border border-white/5 text-center">
                         <div className="mb-5">
-                            <h3 className="text-lg font-semibold text-white">Free Trial</h3>
+                            <h3 className="text-lg font-semibold text-white">{trialPlan.name}</h3>
                             <p className="text-xs text-[#A7ADBB] mt-1">Test the waters</p>
                         </div>
 
                         <div className="mb-6">
                             <div className="flex items-baseline justify-center gap-1">
-                                <span className="text-4xl font-semibold text-white">$0</span>
-                                <span className="text-sm text-[#A7ADBB]">/3 days</span>
+                                <span className="text-4xl font-semibold text-white">{trialPlan.price}</span>
+                                <span className="text-sm text-[#A7ADBB]">{trialPlan.period}</span>
                             </div>
-                            <p className="text-[10px] text-neutral-600 mt-1">30 minutes included</p>
-                            <p className="text-[10px] text-neutral-600 mt-0.5">Card required at checkout · no automatic charge after trial</p>
+                            <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-300">
+                                    <Clock className="h-3 w-3" aria-hidden />
+                                    {trialPlan.minutes} minutes
+                                    <span className="font-medium text-white/40">/trial</span>
+                                </span>
+                            </div>
+                            <p className="text-[10px] text-neutral-600 mt-1.5">Card required at checkout · no automatic charge after trial</p>
                         </div>
 
                         <div className="space-y-2.5 mb-8 text-left inline-block">
-                            {[
-                                "AI answers calls 24/7",
-                                "1 phone number",
-                                "Basic call dashboard",
-                                "Appointment booking + Google Calendar sync",
-                                "30 minutes included",
-                            ].map((item, i) => (
+                            {trialPlan.features.map((item, i) => (
                                 <div key={i} className="flex items-start gap-2.5">
                                     <span className="text-emerald-400 text-xs mt-0.5 flex-shrink-0">+</span>
                                     <span className="text-xs text-neutral-300">{item}</span>
                                 </div>
                             ))}
 
-                            {[
-                                "No follow-up emails",
-                                "No Zapier integrations",
-                            ].map((item, i) => (
+                            {trialPlan.excludes.map((item, i) => (
                                 <div key={i} className="flex items-start gap-2.5 opacity-50">
                                     <span className="text-[#A7ADBB] text-xs mt-0.5 flex-shrink-0">−</span>
                                     <span className="text-xs text-[#A7ADBB] line-through">{item}</span>
@@ -149,103 +154,95 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
                                 disabled={loading !== null}
                                 className="w-full bg-black border border-white/5 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-white/[0.1] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                             >
-                                {loading === "trial" ? "Starting Trial..." : "Start 3-Day Trial"}
+                                {loading === "trial" ? "Starting Trial..." : trialPlan.ctaText}
                             </button>
                         </div>
                     </div>
                     )}
-
-                    {/* Standard Plan */}
-                    <div className="relative p-8 rounded-2xl bg-black border border-white/5 text-center">
-                        <div className="mb-5">
-                            <h3 className="text-lg font-semibold text-white">Standard</h3>
-                            <p className="text-xs text-[#A7ADBB] mt-1">For small businesses</p>
-                        </div>
-
-                        <div className="mb-6">
-                            <div className="flex items-baseline justify-center gap-1">
-                                <span className="text-4xl font-semibold text-white">$275</span>
-                                <span className="text-sm text-[#A7ADBB]">/mo</span>
-                            </div>
-                            <p className="text-[10px] text-neutral-600 mt-1">600 minutes/month · add more anytime</p>
-                        </div>
-
-                        <div className="space-y-2.5 mb-8 text-left inline-block">
-                            {[
-                                "Everything in Trial, plus:",
-                                "Follow-up emails",
-                                "Google Calendar sync",
-                                "Appointment reminders",
-                                "Custom greeting & tone",
-                                "Emergency call routing",
-                                "Email support",
-                            ].map((item, i) => (
-                                <div key={i} className="flex items-start gap-2.5">
-                                    <span className={`${i === 0 ? "text-[#ff4b00]" : "text-emerald-400"} text-xs mt-0.5 flex-shrink-0`}>+</span>
-                                    <span className={`text-xs ${i === 0 ? "text-[#ff4b00] font-medium" : "text-neutral-300"}`}>{item}</span>
-                                </div>
-                            ))}
-                        </div>
-
-                        <div>
-                            <button
-                                onClick={() => handleCheckout("standard")}
-                                disabled={loading !== null || !recurringConsent}
-                                className="w-full bg-black border border-white/5 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-white/[0.1] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-                            >
-                                {loading === "standard" ? "Redirecting..." : "Get Standard"}
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Premium Plan */}
-                    <div className="relative p-8 rounded-2xl bg-black border border-[#ff4b00]/30 overflow-hidden text-center">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-[#ff4b00]/10 rounded-full blur-[50px] pointer-events-none" />
+                    {/* Paid plans — price, minutes and features all come from
+                        lib/plans.ts so this screen can never disagree with the
+                        marketing pricing section. */}
+                    {PAID_PLANS.map((plan) => {
+                        const isPremium = plan.id === "premium";
+                        return (
+                    <div
+                        key={plan.id}
+                        className={`relative p-8 rounded-2xl bg-black border overflow-hidden text-center ${isPremium ? "border-[#ff4b00]/30" : "border-white/5"}`}
+                    >
+                        {isPremium && (
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-[#ff4b00]/10 rounded-full blur-[50px] pointer-events-none" />
+                        )}
                         <div className="relative z-10">
                             <div className="flex items-center justify-center gap-3 mb-5">
                                 <div>
-                                    <h3 className="text-lg font-semibold text-white">Premium</h3>
-                                    <p className="text-xs text-[#A7ADBB] mt-1">For growing teams</p>
+                                    <h3 className="text-lg font-semibold text-white">{plan.name}</h3>
+                                    <p className="text-xs text-[#A7ADBB] mt-1">
+                                        {isPremium ? "For growing teams" : "For small businesses"}
+                                    </p>
                                 </div>
-                                <span className="text-[10px] font-medium uppercase tracking-wider text-[#ff4b00] bg-[#ff4b00]/10 border border-[#ff4b00]/20 px-3 py-1 rounded-full">Popular</span>
+                                {isPremium && (
+                                    <span className="text-[10px] font-medium uppercase tracking-wider text-[#ff4b00] bg-[#ff4b00]/10 border border-[#ff4b00]/20 px-3 py-1 rounded-full">Popular</span>
+                                )}
                             </div>
 
                             <div className="mb-6">
                                 <div className="flex items-baseline justify-center gap-1">
-                                    <span className="text-4xl font-semibold text-white">$375</span>
+                                    <span className="text-4xl font-semibold text-white">{plan.price}</span>
                                     <span className="text-sm text-[#A7ADBB]">/mo</span>
                                 </div>
-                                <p className="text-[10px] text-neutral-600 mt-1">1000 minutes/month · add more anytime</p>
+                                {/* Minutes highlighted right next to the price. */}
+                                <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ff4b00]/30 bg-[#ff4b00]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#ff4b00]">
+                                        <Clock className="h-3 w-3" aria-hidden />
+                                        {plan.minutes} minutes
+                                        <span className="font-medium text-white/50">/month</span>
+                                    </span>
+                                    <span className="text-[10px] text-neutral-600">add more anytime</span>
+                                </div>
                             </div>
 
                             <div className="space-y-2.5 mb-8 text-left inline-block">
-                                {[
-                                    "Everything in Standard, plus:",
-                                    "3 phone numbers",
-                                    "Priority call routing",
-                                    "Advanced analytics",
-                                    "Zapier / Webhooks",
-                                    "Lead value tracking",
-                                    "Priority support chat",
-                                ].map((item, i) => (
-                                    <div key={i} className="flex items-start gap-2.5">
-                                        <span className={`${i === 0 ? "text-[#ff4b00]" : "text-emerald-400"} text-xs mt-0.5 flex-shrink-0`}>+</span>
-                                        <span className={`text-xs ${i === 0 ? "text-[#ff4b00] font-medium" : "text-neutral-300"}`}>{item}</span>
+                                {plan.label && (
+                                    <div className="flex items-start gap-2.5 pb-0.5">
+                                        <span className="text-[#ff4b00] text-xs mt-0.5 flex-shrink-0">+</span>
+                                        <span className="text-xs text-[#ff4b00] font-medium">{plan.label}</span>
                                     </div>
-                                ))}
+                                )}
+                                {plan.features.map((item, i) => {
+                                    const [feature, comingSoon] = item.split("⚠Coming soon");
+                                    return (
+                                    <div key={i} className="flex items-start gap-2.5">
+                                        <span className="text-emerald-400 text-xs mt-0.5 flex-shrink-0">+</span>
+                                        <span className="text-xs text-neutral-300">
+                                            {feature}
+                                            {comingSoon !== undefined && (
+                                                <span className="ml-2 inline-flex items-center rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-amber-300">
+                                                    Coming soon
+                                                </span>
+                                            )}
+                                        </span>
+                                    </div>
+                                    );
+                                })}
                             </div>
 
                             <div>
                                 <button
-                                    onClick={() => handleCheckout("premium")}
+                                    onClick={() => handleCheckout(plan.id)}
                                     disabled={loading !== null || !recurringConsent}
-                                    className="w-full bg-white text-black text-sm font-medium px-6 py-3 rounded-full hover:bg-neutral-200 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className={`w-full text-sm font-medium px-6 py-3 rounded-full transition-colors disabled:opacity-30 disabled:cursor-not-allowed ${
+                                        isPremium
+                                            ? "bg-white text-black hover:bg-neutral-200"
+                                            : "bg-black border border-white/5 text-white hover:bg-white/[0.1]"
+                                    }`}
                                 >
-                                    {loading === "premium" ? "Redirecting..." : "Get Premium →"}
+                                    {loading === plan.id ? "Redirecting..." : plan.ctaText}
                                 </button>
                             </div>
                         </div>
                     </div>
+                        );
+                    })}
                 </div>
 
                 <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
@@ -263,7 +260,7 @@ export default function Paywall({ refCode, allowTrial = true }: { refCode?: stri
                             </strong>{" "}
                             Standard and Premium renew automatically at the price shown plus
                             applicable tax until I cancel. I authorize Paddle to charge my payment
-                            method for each renewal. I can cancel anytime in Settings → Billing.
+                            method for each renewal. I can cancel anytime in Settings â†’ Billing.
                         </span>
                     </label>
                     <p className="mt-3 pl-7 text-[11px] leading-relaxed text-neutral-500">

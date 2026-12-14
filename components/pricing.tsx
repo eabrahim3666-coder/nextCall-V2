@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Check, Clock } from "lucide-react";
 
 import { PerspectiveCard } from "@/components/PerspectiveCard";
+import { PLANS as SHARED_PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 const PRICING_INTRO_CSS = `
@@ -63,12 +64,12 @@ const PRICING_INTRO_CSS = `
   .pricing-play .pricing-grid {
     animation: pricing-grid 2.0s cubic-bezier(0.22, 1, 0.36, 1) 500ms backwards;
   }
-  /* Stage 1 — the box/shell itself loads first (clean, quick settle). */
+  /* Stage 1 â€” the box/shell itself loads first (clean, quick settle). */
   .pricing-play .pricing-box {
     animation: pricing-card 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--fd) backwards;
     will-change: transform, opacity, filter;
   }
-  /* Stage 2 — content rises into the landed box, block by block. */
+  /* Stage 2 â€” content rises into the landed box, block by block. */
   .pricing-play .pricing-box-item {
     animation: pricing-item 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--id) backwards;
     will-change: transform, opacity;
@@ -123,92 +124,26 @@ const PRICING_INTRO_CSS = `
 }
 `;
 
-const PLANS = [
-  {
-    name: "Free Trial",
-    subtitle: "Try your AI receptionist for 3 days.",
-    price: "$0",
-    period: "/3 days",
-    minutes: "30 minutes included · card required at checkout",
-    badge: "Free",
-    free: true,
-    highlight: false,
-    label: null,
-    ctaText: "Start 3-Day Trial",
-    features: [
-      "AI answers calls 24/7",
-      "1 phone number",
-      "Appointment booking + Google Calendar sync",
-      "Basic call dashboard",
-      "30 minutes included",
-    ],
-    ga: "135deg",
-    fx: -150,
-    fy: -60,
-    fr: -6,
-    fs: 0.84,
-  },
-  {
-    name: "Standard",
-    subtitle: "For small businesses getting started with AI",
-    price: "$275",
-    period: "/month",
-    minutes: "600 minutes/month · need more? add any time",
-    badge: "Best Value",
-    free: false,
-    highlight: true,
-    label: null,
-    ctaText: "Get Standard",
-    features: [
-      "AI answers calls 24/7",
-      "AI text-back — customers can text your number",
-      "Follow-up emails after every call",
-      "Appointment booking + email reminders",
-      "1 phone number",
-      "Call dashboard, transcripts & recordings",
-      "Knowledge base training",
-      "Custom greeting & tone",
-      "Instant price quotes from your price list",
-      "Emergency call routing",
-      "Daily & weekly summary emails",
-      "Email support",
-    ],
-    ga: "205deg",
-    fx: 0,
-    fy: -80,
-    fr: 3,
-    fs: 0.85,
-  },
-  {
-    name: "Premium",
-    subtitle: "For growing businesses\nthat want to win every call",
-    price: "$375",
-    period: "/month",
-    minutes: "1000 minutes/month · need more? add any time",
-    badge: "Most Popular",
-    free: false,
-    highlight: false,
-    label: "Includes everything in Standard, plus:",
-    ctaText: "Get Premium",
-    features: [
-      "1000 minutes — 1.7× more call handling",
-      "3 phone numbers (+ buy more anytime)",
-      "Hot-lead instant alerts",
-      "Missed-call auto-SMS",
-      "Advanced analytics: lead value & revenue tracking",
-      "Conversion funnel, peak-hours heatmap & AI performance score",
-      "Marketing channel / call source breakdown",
-      "Facebook & Instagram DMs⚠Coming soon",
-      "Outbound webhook (Zapier / n8n / Make)",
-      "Priority support chat",
-    ],
-    ga: "315deg",
-    fx: 150,
-    fy: -60,
-    fr: 6,
-    fs: 0.82,
-  },
-];
+type PricingCard = (typeof SHARED_PLANS)[number] & {
+  ga: string;
+  fx: number;
+  fy: number;
+  fr: number;
+  fs: number;
+};
+
+// Entrance-choreography offsets only; every price/minute/feature value comes
+// from the shared plan list in lib/plans.ts.
+const ENTRANCE: Record<string, Pick<PricingCard, "ga" | "fx" | "fy" | "fr" | "fs">> = {
+  trial: { ga: "135deg", fx: -150, fy: -60, fr: -6, fs: 0.84 },
+  standard: { ga: "205deg", fx: 0, fy: -80, fr: 3, fs: 0.85 },
+  premium: { ga: "315deg", fx: 150, fy: -60, fr: 6, fs: 0.82 },
+};
+
+const PLANS: PricingCard[] = SHARED_PLANS.map((plan) => ({
+  ...plan,
+  ...ENTRANCE[plan.id],
+}));
 
 const TITLE_WORDS = ["Simple,", "transparent", "pricing"] as const;
 const CARD_BASE = 700;
@@ -253,13 +188,13 @@ function Pricing({ refCode = "" }: { refCode?: string }) {
             "<style>.pricing-section:not(.pricing-play) :is(.pricing-box,.pricing-box-item,.pricing-feature,.pricing-kicker,.pricing-sub,.pricing-word){opacity:1!important;transform:none!important}</style>",
         }}
       />
-      {/* Ambient background — STATIC */}
+      {/* Ambient background â€” STATIC */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(12,12,14,0.45)_0%,transparent_60%)] opacity-30" />
         <div className="absolute inset-0 bg-[linear-gradient(315deg,rgba(12,12,14,0.4)_0%,transparent_60%)] opacity-30" />
       </div>
 
-      {/* Grid lines backdrop — STATIC */}
+      {/* Grid lines backdrop â€” STATIC */}
       <div
         className="absolute inset-0 opacity-[0.07] pointer-events-none"
         style={{
@@ -294,7 +229,7 @@ function Pricing({ refCode = "" }: { refCode?: string }) {
           </h2>
           <p className="pricing-sub mt-5 text-base sm:text-lg text-zinc-400">
             No hidden fees. No contracts. Cancel anytime. Start with a 3-day
-            trial — card required at checkout.
+            trial â€” card required at checkout.
           </p>
         </div>
 
@@ -373,7 +308,34 @@ function Pricing({ refCode = "" }: { refCode?: string }) {
                     </span>
                     <span className="text-sm text-zinc-400">{plan.period}</span>
                   </div>
-                  <p className="mt-0.5 text-xs text-zinc-500">{plan.minutes}</p>
+                  {/* Minutes are the headline value of the price, so they sit
+                      right under it as a highlighted pill rather than a caption. */}
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold",
+                        plan.free
+                          ? "border border-white/10 bg-white/5 text-zinc-300"
+                          : "border border-[#ff4b00]/30 bg-[#ff4b00]/10 text-[#ff4b00]"
+                      )}
+                    >
+                      <Clock className="h-3.5 w-3.5" aria-hidden />
+                      {plan.minutes} minutes
+                      <span className="font-medium text-white/50">
+                        /{plan.free ? "trial" : "month"}
+                      </span>
+                    </span>
+                    {!plan.free && (
+                      <span className="text-[11px] text-zinc-500">
+                        need more? add any time
+                      </span>
+                    )}
+                  </div>
+                  {plan.free && (
+                    <p className="mt-1.5 text-[11px] text-zinc-500">
+                      card required at checkout
+                    </p>
+                  )}
                 </div>
 
                 {/* Divider */}
@@ -400,7 +362,10 @@ function Pricing({ refCode = "" }: { refCode?: string }) {
                       </span>
                     </li>
                   )}
-                  {plan.features.map((item, i) => (
+                  {plan.features.map((item, i) => {
+                    const [feature, comingSoon] = item.split("⚠Coming soon");
+                    const pending = comingSoon !== undefined;
+                    return (
                     <li
                       key={i}
                       className="pricing-feature flex items-start gap-3"
@@ -413,33 +378,28 @@ function Pricing({ refCode = "" }: { refCode?: string }) {
                       <span
                         className={cn(
                           "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
-                          item.includes("⚠Coming soon")
+                          pending
                             ? "bg-amber-400/15 text-amber-400"
-                            : plan.free
-                              ? "bg-[#ff4b00]/15 text-[#ff4b00]"
-                              : "bg-[#ff4b00]/15 text-[#ff4b00]"
+                            : "bg-[#ff4b00]/15 text-[#ff4b00]"
                         )}
                       >
-                        {item.includes("⚠Coming soon") ? (
+                        {pending ? (
                           <Clock className="w-3 h-3" />
                         ) : (
                           <Check className="w-3 h-3" />
                         )}
                       </span>
-                      {item.includes("⚠Coming soon") ? (
-                        <span className="text-sm text-zinc-300 leading-relaxed">
-                          {item.split("⚠Coming soon")[0]}
+                      <span className="text-sm text-zinc-300 leading-relaxed">
+                        {feature}
+                        {pending && (
                           <span className="ml-2 inline-flex items-center rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-300">
                             Coming soon
                           </span>
-                        </span>
-                      ) : (
-                        <span className="text-sm text-zinc-300 leading-relaxed">
-                          {item}
-                        </span>
-                      )}
+                        )}
+                      </span>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ul>
 
                 {/* CTA */}
