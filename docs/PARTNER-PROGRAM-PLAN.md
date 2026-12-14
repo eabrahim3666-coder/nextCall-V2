@@ -213,12 +213,12 @@ No transactions: use deterministic IDs, duplicate-insert catch, atomic claims, a
 
 ## 10. Economics
 
-Assumptions: Paddle ~5% + $0.50; COGS standard ~$28, premium ~$67; fees approximate.
+Assumptions: Paddle ~5% + $0.50; COGS assumes the full included minutes are used (600 min ≈ $39.24, 1,000 min ≈ $65.40 at $0.0654/min); fees approximate.
 
 | Plan | Price | COGS | Paddle | 20% | Left | 25% | Left | 30% | Left |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Standard | $299 | $28 | $15.45 | $59.80 | $195.75 (65%) | $74.75 | $180.80 (60%) | $89.70 | $165.85 (55%) |
-| Premium | $399 | $67 | $20.45 | $79.80 | $231.75 (58%) | $99.75 | $211.80 (53%) | $119.70 | $191.85 (48%) |
+| Standard | $275 | $39.24 | $14.25 | $55.00 | $166.51 (61%) | $68.75 | $152.76 (56%) | $82.50 | $139.01 (51%) |
+| Premium | $375 | $65.40 | $19.25 | $75.00 | $215.35 (57%) | $93.75 | $196.60 (52%) | $112.50 | $177.85 (47%) |
 
 - 20% base is safe; 25% tier healthy; 30% only high-volume/reseller.
 - 30–35% across all partners is too thin after support/marketing.

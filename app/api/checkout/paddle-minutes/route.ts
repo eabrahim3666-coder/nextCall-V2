@@ -1,12 +1,18 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { businessesCollection } from '@/lib/astra';
+import { MINUTE_BATCH_SIZE, MINUTE_MIN_PURCHASE, getPlan } from '@/lib/plans';
 
-const BATCH_SIZE = 50;
+const BATCH_SIZE = MINUTE_BATCH_SIZE;
+const MIN_PURCHASE = MINUTE_MIN_PURCHASE;
 
 function getLimits(planType: string) {
-    if (planType === 'premium') return { maxBatch: 500, priceEnv: 'NEXT_PUBLIC_PADDLE_PREMIUM_MINUTES_PRICE_ID' };
-    return { maxBatch: 200, priceEnv: 'NEXT_PUBLIC_PADDLE_STANDARD_MINUTES_PRICE_ID' };
+    // Cap a single top-up at the plan's monthly allowance (600 / 1000 minutes).
+    const maxBatch = getPlan(planType === 'premium' ? 'premium' : 'standard').minutes;
+    const priceEnv = planType === 'premium'
+        ? 'NEXT_PUBLIC_PADDLE_PREMIUM_MINUTES_PRICE_ID'
+        : 'NEXT_PUBLIC_PADDLE_STANDARD_MINUTES_PRICE_ID';
+    return { maxBatch, priceEnv };
 }
 
 export async function POST(request: Request) {
@@ -35,9 +41,9 @@ export async function POST(request: Request) {
 
         const body = await request.json();
         const requestedMinutes = parseInt(body.minutes, 10);
-        if (!Number.isFinite(requestedMinutes) || requestedMinutes < BATCH_SIZE || requestedMinutes > maxBatch) {
+        if (!Number.isFinite(requestedMinutes) || requestedMinutes < MIN_PURCHASE || requestedMinutes > maxBatch) {
             return NextResponse.json(
-                { error: `Purchase between ${BATCH_SIZE} and ${maxBatch} minutes.` },
+                { error: `Purchase between ${MIN_PURCHASE} and ${maxBatch} minutes.` },
                 { status: 400 }
             );
         }

@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 
+import { MINUTE_PRICE_USD, minutePurchaseOptions } from "@/lib/plans";
+
 export default function MinutesCounter({
     used,
     limit,
@@ -14,7 +16,9 @@ export default function MinutesCounter({
     paddleCustomerId: string | null;
 }) {
     const [open, setOpen] = useState(false);
-    const [minutes, setMinutes] = useState(50);
+    // Top-ups start at the cheapest allowed batch, e.g. 200 minutes.
+    const purchaseOptions = minutePurchaseOptions(planType === "premium" ? "premium" : "standard");
+    const [minutes, setMinutes] = useState(purchaseOptions[0] ?? 200);
     const [loading, setLoading] = useState(false);
     const percent = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
     const low = percent > 80;
@@ -84,12 +88,9 @@ export default function MinutesCounter({
                                     onChange={(e) => setMinutes(Number(e.target.value))}
                                     className="flex-1 bg-black border border-white/5 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none"
                                 >
-                                    {Array.from(
-                                        { length: (planType === "premium" ? 500 : 200) / 50 },
-                                        (_, i) => (i + 1) * 50
-                                    ).map(n => (
+                                    {purchaseOptions.map(n => (
                                         <option key={n} value={n} className="bg-[#0a0a0a]">
-                                            {n} min — ${(planType === "premium" ? n * 0.3 : n * 0.4).toFixed(0)}
+                                            {n} min — ${(n * MINUTE_PRICE_USD).toFixed(2)}
                                         </option>
                                     ))}
                                 </select>

@@ -53,7 +53,7 @@ export const PLANS: Plan[] = [
     features: [
       "AI answers calls 24/7",
       "1 phone number",
-      "Appointment booking + Google Calendar sync",
+      "Appointment booking",
       "Basic call dashboard",
     ],
   },
@@ -75,7 +75,7 @@ export const PLANS: Plan[] = [
       "AI answers calls 24/7",
       "AI text-back — customers can text your number",
       "Follow-up emails after every call",
-      "Appointment booking + email reminders",
+      "Calendar sync + appointment reminders",
       "1 phone number",
       "Call dashboard, transcripts & recordings",
       "Knowledge base training",
@@ -101,7 +101,6 @@ export const PLANS: Plan[] = [
     ctaText: "Get Premium",
     excludes: [],
     features: [
-      "500 extra minutes — 1.7× more call handling",
       "3 phone numbers (+ buy more anytime)",
       "Hot-lead instant alerts",
       "Missed-call auto-SMS",
@@ -119,4 +118,24 @@ export function getPlan(id: PlanId): Plan {
   const plan = PLANS.find((p) => p.id === id);
   if (!plan) throw new Error(`Unknown plan: ${id}`);
   return plan;
+}
+
+/**
+ * Minute top-ups are sold in fixed batches. The amount charged per batch is
+ * the Paddle price behind NEXT_PUBLIC_PADDLE_*_MINUTES_PRICE_ID, so the
+ * displayed rate below only has to be kept in sync with Paddle manually.
+ */
+export const MINUTE_BATCH_SIZE = 50;
+/** Minimum purchase, in minutes. Keep an even multiple of MINUTE_BATCH_SIZE. */
+export const MINUTE_MIN_PURCHASE = 200;
+/** Display price per purchased minute (USD), the same on every plan. */
+export const MINUTE_PRICE_USD = 0.07;
+
+/** Batch counts a paid plan may buy (1 batch … its monthly allowance). */
+export function minutePurchaseOptions(planId: PlanId): number[] {
+  const maxBatches = Math.floor(getPlan(planId).minutes / MINUTE_BATCH_SIZE);
+  const minBatches = MINUTE_MIN_PURCHASE / MINUTE_BATCH_SIZE;
+  return Array.from({ length: Math.max(0, maxBatches - minBatches + 1) }, (_, i) =>
+    (minBatches + i) * MINUTE_BATCH_SIZE
+  );
 }
