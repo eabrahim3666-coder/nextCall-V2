@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CreditCard, ExternalLink } from "lucide-react";
 import SmsComplianceTab from "./SmsComplianceTab";
-import BillingModeCard from "./BillingModeCard";
 import { minutePackPrice, minutePurchaseOptions } from "@/lib/plans";
 
 // US IANA timezones (the product's primary market) — used for calendar
@@ -571,10 +570,6 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
                                 </button>
                             )}
                         </div>
-
-                        {data.paddle_customer_id && !isTrial && (
-                            <BillingModeCard />
-                        )}
 
                         {/* Minute Usage */}
                         <div className="mb-6">
