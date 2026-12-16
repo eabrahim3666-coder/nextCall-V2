@@ -1,18 +1,18 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { businessesCollection } from '@/lib/astra';
-import { MINUTE_BATCH_SIZE, MINUTE_MIN_PURCHASE, getPlan } from '@/lib/plans';
-
-const BATCH_SIZE = MINUTE_BATCH_SIZE;
-const MIN_PURCHASE = MINUTE_MIN_PURCHASE;
+import { minutePurchaseOptions } from '@/lib/plans';
 
 function getLimits(planType: string) {
-    // Cap a single top-up at the plan's monthly allowance (600 / 1000 minutes).
-    const maxBatch = getPlan(planType === 'premium' ? 'premium' : 'standard').minutes;
+    // Only the fixed pack sizes are sold (200 and 500 minutes today). Each size
+    // is a single Paddle unit, so `quantity` is always 1 and the minutes added
+    // are read back from the transaction's custom data.
+    const planId = planType === 'premium' ? 'premium' : 'standard';
+    const options = minutePurchaseOptions(planId);
     const priceEnv = planType === 'premium'
         ? 'NEXT_PUBLIC_PADDLE_PREMIUM_MINUTES_PRICE_ID'
         : 'NEXT_PUBLIC_PADDLE_STANDARD_MINUTES_PRICE_ID';
-    return { maxBatch, priceEnv };
+    return { options, priceEnv };
 }
 
 export async function POST(request: Request) {
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
         if (planType === 'trial') {
             return NextResponse.json({ error: "Upgrade to a paid plan to buy minutes." }, { status: 403 });
         }
-        const { maxBatch, priceEnv } = getLimits(planType);
+        const { options, priceEnv } = getLimits(planType);
 
         const priceId = process.env[priceEnv];
         if (!priceId) {
@@ -41,14 +41,12 @@ export async function POST(request: Request) {
 
         const body = await request.json();
         const requestedMinutes = parseInt(body.minutes, 10);
-        if (!Number.isFinite(requestedMinutes) || requestedMinutes < MIN_PURCHASE || requestedMinutes > maxBatch) {
+        if (!options.includes(requestedMinutes)) {
             return NextResponse.json(
-                { error: `Purchase between ${MIN_PURCHASE} and ${maxBatch} minutes.` },
+                { error: `Choose one of the available packs: ${options.join(', ')} minutes.` },
                 { status: 400 }
             );
         }
-
-        const quantity = Math.floor(requestedMinutes / BATCH_SIZE);
 
         const paddleApiBase = process.env.PADDLE_API_KEY?.startsWith('pdl_sdbx_')
             ? 'https://sandbox-api.paddle.com'
@@ -61,11 +59,11 @@ export async function POST(request: Request) {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                items: [{ price_id: priceId, quantity }],
+                items: [{ price_id: priceId, quantity: 1 }],
                 custom_data: {
                     clerk_user_id: userId,
                     purpose: 'additional_minutes',
-                    minutes_added: quantity * BATCH_SIZE,
+                    minutes_added: requestedMinutes,
                 }
             })
         });

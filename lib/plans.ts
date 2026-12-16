@@ -121,21 +121,35 @@ export function getPlan(id: PlanId): Plan {
 }
 
 /**
- * Minute top-ups are sold in fixed batches. The amount charged per batch is
- * the Paddle price behind NEXT_PUBLIC_PADDLE_*_MINUTES_PRICE_ID, so the
- * displayed rate below only has to be kept in sync with Paddle manually.
+ * Minute top-ups are sold in fixed batches. The amount charged is the Paddle
+ * price behind NEXT_PUBLIC_PADDLE_*_MINUTES_PRICE_ID, so the rates below only
+ * have to be kept in sync with Paddle manually.
  */
 export const MINUTE_BATCH_SIZE = 50;
 /** Minimum purchase, in minutes. Keep an even multiple of MINUTE_BATCH_SIZE. */
 export const MINUTE_MIN_PURCHASE = 200;
-/** Display price per purchased minute (USD), the same on every plan. */
-export const MINUTE_PRICE_USD = 0.07;
 
-/** Batch counts a paid plan may buy (1 batch … its monthly allowance). */
+/**
+ * The only top-up sizes we sell. Every minute above the plan allowance is
+ * delivered at voice COGS (~$0.0654/min, and $0.0704/min once background
+ * speech cancellation is on), so these prices keep ~10% margin even with
+ * noise cancellation enabled. Changing a price here must be mirrored in the
+ * Paddle price IDs and in docs/legal/04-pricing-and-billing-policy.txt.
+ */
+export const MINUTE_PACKS: ReadonlyArray<{ minutes: number; priceUsd: number }> = [
+  { minutes: 200, priceUsd: 16 },
+  { minutes: 500, priceUsd: 40 },
+];
+
+/** Display price for a top-up size (USD). Throws if the size is unsold. */
+export function minutePackPrice(minutes: number): number {
+  const pack = MINUTE_PACKS.find((p) => p.minutes === minutes);
+  if (!pack) throw new Error(`Unknown minute pack: ${minutes}`);
+  return pack.priceUsd;
+}
+
+/** Top-up sizes a paid plan may buy (never more than its monthly allowance). */
 export function minutePurchaseOptions(planId: PlanId): number[] {
-  const maxBatches = Math.floor(getPlan(planId).minutes / MINUTE_BATCH_SIZE);
-  const minBatches = MINUTE_MIN_PURCHASE / MINUTE_BATCH_SIZE;
-  return Array.from({ length: Math.max(0, maxBatches - minBatches + 1) }, (_, i) =>
-    (minBatches + i) * MINUTE_BATCH_SIZE
-  );
+  const allowance = getPlan(planId).minutes;
+  return MINUTE_PACKS.map((p) => p.minutes).filter((n) => n <= allowance);
 }

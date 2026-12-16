@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CreditCard, ExternalLink } from "lucide-react";
 import SmsComplianceTab from "./SmsComplianceTab";
+import BillingModeCard from "./BillingModeCard";
+import { minutePackPrice, minutePurchaseOptions } from "@/lib/plans";
 
 // US IANA timezones (the product's primary market) — used for calendar
 // events and appointment reminder formatting.
@@ -378,10 +380,10 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
     const minutesUsed = data.total_minutes_used || 0;
     const minutesLimit = data.minutes_limit || 600;
     const minutesPercent = Math.min(100, Math.round((minutesUsed / minutesLimit) * 100));
-
-    return (
     // Same batches and rate the checkout API enforces (lib/plans.ts).
     const minuteOptions = minutePurchaseOptions(data.plan === "premium" ? "premium" : "standard");
+
+    return (
         <div className="space-y-6">
             {metaErrorBanner}
             {metaSuccessBanner}
@@ -570,6 +572,10 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
                             )}
                         </div>
 
+                        {data.paddle_customer_id && !isTrial && (
+                            <BillingModeCard />
+                        )}
+
                         {/* Minute Usage */}
                         <div className="mb-6">
                             <div className="flex justify-between items-end mb-2">
@@ -592,9 +598,9 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
                         <div className="mb-6 p-5 rounded-xl bg-black border border-[#ff4b00]/20">
                             <div className="flex items-center justify-between mb-3">
                                 <p className="text-sm font-semibold text-white">Buy Additional Minutes</p>
-                                <span className="text-[10px] text-[#ff4b00] bg-[#ff4b00]/10 px-2 py-0.5 rounded-full">${MINUTE_PRICE_USD.toFixed(2)}/min</span>
+                                <span className="text-[10px] text-[#ff4b00] bg-[#ff4b00]/10 px-2 py-0.5 rounded-full">Packs of {minuteOptions.join(' / ')} min</span>
                             </div>
-                            <p className="text-xs text-[#A7ADBB] mb-4">Add minutes to your plan — minimum {minuteOptions[0] ?? 200}, up to your plan limit. Active immediately.</p>
+                            <p className="text-xs text-[#A7ADBB] mb-4">Add minutes to your plan — pick a {minuteOptions.join('-')} minute pack. Active immediately.</p>
                             <div className="flex items-center gap-3">
                                 <select
                                     value={minutesToBuy}
@@ -602,7 +608,7 @@ export default function SettingsForm({ initialData }: { initialData: BusinessDat
                                     className="bg-black border border-white/5 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500/50"
                                 >
                                     {minuteOptions.map(n => (
-                                        <option key={n} value={n} className="bg-[#0a0a0a]">{n} min — ${(n * MINUTE_PRICE_USD).toFixed(2)}</option>
+                                        <option key={n} value={n} className="bg-[#0a0a0a]">{n} min — ${minutePackPrice(n).toFixed(2)}</option>
                                     ))}
                                 </select>
                                 <button

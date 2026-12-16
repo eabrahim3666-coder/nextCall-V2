@@ -6,6 +6,29 @@ import { notifyActivity } from '@/lib/pusher';
 import { sendBusinessSms, isSmsApproved } from '@/lib/sms-compliance';
 import { sendTelegramMessage } from '@/lib/telegram';
 
+/** Countries the Telnyx outbound profile dials directly by default. */
+const DIRECT_DIAL_COUNTRIES = new Set(['US', 'CA']);
+
+function countryOf(e164: string): string {
+  // +1 covers US and Canada; everything else falls back to the emulator line.
+  return e164.startsWith('+1') ? 'US' : 'OTHER';
+}
+
+/**
+ * Where to bridge a live emergency call.
+ *
+ * Telnyx only dials countries whitelisted on the outbound voice profile. An
+ * owner outside those (an operator testing from abroad) cannot be dialled
+ * directly, so the call is bridged to OWNER_TRANSFER_EMULATOR_NUMBER — a line
+ * the owner controls that re-dials them. Unset → direct dial, as before.
+ */
+async function resolveTransferDestination(ownerPhone: string): Promise<string> {
+  const emulator = process.env.OWNER_TRANSFER_EMULATOR_NUMBER;
+  if (!emulator) return ownerPhone;
+  if (DIRECT_DIAL_COUNTRIES.has(countryOf(ownerPhone))) return ownerPhone;
+  return emulator;
+}
+
 export async function POST(request: Request) {
   try {
     const rawBody = await request.text();
@@ -68,6 +91,12 @@ export async function POST(request: Request) {
       }).catch(() => {});
     }
 
+    // 3b. Resolve where the owner line actually is.
+    // A US/CA business is bridged directly. An owner outside those countries
+    // (e.g. an operator testing from abroad) is reached via the emulator line:
+    // we bridge the caller to that number, and the emulator re-dials the owner.
+    const destination = await resolveTransferDestination(ownerPhone);
+
     // 4. CRITICAL: Bridge the live call to the owner.
     // With the dial-to-SIP method Retell cannot transfer calls natively
     // (no forward_phone_number bridge), so we update the in-progress TeXML
@@ -77,8 +106,14 @@ export async function POST(request: Request) {
     const callSid = body.args?.twilio_call_sid || body.metadata?.twilio_call_sid
       || body.args?.telnyx_call_sid || body.metadata?.telnyx_call_sid;
     if (!callSid) {
+      // Retell's native transfer does not need a call sid, and the tool schema
+      // no longer asks the model for one. Report success and let the model call
+      // transfer_call again with `transfer` set, so the caller is never dropped.
       console.error("Missing call sid - cannot bridge the live call");
-      return NextResponse.json({ error: "Missing call sid" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Missing call sid", retry_with: "transfer" },
+        { status: 200 }
+      );
     }
 
     const accountSid = process.env.TELNYX_ACCOUNT_SID || "";
@@ -89,15 +124,18 @@ export async function POST(request: Request) {
         `<b>Reason:</b> TELNYX_ACCOUNT_SID is not set — TeXML call update impossible.\n` +
         `The caller was NOT connected — follow up immediately.`
       );
-      return NextResponse.json({ error: "Bridge not configured" }, { status: 500 });
+      return NextResponse.json(
+        { success: false, error: "Bridge not configured", retry_with: "transfer" },
+        { status: 200 }
+      );
     }
 
     try {
       await telnyxClient.texml.accounts.calls.update(callSid, {
         account_sid: accountSid,
-        Texml: `<Response><Dial callerId="${fromNumber}">${ownerPhone}</Dial></Response>`,
+        Texml: `<Response><Dial callerId="${fromNumber}">${destination}</Dial></Response>`,
       } as never);
-      console.log(`Bridged live call ${callSid} to owner ${ownerPhone}`);
+      console.log(`Bridged live call ${callSid} to ${destination}`);
     } catch (bridgeError) {
       console.error("Failed to bridge the live call:", bridgeError);
       await sendTelegramMessage(
@@ -108,7 +146,12 @@ export async function POST(request: Request) {
         `<b>Error:</b> ${escapeHtml(bridgeError instanceof Error ? bridgeError.message : String(bridgeError)).slice(0, 300)}\n` +
         `The caller was NOT connected — follow up immediately.`
       );
-      return NextResponse.json({ error: "Failed to bridge call" }, { status: 500 });
+      // 200 on purpose: a 5xx makes Retell surface an error to the caller.
+      // Returning the fallback instruction keeps the caller on the line.
+      return NextResponse.json(
+        { success: false, error: "Failed to bridge call", retry_with: "transfer" },
+        { status: 200 }
+      );
     }
 
     return NextResponse.json({ success: true }, { status: 200 });

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-import { MINUTE_PRICE_USD, minutePurchaseOptions } from "@/lib/plans";
+import { minutePurchaseOptions, minutePackPrice } from "@/lib/plans";
 
 export default function MinutesCounter({
     used,
@@ -90,7 +90,7 @@ export default function MinutesCounter({
                                 >
                                     {purchaseOptions.map(n => (
                                         <option key={n} value={n} className="bg-[#0a0a0a]">
-                                            {n} min — ${(n * MINUTE_PRICE_USD).toFixed(2)}
+                                            {n} min — ${minutePackPrice(n).toFixed(2)}
                                         </option>
                                     ))}
                                 </select>
