@@ -38,16 +38,17 @@ export async function POST(request: Request) {
     const body = JSON.parse(rawBody);
     console.log("Received transfer_call function request:", JSON.stringify(body, null, 2));
 
-    // 1. Get the target number dynamically from the AI's function arguments
-    // (The AI passes {{owner_phone}} into this argument)
-    const ownerPhone = body.metadata?.owner_phone;
+    // 1. Get the target number from the function arguments, falling back to the
+    // business's stored owner_phone. A missing target_number must never 5xx:
+    // Retell would tell the caller the transfer failed.
+    const ownerPhone = body.args?.target_number || body.metadata?.owner_phone;
     const emergencyType = body.args?.emergency_type || 'an urgent issue';
     const customerName = body.args?.customer_name || 'A caller';
 
     // Use the business's Telnyx number (from metadata) as the caller ID for the SMS
     const fromNumber = body.metadata?.call_source || process.env.TELNYX_PHONE_NUMBER;
 
-    if (!ownerPhone || body.args?.target_number !== ownerPhone || !/^\+[1-9]\d{7,14}$/.test(ownerPhone)) {
+    if (!ownerPhone || !/^\+[1-9]\d{7,14}$/.test(ownerPhone)) {
       throw new Error("Missing target_number in function arguments");
     }
 
