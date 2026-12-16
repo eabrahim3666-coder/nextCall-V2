@@ -48,8 +48,14 @@ export async function POST(request: Request) {
     // Use the business's Telnyx number (from metadata) as the caller ID for the SMS
     const fromNumber = body.metadata?.call_source || process.env.TELNYX_PHONE_NUMBER;
 
+    // Never throw here: a 5xx makes Retell tell the caller the transfer failed.
+    // Answer 200 with retry_with so the agent can fall back to native transfer.
     if (!ownerPhone || !/^\+[1-9]\d{7,14}$/.test(ownerPhone)) {
-      throw new Error("Missing target_number in function arguments");
+      console.error("Missing target_number in function arguments", { ownerPhone, args: body.args });
+      return NextResponse.json(
+        { success: false, error: "Missing target_number", retry_with: "transfer" },
+        { status: 200 }
+      );
     }
 
     const business = body.metadata?.business_id
@@ -158,7 +164,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true }, { status: 200 });
 
   } catch (error) {
+    // Still 200: Retell surfaces our status to the caller as "transfer failed".
+    // retry_with tells the agent to fall back to its native transfer instead.
     console.error("Error processing emergency handler:", error);
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json(
+      { success: false, error: "Internal error", retry_with: "transfer" },
+      { status: 200 }
+    );
   }
 }
