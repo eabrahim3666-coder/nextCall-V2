@@ -84,6 +84,25 @@ export default function SetupProgressSidebar({ setup }: { setup: SetupProgress }
                 </div>
             </div>
 
+            {/* Live-call blockers — the AI cannot serve a caller without these */}
+            {setup.blockers.length > 0 && (
+                <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] p-2.5">
+                    <p className="text-[9px] uppercase tracking-wider text-amber-400/90 mb-1 font-semibold">
+                        Your AI can&apos;t serve callers yet
+                    </p>
+                    {setup.blockers.map((item) => (
+                        <Link
+                            key={item.id}
+                            href={item.fixUrl ?? "/dashboard/settings"}
+                            className="block text-[10px] leading-snug text-[#C3C9D6] hover:text-white transition-colors"
+                        >
+                            <span className="text-amber-400">•</span>{" "}
+                            <span className="text-white">{item.label}</span> — {item.hint}
+                        </Link>
+                    ))}
+                </div>
+            )}
+
             {/* Segmented notch bar — one notch per setup item */}
             <div className="mt-3.5 flex gap-1">
                 {setup.items.map((item, i) => (

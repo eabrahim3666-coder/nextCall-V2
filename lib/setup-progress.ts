@@ -29,10 +29,16 @@ export type SetupProgress = {
     doneCount: number;
     total: number;
     allDone: boolean;
+    /** Items that break live calls when missing, not just reduce quality. */
+    blockers: SetupItem[];
 };
 
 const truthy = (v: unknown): boolean =>
     typeof v === "string" ? v.trim().length > 0 : Boolean(v);
+
+/** E.164 — the only shape the AI's transfer tool can dial. */
+const dialable = (v: unknown): boolean =>
+    typeof v === "string" && /^\+[1-9]\d{7,14}$/.test(v.trim());
 
 export function computeSetupProgress(
     business: BusinessDoc | null,
@@ -49,6 +55,16 @@ export function computeSetupProgress(
             hint: "Name, phone, type and service area",
         },
         {
+            // Without a dialable owner_phone the AI can never hand an emergency
+            // or an angry caller to a human. Kept separate from "profile" so the
+            // blocker stays visible whatever else is filled in.
+            id: "owner_phone",
+            label: "Emergency transfer number",
+            done: dialable(b.owner_phone),
+            fixUrl: "/dashboard/settings?focus=routing",
+            hint: "Where the AI sends urgent calls — without it, nobody can be reached",
+        },
+        {
             id: "hours_services",
             label: "Hours & services",
             done: truthy(b.hours) && truthy(b.services),
@@ -58,9 +74,11 @@ export function computeSetupProgress(
         {
             id: "knowledge",
             label: "AI knowledge enriched",
-            done: truthy(b.pricing_rules) || truthy(b.exclusions) || (Array.isArray(b.faq) && b.faq.length > 0),
+            // The AI answers every question from the knowledge base, so an
+            // empty one means "I'm not sure" on every call.
+            done: truthy(b.knowledge_base_text) || truthy(b.knowledge_base) || truthy(b.pricing_rules) || truthy(b.exclusions) || (Array.isArray(b.faq) && b.faq.length > 0),
             fixUrl: "/dashboard/settings?focus=knowledge",
-            hint: "Add pricing, exclusions or FAQs",
+            hint: "What the AI knows about your business — pricing, exclusions, FAQs",
         },
         {
             id: "greeting",
@@ -123,5 +141,10 @@ export function computeSetupProgress(
         doneCount,
         total,
         allDone: doneCount === total,
+        // No dialable number -> emergencies and angry callers cannot be
+        // transferred. No knowledge -> the AI answers "I'm not sure" to
+        // everything. Every other item only makes the AI better, these two
+        // decide whether it can serve a caller at all.
+        blockers: items.filter((i) => !i.done && (i.id === "owner_phone" || i.id === "knowledge")),
     };
 }

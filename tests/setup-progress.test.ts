@@ -30,8 +30,8 @@ describe('computeSetupProgress', () => {
         const r = computeSetupProgress(completeBusiness, opts);
         expect(r.percent).toBe(100);
         expect(r.allDone).toBe(true);
-        expect(r.doneCount).toBe(10);
-        expect(r.total).toBe(10);
+        expect(r.doneCount).toBe(11);
+        expect(r.total).toBe(11);
         expect(r.remaining).toHaveLength(0);
     });
 
@@ -40,10 +40,10 @@ describe('computeSetupProgress', () => {
         expect(r.percent).toBe(0);
         expect(r.allDone).toBe(false);
         expect(r.doneCount).toBe(0);
-        expect(r.remaining).toHaveLength(10);
+        expect(r.remaining).toHaveLength(11);
     });
 
-    it('counts 7 of 10 as 70% with the right remaining set', () => {
+    it('counts 8 of 11 as 73% with the right remaining set', () => {
         // Knock out exactly 3 items: greeting, review link, job value.
         const partial: BusinessDoc = {
             ...completeBusiness,
@@ -52,8 +52,8 @@ describe('computeSetupProgress', () => {
             avg_job_value: 0,
         };
         const out = computeSetupProgress(partial, opts);
-        expect(out.doneCount).toBe(7);
-        expect(out.percent).toBe(70);
+        expect(out.doneCount).toBe(8);
+        expect(out.percent).toBe(73);
         expect(out.allDone).toBe(false);
         expect(out.remaining.map((i) => i.id).sort()).toEqual(['greeting', 'job_value', 'review_link']);
     });
@@ -112,6 +112,29 @@ describe('computeSetupProgress', () => {
         const serialized = JSON.stringify(r);
         expect(serialized).not.toContain('super-secret-value-xyz');
         expect(r.items.find((i) => i.id === 'google_calendar')?.done).toBe(true);
+    });
+
+    it('flags a missing transfer number and empty knowledge as live-call blockers', () => {
+        const r = computeSetupProgress({ ...completeBusiness, owner_phone: '', knowledge_base_text: '', pricing_rules: '', exclusions: '', faq: [] }, opts);
+        expect(r.blockers.map((i) => i.id).sort()).toEqual(['knowledge', 'owner_phone']);
+        // A fully configured business has nothing blocking it.
+        expect(computeSetupProgress(completeBusiness, opts).blockers).toHaveLength(0);
+    });
+
+    it('owner_phone must be E.164 — the only shape the transfer tool can dial', () => {
+        for (const bad of ['', '5551234', '19295550142', '+1', 'call me']) {
+            const r = computeSetupProgress({ ...completeBusiness, owner_phone: bad }, opts);
+            expect(r.items.find((i) => i.id === 'owner_phone')?.done).toBe(false);
+        }
+        const ok = computeSetupProgress({ ...completeBusiness, owner_phone: '+8801309680864' }, opts);
+        expect(ok.items.find((i) => i.id === 'owner_phone')?.done).toBe(true);
+    });
+
+    it('knowledge accepts either knowledge_base_text or the legacy knowledge_base', () => {
+        const blank = { ...completeBusiness, pricing_rules: '', exclusions: '', faq: [] };
+        expect(computeSetupProgress({ ...blank, knowledge_base_text: 'We fix pipes.' }, opts).items.find((i) => i.id === 'knowledge')?.done).toBe(true);
+        expect(computeSetupProgress({ ...blank, knowledge_base: 'We fix pipes.' }, opts).items.find((i) => i.id === 'knowledge')?.done).toBe(true);
+        expect(computeSetupProgress({ ...blank, knowledge_base_text: '   ', knowledge_base: '  ' }, opts).items.find((i) => i.id === 'knowledge')?.done).toBe(false);
     });
 
     it('every incomplete item that has a fixUrl points at the right settings tab', () => {
