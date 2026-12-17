@@ -1,4 +1,5 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { NextResponse } from "next/server";
 
 // 1. Define which routes are public (don't require login)
 const isPublicRoute = createRouteMatcher([
@@ -18,6 +19,10 @@ const isPublicRoute = createRouteMatcher([
   "/api/reviews/(.*)",  // n8n & Google hit these routes without auth cookies!
   "/api/pusher/(.*)",   // Pusher channel auth (route validates Clerk session itself)
   "/api/contact",
+  // Static dashboard preview (sample data only, no tenant data). The route
+  // itself 404s unless DASHBOARD_PREVIEW is set on the deployment.
+  "/dashboard/preview",
+  "/dashboard/preview/(.*)",
 ]);
 
 // 2. Use Clerk Middleware (Exported as default for proxy.ts)
@@ -25,6 +30,12 @@ export default clerkMiddleware(async (auth, request) => {
   if (!isPublicRoute(request)) {
     await auth.protect();
   }
+  // The dashboard layout cannot read the URL path on the server, so forward
+  // it. `headers` below is a mutable copy of the request headers, and this
+  // overwrites any client-supplied value, so it cannot be spoofed.
+  const headers = new Headers(request.headers);
+  headers.set("x-nextcall-pathname", request.nextUrl.pathname);
+  return NextResponse.next({ request: { headers } });
 });
 
 // 3. Keep the same matcher config

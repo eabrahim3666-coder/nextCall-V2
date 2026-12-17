@@ -21,7 +21,16 @@ const TYPE_STYLES: Record<string, { badge: string; badgeText: string }> = {
     minutes_100: { badge: "bg-rose-500/20 text-rose-300", badgeText: "LIMIT" },
 };
 
-export default function NotificationBell() {
+const PREVIEW_NOTIFICATIONS: Notification[] = [
+    { _id: "pv-1", type: "appointment", title: "Appointment booked", message: "John Smith • Diagnostic visit for under-sink leak • +1 (512) 555-0117", read: false, created_at: new Date().toISOString() },
+    { _id: "pv-2", type: "hot_lead", title: "Hot lead detected", message: "Marcus Bell agreed to the $89 diagnostic — call back today.", read: false, created_at: new Date(Date.now() - 3600000).toISOString() },
+];
+
+/**
+ * @param preview render sample notifications instead of calling the API —
+ *   used by the static dashboard preview (a signed-out visitor has no data).
+ */
+export default function NotificationBell({ preview = false }: { preview?: boolean }) {
     const [notifications, setNotifications] = useState<Notification[]>([]);
     const [unreadCount, setUnreadCount] = useState(0);
     const [open, setOpen] = useState(false);
