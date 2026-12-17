@@ -57,6 +57,12 @@ export async function GET(request: Request) {
                         await resend.emails.send({
                             from: `${business.business_name || 'nextCall'} <support@${process.env.RESEND_FROM_DOMAIN || 'getnextcall.com'}>`,
                             to: appt.customer_email,
+                            // The body tells the customer to "reply to this
+                            // email". Without a Reply-To those replies land in
+                            // NextCall's support inbox and the business owner
+                            // never sees the confirmation — route them to the
+                            // owner instead.
+                            ...(business.owner_email ? { replyTo: business.owner_email } : {}),
                             subject: `Appointment Reminder — ${apptTime} today`,
                             html: `
                                 <div style="font-family: Inter, sans-serif; background: #050505; padding: 40px 32px; max-width: 480px; margin: 0 auto; border-radius: 16px;">
@@ -67,7 +73,7 @@ export async function GET(request: Request) {
                                         <p style="color: #fff; font-size: 22px; font-weight: 700; margin: 0;">${apptTime} today</p>
                                         <p style="color: #737373; font-size: 14px; margin: 6px 0 0;">with ${escapeHtml(business.business_name || 'us')}</p>
                                     </div>
-                                    <p style="color: #737373; font-size: 13px; margin: 0;">Need to reschedule? Call us back or reply to this email.</p>
+                                    <p style="color: #737373; font-size: 13px; margin: 0;">Need to reschedule? Reply to this email${business.phone ? ` or call us at ${escapeHtml(business.phone)}` : ''}.</p>
                                 </div>
                             `,
                         });
