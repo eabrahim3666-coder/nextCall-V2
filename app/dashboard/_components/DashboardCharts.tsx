@@ -30,8 +30,8 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
     if (active && payload && payload.length) {
         return (
             <div className="bg-[#0a0a0a]/95 backdrop-blur-sm border border-[#ff4b00]/25 px-4 py-3 rounded-lg shadow-[0_0_30px_rgba(255,75,0,0.12)]">
-                <p className="text-xs text-[#A7ADBB] mb-1">{label}</p>
-                <p className="text-sm font-bold text-white">{payload[0].value} <span className="text-[#ff4b00] text-xs font-medium">CALLS</span></p>
+                <p className="text-xs text-[var(--nx-text-muted)] mb-1">{label}</p>
+                <p className="text-sm font-bold text-[var(--nx-text)]">{payload[0].value} <span className="text-[#ff4b00] text-xs font-medium">CALLS</span></p>
             </div>
         );
     }
@@ -62,8 +62,8 @@ export default function DashboardCharts({ volumeData, sentimentData }: { volumeD
         <CinematicChartCard padding="lg">
             <div className="flex justify-between items-center mb-8">
                 <div>
-                    <h2 className="text-lg font-bold text-white">Performance Analytics</h2>
-                    <p className="text-sm text-[#A7ADBB] mt-1">Real-time call volume and lead classification.</p>
+                    <h2 className="text-lg font-bold text-[var(--nx-text)]">Performance Analytics</h2>
+                    <p className="text-sm text-[var(--nx-text-muted)] mt-1">Real-time call volume and lead classification.</p>
                 </div>
                 {totalCalls === 0 && (
                     <span className="text-xs font-semibold text-[#ff4b00] bg-[#ff4b00]/10 px-3 py-1 rounded-full border border-[#ff4b00]/30 animate-pulse">DEMO MODE</span>
@@ -73,8 +73,8 @@ export default function DashboardCharts({ volumeData, sentimentData }: { volumeD
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div ref={volumeRef} className="lg:col-span-2 h-[320px]">
                     <div className="flex justify-between items-end mb-4">
-                        <h3 className="text-sm font-semibold text-[#A7ADBB] uppercase tracking-wider">Call Volume (7D)</h3>
-                        <p className="text-2xl font-bold text-white">{totalCalls === 0 ? '54' : totalCalls} <span className="text-xs text-[#A7ADBB] font-normal">total</span></p>
+                        <h3 className="text-sm font-semibold text-[var(--nx-text-muted)] uppercase tracking-wider">Call Volume (7D)</h3>
+                        <p className="text-2xl font-bold text-[var(--nx-text)]">{totalCalls === 0 ? '54' : totalCalls} <span className="text-xs text-[var(--nx-text-muted)] font-normal">total</span></p>
                     </div>
                     {volumeInView && (
                         <ResponsiveContainer width="100%" height="86%">
@@ -105,7 +105,7 @@ export default function DashboardCharts({ volumeData, sentimentData }: { volumeD
                 </div>
 
                 <div ref={sentimentRef} className="h-[320px] flex flex-col">
-                    <h3 className="text-sm font-semibold text-[#A7ADBB] uppercase tracking-wider mb-4">Lead Sentiment</h3>
+                    <h3 className="text-sm font-semibold text-[var(--nx-text-muted)] uppercase tracking-wider mb-4">Lead Sentiment</h3>
                     <div className="flex-1 flex items-center justify-center relative">
                         {sentimentInView && (
                             <ResponsiveContainer width="100%" height="100%">
@@ -131,14 +131,14 @@ export default function DashboardCharts({ volumeData, sentimentData }: { volumeD
                             </ResponsiveContainer>
                         )}
                         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                            <AnimatedNumber value={qualityLabel} format={(n) => `${n}%`} className="text-3xl font-bold text-white" />
-                            <p className="text-[10px] text-[#A7ADBB] uppercase tracking-widest mt-1">Positive</p>
+                            <AnimatedNumber value={qualityLabel} format={(n) => `${n}%`} className="text-3xl font-bold text-[var(--nx-text)]" />
+                            <p className="text-[10px] text-[var(--nx-text-muted)] uppercase tracking-widest mt-1">Positive</p>
                         </div>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center mt-4">
-                        <div><span className="block h-1.5 w-full rounded-full mb-2" style={{ background: COLORS[0] }} /><p className="text-xs text-[#A7ADBB]">Pos</p></div>
-                        <div><span className="block h-1.5 w-full rounded-full mb-2" style={{ background: COLORS[1] }} /><p className="text-xs text-[#A7ADBB]">Neu</p></div>
-                        <div><span className="block h-1.5 w-full rounded-full mb-2" style={{ background: COLORS[2] }} /><p className="text-xs text-[#A7ADBB]">Neg</p></div>
+                        <div><span className="block h-1.5 w-full rounded-full mb-2" style={{ background: COLORS[0] }} /><p className="text-xs text-[var(--nx-text-muted)]">Pos</p></div>
+                        <div><span className="block h-1.5 w-full rounded-full mb-2" style={{ background: COLORS[1] }} /><p className="text-xs text-[var(--nx-text-muted)]">Neu</p></div>
+                        <div><span className="block h-1.5 w-full rounded-full mb-2" style={{ background: COLORS[2] }} /><p className="text-xs text-[var(--nx-text-muted)]">Neg</p></div>
                     </div>
                 </div>
             </div>

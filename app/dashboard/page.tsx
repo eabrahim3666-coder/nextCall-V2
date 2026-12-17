@@ -113,10 +113,10 @@ export default async function DashboardHome() {
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold text-white tracking-tight">
+                    <h1 className="text-2xl font-bold text-[var(--nx-text)] tracking-tight">
                         Welcome back, {businessName}
                     </h1>
-                    <p className="mt-1 text-sm text-[#A7ADBB]">
+                    <p className="mt-1 text-sm text-[var(--nx-text-muted)]">
                         {isAIActive
                             ? "Your AI receptionist is online and managing your calls."
                             : "Set up your AI receptionist to start capturing leads."}
@@ -170,7 +170,7 @@ export default async function DashboardHome() {
 
             {isAIActive && (
                 <Reveal direction="up" delay={0.05}>
-                    <div className="relative overflow-hidden bg-black border border-white/5 rounded-2xl p-6">
+                    <div className="relative overflow-hidden bg-[var(--nx-surface)] border border-[var(--nx-border-strong)] rounded-2xl p-6">
                         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#ff4b00]/40 to-transparent pointer-events-none" />
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-3">
                             <div className="flex items-center gap-3">
@@ -178,16 +178,16 @@ export default async function DashboardHome() {
                                     <svg className="w-5 h-5 text-[#ff4b00]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-semibold text-white">Minutes Usage</p>
-                                    <p className="text-xs text-[#A7ADBB]">{minutesUsed} of {minutesLimit} minutes used this month</p>
+                                    <p className="text-sm font-semibold text-[var(--nx-text)]">Minutes Usage</p>
+                                    <p className="text-xs text-[var(--nx-text-muted)]">{minutesUsed} of {minutesLimit} minutes used this month</p>
                                 </div>
                             </div>
                             <div className="text-right">
-                                <p className="text-2xl font-bold text-white">{minutesRemaining}</p>
-                                <p className="text-xs text-[#A7ADBB]">minutes remaining</p>
+                                <p className="text-2xl font-bold text-[var(--nx-text)]">{minutesRemaining}</p>
+                                <p className="text-xs text-[var(--nx-text-muted)]">minutes remaining</p>
                             </div>
                         </div>
-                        <div className="w-full bg-black rounded-full h-2.5 border border-white/5">
+                        <div className="w-full bg-[var(--nx-surface)] rounded-full h-2.5 border border-[var(--nx-border-strong)]">
                             <div
                                 className={`h-2.5 rounded-full transition-all duration-500 ${minutesPercent > 80 ? "bg-red-500" : minutesPercent > 50 ? "bg-amber-500" : "bg-[#ff4b00]"}`}
                                 style={{ width: `${minutesPercent}%`, boxShadow: minutesPercent <= 50 ? "0 0 10px rgba(255,75,0,0.35)" : undefined }}
@@ -219,14 +219,14 @@ export default async function DashboardHome() {
                         <Reveal key={tile.title} direction="up" delay={0.05 + i * 0.05} className="h-full">
                             <Link
                                 href={tile.href}
-                                className={`h-full flex items-center gap-3 p-4 bg-black border border-white/5 rounded-xl hover:bg-black transition-all group ${tile.border}`}
+                                className={`h-full flex items-center gap-3 p-4 bg-[var(--nx-surface)] border border-[var(--nx-border-strong)] rounded-xl hover:bg-[var(--nx-surface)] transition-all group ${tile.border}`}
                             >
                                 <div className={`flex items-center justify-center w-10 h-10 rounded-lg border transition-colors ${tile.chip}`}>
                                     <svg className={`w-5 h-5 ${tile.iconColor}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={tile.path} /></svg>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-medium text-white">{tile.title}</p>
-                                    <p className="text-xs text-[#A7ADBB]">{tile.sub}</p>
+                                    <p className="text-sm font-medium text-[var(--nx-text)]">{tile.title}</p>
+                                    <p className="text-xs text-[var(--nx-text-muted)]">{tile.sub}</p>
                                 </div>
                             </Link>
                         </Reveal>
@@ -238,11 +238,11 @@ export default async function DashboardHome() {
                 <>
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <Reveal direction="up" delay={0.1} className="lg:col-span-2">
-                        <div className="h-full bg-black border border-white/5 rounded-2xl p-6">
+                        <div className="h-full bg-[var(--nx-surface)] border border-[var(--nx-border-strong)] rounded-2xl p-6">
                             <div className="flex items-center justify-between mb-5">
                                 <div>
-                                    <h2 className="text-base font-bold text-white">Recent Activity</h2>
-                                    <p className="text-xs text-[#A7ADBB]">Latest calls handled by your AI</p>
+                                    <h2 className="text-base font-bold text-[var(--nx-text)]">Recent Activity</h2>
+                                    <p className="text-xs text-[var(--nx-text-muted)]">Latest calls handled by your AI</p>
                                 </div>
                                 {recentCalls.length > 0 && (
                                     <Link href="/dashboard/calls" className="text-xs font-medium text-[#ff4b00] hover:text-[#ff4b00]">View all →</Link>
@@ -250,29 +250,29 @@ export default async function DashboardHome() {
                             </div>
 
                             {recentCalls.length === 0 ? (
-                                <div className="text-center py-10 border border-dashed border-white/5 rounded-xl">
-                                    <div className="flex items-center justify-center w-12 h-12 mx-auto rounded-full bg-black mb-3">
-                                        <svg className="w-6 h-6 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                <div className="text-center py-10 border border-dashed border-[var(--nx-border-strong)] rounded-xl">
+                                    <div className="flex items-center justify-center w-12 h-12 mx-auto rounded-full bg-[var(--nx-surface)] mb-3">
+                                        <svg className="w-6 h-6 text-[var(--nx-text-faint)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                                     </div>
-                                    <p className="text-sm text-[#A7ADBB]">No recent calls yet</p>
-                                    <p className="text-xs text-neutral-600 mt-1">Your AI is ready and waiting for calls!</p>
+                                    <p className="text-sm text-[var(--nx-text-muted)]">No recent calls yet</p>
+                                    <p className="text-xs text-[var(--nx-text-faint)] mt-1">Your AI is ready and waiting for calls!</p>
                                 </div>
                             ) : (
                                 <div className="divide-y divide-white/[0.06]">
                                     {recentCalls.map((call) => (
                                         <div key={call.call_id + "-" + call.created_at} className="flex items-center justify-between py-3 first:pt-0 last:pb-0">
                                             <div className="flex items-center gap-3 min-w-0 flex-1">
-                                                <div className={`flex items-center justify-center w-8 h-8 rounded-lg ${call.sentiment === "Positive" ? "bg-emerald-500/10" : call.sentiment === "Negative" ? "bg-rose-500/10" : "bg-black"}`}>
-                                                    <svg className={`w-4 h-4 ${call.sentiment === "Positive" ? "text-emerald-400" : call.sentiment === "Negative" ? "text-rose-400" : "text-[#A7ADBB]"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                                <div className={`flex items-center justify-center w-8 h-8 rounded-lg ${call.sentiment === "Positive" ? "bg-emerald-500/10" : call.sentiment === "Negative" ? "bg-rose-500/10" : "bg-[var(--nx-surface)]"}`}>
+                                                    <svg className={`w-4 h-4 ${call.sentiment === "Positive" ? "text-emerald-400" : call.sentiment === "Negative" ? "text-rose-500" : "text-[var(--nx-text-muted)]"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                                                 </div>
                                                 <div className="min-w-0 flex-1">
-                                                    <p className="text-sm font-medium text-white truncate">{call.customer_phone}</p>
-                                                    <p className="text-xs text-[#A7ADBB] truncate">{call.summary}</p>
+                                                    <p className="text-sm font-medium text-[var(--nx-text)] truncate">{call.customer_phone}</p>
+                                                    <p className="text-xs text-[var(--nx-text-muted)] truncate">{call.summary}</p>
                                                 </div>
                                             </div>
                                             <div className="flex items-center gap-3 ml-4 flex-shrink-0">
-                                                <span className={`h-2 w-2 rounded-full ${call.sentiment === "Positive" ? "bg-emerald-400" : call.sentiment === "Negative" ? "bg-rose-400" : "bg-neutral-600"}`} />
-                                                <span className="text-xs text-neutral-600 whitespace-nowrap">
+                                                <span className={`h-2 w-2 rounded-full ${call.sentiment === "Positive" ? "bg-emerald-400" : call.sentiment === "Negative" ? "bg-rose-400" : "bg-[var(--nx-text-faint)]"}`} />
+                                                <span className="text-xs text-[var(--nx-text-faint)] whitespace-nowrap">
                                                     {isNaN(new Date(call.created_at).getTime())
                                                         ? "--:--"
                                                         : new Date(call.created_at).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
@@ -288,8 +288,8 @@ export default async function DashboardHome() {
                         <Reveal direction="up" delay={0.2}>
                         <div className="space-y-6">
                             {activeNumbers.length > 0 && (
-                                <div className="bg-black border border-white/5 rounded-2xl p-6">
-                                    <h3 className="text-xs font-semibold text-[#A7ADBB] uppercase tracking-wider mb-3">Your AI Numbers</h3>
+                                <div className="bg-[var(--nx-surface)] border border-[var(--nx-border-strong)] rounded-2xl p-6">
+                                    <h3 className="text-xs font-semibold text-[var(--nx-text-muted)] uppercase tracking-wider mb-3">Your AI Numbers</h3>
                                     <div className="space-y-4">
                                         {activeNumbers.map((numObj, i) => (
                                             <div key={i} className="flex items-center gap-3">
@@ -297,7 +297,7 @@ export default async function DashboardHome() {
                                                     <svg className="w-5 h-5 text-[#ff4b00]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                                                 </div>
                                                 <div>
-                                                    <p className="text-sm font-semibold text-white">{numObj.number}</p>
+                                                    <p className="text-sm font-semibold text-[var(--nx-text)]">{numObj.number}</p>
                                                     <p className="text-xs text-emerald-400">Active</p>
                                                 </div>
                                             </div>
@@ -308,7 +308,7 @@ export default async function DashboardHome() {
 
                             <div className="bg-gradient-to-br from-[#ff4b00]/10 to-[#ff4b00]/5 border border-[#ff4b00]/20 rounded-2xl p-6">
                                 <h3 className="text-xs font-semibold text-[#ff4b00] uppercase tracking-wider mb-3">💡 Pro Tip</h3>
-                                <p className="text-sm text-neutral-300 leading-relaxed">
+                                <p className="text-sm text-[var(--nx-text-2)] leading-relaxed">
                                     Forward your business number to your nextCall AI number so every missed call becomes a captured lead.
                                 </p>
                                 <Link href="/dashboard/docs" className="inline-block text-xs font-medium text-[#ff4b00] mt-3 hover:text-[#ff4b00]">

@@ -3,25 +3,25 @@ import { LEGAL_ENTITY, LEGAL_LAST_UPDATED_LABEL } from "@/lib/legal";
 
 export default function TermsPage() {
     return (
-        <div className="min-h-screen bg-black text-white">
+        <div className="min-h-screen bg-[var(--nx-surface)] text-[var(--nx-text)]">
             <div className="max-w-4xl mx-auto px-6 py-24">
                 <Link href="/" className="text-sm text-[#ff4b00] hover:text-[#ff4b00] mb-8 inline-block">
                     &larr; Back to Home
                 </Link>
 
                 <h1 className="text-3xl font-semibold tracking-tight mb-2">Terms of Service</h1>
-                <p className="text-xs text-[#A7ADBB] mb-12">Last updated: {LEGAL_LAST_UPDATED_LABEL}</p>
+                <p className="text-xs text-[var(--nx-text-muted)] mb-12">Last updated: {LEGAL_LAST_UPDATED_LABEL}</p>
 
-                <div className="space-y-10 text-sm text-neutral-300 leading-relaxed">
+                <div className="space-y-10 text-sm text-[var(--nx-text-2)] leading-relaxed">
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">1. Agreement to Terms</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">1. Agreement to Terms</h2>
                         <p>These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity (&quot;you&quot;) and NextCall (Trade License No: TRAD/BCC/30653/2026), concerning your access to and use of the https://www.getnextcall.com website as well as any related application or service.</p>
                         <p className="mt-3">NextCall is a sole proprietorship owned and operated by {LEGAL_ENTITY.proprietor} from Bangladesh under Trade Licence No. {LEGAL_ENTITY.licenceNumber}, issued by {LEGAL_ENTITY.licenceAuthority}. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 5).</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">2. Definitions</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">2. Definitions</h2>
                         <ul className="list-disc list-inside space-y-2 mt-3">
                             <li><strong>&quot;Customer Data&quot;</strong> means all data, text, and information submitted by you to the Service, including your Knowledge Base and business profile.</li>
                             <li><strong>&quot;Call Data&quot;</strong> means audio recordings, transcripts, metadata, and AI-generated outputs derived from phone calls processed through the Service.</li>
@@ -29,20 +29,20 @@ export default function TermsPage() {
                         </ul>
                     </section>
 
-                    <section className="border border-white/5 rounded-2xl p-6 bg-black">
-                        <h2 id="service-region" className="text-lg font-medium text-white mb-3">3. Service Region, Phone Numbers &amp; Carrier Availability</h2>
+                    <section className="border border-[var(--nx-border-strong)] rounded-2xl p-6 bg-[var(--nx-surface)]">
+                        <h2 id="service-region" className="text-lg font-medium text-[var(--nx-text)] mb-3">3. Service Region, Phone Numbers &amp; Carrier Availability</h2>
                         <p><strong>Customers:</strong> the NextCall service is currently offered to customers located in the United States only. We do not currently offer the service to customers in other countries. If you are outside the United States, do not purchase a plan until we announce availability in your country on this page.</p>
                         <p className="mt-3"><strong>Phone numbers:</strong> NextCall provides US phone numbers (+1) through our telephony provider, Telnyx, for use with the Service.</p>
                         <p className="mt-3"><strong>Calling and messaging limitations:</strong> A US number can technically be reached from another country, but inbound calls, outbound calls, and SMS depend on carrier routing, Telnyx country and number restrictions, outbound voice profiles, verification, and SMS requirements. We do not guarantee that a number will work from, or connect to, every country, and international outbound calling or messaging is not enabled by default. If a country does not support a call or SMS route, we do not represent it as supported. You are responsible for the countries you permit calls from and for the consent and disclosure rules that apply to your callers.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">4. Account Registration & Eligibility</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">4. Account Registration & Eligibility</h2>
                         <p>You must create an account to use the Service. You represent and warrant that you are at least <strong>18 years of age</strong> (or the age of legal majority in your jurisdiction) and have the legal capacity to enter into these Terms. If you are using the Service on behalf of a business entity, you represent that you have the authority to bind that entity to these Terms. You are responsible for maintaining the confidentiality of your account credentials (managed via Clerk) and for all activities that occur under your account.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">5. Subscriptions & Billing</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">5. Subscriptions & Billing</h2>
                         <ul className="list-disc list-inside space-y-2 mt-3">
                             <li><strong>Eligibility:</strong> The Service is currently offered to customers located in the United States only. See <a href="#service-region" className="text-[#ff4b00] hover:text-[#ff4b00]">Section 3</a>.</li>
                             <li><strong>Subscription Plans:</strong> The Service is offered on a recurring subscription basis (e.g., Standard, Premium). Paid subscriptions automatically renew at the end of each monthly billing cycle unless cancelled before the renewal date.</li>
@@ -56,8 +56,8 @@ export default function TermsPage() {
                         </ul>
                     </section>
 
-                    <section className="border border-white/5 rounded-2xl p-6 bg-black">
-                        <h2 id="refund-policy" className="text-lg font-medium text-white mb-3">5. Refund Policy</h2>
+                    <section className="border border-[var(--nx-border-strong)] rounded-2xl p-6 bg-[var(--nx-surface)]">
+                        <h2 id="refund-policy" className="text-lg font-medium text-[var(--nx-text)] mb-3">5. Refund Policy</h2>
                         <ul className="list-disc list-inside space-y-3 mt-3">
                             <li><strong>Subscription Billing:</strong> NextCall subscriptions are billed monthly in advance through Paddle. At paid checkout, you give affirmative consent to the recurring charge and authorize Paddle to charge your designated payment method for each renewal until you cancel.</li>
                             <li><strong>Cancellation:</strong> You may cancel at any time from Dashboard → Settings → Billing by choosing <strong>Manage or cancel subscription</strong>, or by contacting support if you cannot access the portal. Upon cancellation, your subscription remains active until the end of the current billing period, no further charges are made, and unused time is not automatically refunded unless required by law.</li>
@@ -70,46 +70,46 @@ export default function TermsPage() {
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">6. Acceptable Use</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">6. Acceptable Use</h2>
                         <p>You agree not to use the Service for any unlawful purpose or in any way that could damage, disable, or impair the Service. You must comply with all applicable telecommunications, privacy, recording, and consumer protection laws, including the Telephone Consumer Protection Act (TCPA).</p>
                     </section>
 
-                    <section className="border border-white/5 rounded-2xl p-6 bg-black">
-                        <h2 className="text-lg font-medium text-white mb-3">7. Call Recording, AI Processing & Legal Compliance</h2>
+                    <section className="border border-[var(--nx-border-strong)] rounded-2xl p-6 bg-[var(--nx-surface)]">
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">7. Call Recording, AI Processing & Legal Compliance</h2>
                         <p>You acknowledge that calls handled through the Service may be recorded, transcribed, analyzed, and processed by AI systems (utilizing Retell AI and OpenAI).</p>
-                        <p className="mt-3 font-semibold text-white">Caller Consent &amp; Disclosure: When a call arrives at a NextCall number, NextCall first plays a disclosure stating that the call is answered by an AI assistant and may be recorded and transcribed, and asks the caller to press 1 to agree or press 2 to speak with a person with no recording. Nothing reaches the AI assistant, and NextCall does not record or transcribe the call, unless the caller presses 1. You must complete the rest of the disclosures and consents that the law where your callers are located requires, and you remain responsible for any recording you make outside the Service.</p>
+                        <p className="mt-3 font-semibold text-[var(--nx-text)]">Caller Consent &amp; Disclosure: When a call arrives at a NextCall number, NextCall first plays a disclosure stating that the call is answered by an AI assistant and may be recorded and transcribed, and asks the caller to press 1 to agree or press 2 to speak with a person with no recording. Nothing reaches the AI assistant, and NextCall does not record or transcribe the call, unless the caller presses 1. You must complete the rest of the disclosures and consents that the law where your callers are located requires, and you remain responsible for any recording you make outside the Service.</p>
                         <p className="mt-3">NextCall assumes no liability for your failure to comply with federal, state, or local call recording and disclosure laws.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">8. Customer Data & Privacy</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">8. Customer Data & Privacy</h2>
                         <p>You retain all right, title, and interest in and to your Customer Data. By submitting Customer Data, you grant NextCall a limited, non-exclusive license to host, process, transmit, and analyze the data solely for the purpose of providing and improving the Service. Your data is stored securely via DataStax AstraDB. We follow the data protection laws that apply to us and to the customers we serve, including the California Consumer Privacy Act (CCPA) where it applies to your use of the Service. Enterprise customers requiring a Data Processing Agreement (DPA) may request one at support@getnextcall.com. For full details, see our Privacy Policy.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">9. Intellectual Property</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">9. Intellectual Property</h2>
                         <p>NextCall retains all rights, title, and interest in the Service, software, source code, algorithms, and trademarks. Subject to these Terms, we grant you a limited, non-exclusive, non-transferable, revocable right to use the Service during your active subscription term.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">10. Service Availability & Force Majeure</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">10. Service Availability & Force Majeure</h2>
                         <p>We strive to maintain high availability but do not guarantee uninterrupted or error-free operation. Scheduled maintenance, third-party provider outages (e.g., Telnyx, OpenAI), and events beyond our control may affect availability. We reserve the right to modify, suspend, or discontinue any part of the Service with reasonable notice.</p>
                         <p className="mt-3"><strong>Force Majeure:</strong> We shall not be liable for any delay or failure in performance resulting from acts beyond our reasonable control, including but not limited to acts of God, natural disasters, war, terrorism, strikes, labor disputes, internet outages, or failures of third-party telecommunications networks.</p>
                     </section>
 
-                    <section className="border border-white/5 rounded-2xl p-6 bg-black">
-                        <h2 className="text-lg font-medium text-white mb-3">11. AI Output Disclaimer</h2>
+                    <section className="border border-[var(--nx-border-strong)] rounded-2xl p-6 bg-[var(--nx-surface)]">
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">11. AI Output Disclaimer</h2>
                         <p>The Service uses artificial intelligence to route calls, generate transcripts, summaries, and automated responses. AI Output may be inaccurate, incomplete, delayed, or unsuitable for a particular purpose.</p>
-                        <p className="mt-3 font-semibold text-white">You are responsible for reviewing and verifying all AI Output before relying on it. The Service is not intended to replace emergency services, professional dispatch, legal advice, medical advice, or human judgment in high-stakes situations.</p>
+                        <p className="mt-3 font-semibold text-[var(--nx-text)]">You are responsible for reviewing and verifying all AI Output before relying on it. The Service is not intended to replace emergency services, professional dispatch, legal advice, medical advice, or human judgment in high-stakes situations.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">12. Warranty Disclaimer</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">12. Warranty Disclaimer</h2>
                         <p>THE SERVICE IS PROVIDED ON AN &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; BASIS, WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE. WE DISCLAIM ALL WARRANTIES, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">13. Limitation of Liability</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">13. Limitation of Liability</h2>
                         <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW:</p>
                         <ul className="list-disc list-inside space-y-2 mt-3">
                             <li>WE WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, INCLUDING LOST PROFITS, LOST BUSINESS, LOST DATA, OR BUSINESS INTERRUPTION.</li>
@@ -118,34 +118,34 @@ export default function TermsPage() {
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">14. Indemnification</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">14. Indemnification</h2>
                         <p>You agree to defend, indemnify, and hold harmless NextCall, its proprietor, employees, and contractors from and against any claims, damages, losses, and expenses (including reasonable attorneys&apos; fees) arising out of or in connection with your use of the Service, your violation of these Terms, your violation of applicable law, or your failure to obtain caller consent.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">15. Termination</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">15. Termination</h2>
                         <p>You may cancel your subscription at any time. Upon cancellation, your account will enter a 30-day grace period. After 30 days, your account and associated Customer Data will be permanently deleted. We reserve the right to suspend or terminate your account immediately in the event of a material breach of these Terms.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">16. Dispute Resolution</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">16. Dispute Resolution</h2>
                         <p className="mb-3"><strong>Talk to us first.</strong> If you have a dispute, claim, or complaint arising out of or relating to these Terms or the Service, send us a written notice at support@getnextcall.com describing the dispute and the outcome you are asking for. We will send any notice to you at the email address on your account. The party receiving the notice will respond within 30 days, and both sides will negotiate in good faith to resolve the dispute.</p>
                         <p className="mb-3"><strong>If it is not resolved.</strong> If the dispute is not resolved within 30 days of the notice, either party may bring a claim in the courts described in Section 17. There is no arbitration agreement between you and NextCall, and nothing in this section requires you to give up a claim or to use a particular forum.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">17. Governing Law</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">17. Governing Law</h2>
                         <p>These Terms are governed by the laws of Bangladesh, without regard to its conflict-of-law principles, because NextCall is operated from Bangladesh as a sole proprietorship and is not a US company. The courts located in Barishal, Bangladesh, have jurisdiction over any claim that is not resolved under Section 16. Nothing in this section removes a consumer protection right that the law of your own country gives you and that cannot be waived by agreement, including any right you have to bring a claim in the courts or before a consumer authority where you live.</p>
                         <p className="mt-3">[OWNER-APPROVED V1 — not a legal opinion] This clause reflects NextCall&apos;s actual structure as a Bangladesh sole proprietorship. Where the law of your own country gives you a right that cannot be waived by agreement, that right is unaffected.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">18. Changes to Terms</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">18. Changes to Terms</h2>
                         <p>We reserve the right to update or modify these Terms at any time. We will provide notice of material changes by posting the updated Terms on our website, updating the &quot;Last updated&quot; date, and, where practical, sending an email or in-app notification. Your continued use of the Service after changes are posted constitutes your acceptance of the updated Terms.</p>
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">19. General Provisions</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">19. General Provisions</h2>
                         <ul className="list-disc list-inside space-y-2 mt-3">
                             <li><strong>Severability:</strong> If any provision of these Terms is found to be unenforceable or invalid, that provision will be limited or eliminated to the minimum extent necessary, and the remaining provisions will remain in full force and effect.</li>
                             <li><strong>Entire Agreement:</strong> These Terms, together with the Privacy Policy, constitute the entire agreement between you and NextCall regarding the Service and supersede all prior agreements.</li>
@@ -155,7 +155,7 @@ export default function TermsPage() {
                     </section>
 
                     <section>
-                        <h2 className="text-lg font-medium text-white mb-3">20. Contact Information & Legal Notices</h2>
+                        <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">20. Contact Information & Legal Notices</h2>
                         <p>If you have any questions, notices, or legal requests regarding these Terms or the Service, please contact us at:</p>
                         <p className="mt-3">
                             Trade name: {LEGAL_ENTITY.tradeName}<br />Legal form: {LEGAL_ENTITY.legalForm}<br />Proprietor: {LEGAL_ENTITY.proprietor}<br />Trade Licence: {LEGAL_ENTITY.licenceNumber}, issued by {LEGAL_ENTITY.licenceAuthority} on {LEGAL_ENTITY.licenceIssuedOn}, valid until {LEGAL_ENTITY.licenceValidUntil}<br />Customers served: {LEGAL_ENTITY.customerMarket}<br />Official Website: <a href={LEGAL_ENTITY.website} className="text-[#ff4b00] hover:text-[#ff4b00]">{LEGAL_ENTITY.website}</a><br />Support Email: <a href={`mailto:${LEGAL_ENTITY.supportEmail}`} className="text-[#ff4b00] hover:text-[#ff4b00]">{LEGAL_ENTITY.supportEmail}</a><br />Physical Business Address: {LEGAL_ENTITY.address}

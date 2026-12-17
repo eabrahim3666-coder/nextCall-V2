@@ -21,7 +21,7 @@ const IDLE_HOLD_MS = 1500; // hold idle, then fade the center away
 const statusPalette: Record<Activity["status"], { box: string; icon: string; dot: string }> = {
   success: { box: "bg-emerald-500/15", icon: "text-emerald-400", dot: "bg-emerald-400" },
   pending: { box: "bg-amber-500/15", icon: "text-amber-400", dot: "bg-amber-400 animate-pulse" },
-  error: { box: "bg-rose-500/15", icon: "text-rose-400", dot: "bg-rose-400" },
+  error: { box: "bg-rose-500/15", icon: "text-rose-500", dot: "bg-rose-400" },
   info: { box: "bg-[#ff4b00]/15", icon: "text-[#ff4b00]", dot: "bg-indigo-400" },
 };
 
@@ -181,10 +181,10 @@ export default function ActivityFeed({ businessId }: { businessId: string }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="pointer-events-auto w-[360px] max-w-[calc(100vw-2rem)] rounded-xl bg-[#0a0a0a]/90 backdrop-blur-xl border border-white/5 shadow-2xl shadow-black/50 overflow-hidden"
+            className="pointer-events-auto w-[360px] max-w-[calc(100vw-2rem)] rounded-xl bg-[var(--nx-surface-2)] backdrop-blur-xl border border-[var(--nx-border-strong)] shadow-2xl shadow-[var(--nx-border-strong)] overflow-hidden"
           >
             {header && (
-              <div className="flex items-center gap-2.5 px-4 py-3 border-b border-white/[0.05]">
+              <div className="flex items-center gap-2.5 px-4 py-3 border-b border-[var(--nx-border)]">
                 {header.kind === "working" ? (
                   <>
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -195,14 +195,14 @@ export default function ActivityFeed({ businessId }: { businessId: string }) {
                       transition={{ duration: 0.25 }}
                       className="text-[13px] leading-tight"
                     >
-                      <span className="text-[#A7ADBB]">AI </span>
-                      <span className="text-white font-semibold">{header.label}</span>
+                      <span className="text-[var(--nx-text-muted)]">AI </span>
+                      <span className="text-[var(--nx-text)] font-semibold">{header.label}</span>
                     </motion.p>
                   </>
                 ) : (
                   <>
-                    <Icon icon="lucide:moon" width={13} className="text-neutral-600" />
-                    <p className="text-[13px] text-[#A7ADBB] font-medium leading-tight">AI Idle</p>
+                    <Icon icon="lucide:moon" width={13} className="text-[var(--nx-text-faint)]" />
+                    <p className="text-[13px] text-[var(--nx-text-muted)] font-medium leading-tight">AI Idle</p>
                   </>
                 )}
               </div>
@@ -233,15 +233,15 @@ export default function ActivityFeed({ businessId }: { businessId: string }) {
                             <Icon icon={toast.icon} width={16} className={palette.icon} />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-[13px] font-semibold text-white leading-snug">{toast.title}</p>
+                            <p className="text-[13px] font-semibold text-[var(--nx-text)] leading-snug">{toast.title}</p>
                             {toast.message && (
-                              <p className="text-xs text-[#A7ADBB] mt-0.5 line-clamp-2 leading-relaxed">{toast.message}</p>
+                              <p className="text-xs text-[var(--nx-text-muted)] mt-0.5 line-clamp-2 leading-relaxed">{toast.message}</p>
                             )}
                           </div>
                           <div className="shrink-0 flex items-start gap-2 pt-1.5">
                             <span className={`h-1.5 w-1.5 rounded-full mt-0.5 ${palette.dot}`} />
                             {toast.href && (
-                              <Icon icon="lucide:chevron-right" width={13} className="text-neutral-600 mt-0.5" />
+                              <Icon icon="lucide:chevron-right" width={13} className="text-[var(--nx-text-faint)] mt-0.5" />
                             )}
                             <button
                               aria-label="Dismiss"
@@ -249,7 +249,7 @@ export default function ActivityFeed({ businessId }: { businessId: string }) {
                                 e.stopPropagation();
                                 dismiss(toast.id);
                               }}
-                              className="rounded-md p-0.5 -m-0.5 text-neutral-600 hover:text-neutral-300 hover:bg-white/[0.06] transition-colors"
+                              className="rounded-md p-0.5 -m-0.5 text-[var(--nx-text-faint)] hover:text-[var(--nx-text-2)] hover:bg-white/[0.06] transition-colors"
                             >
                               <Icon icon="lucide:x" width={12} />
                             </button>

@@ -21,51 +21,63 @@ export default async function CallsPage() {
         .limit(100)
         .toArray();
 
+    const booked = calls.filter((c) => c.appointment_booked).length;
+    const hot = calls.filter((c) => c.lead_quality === "hot").length;
+
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold text-white tracking-tight">Call Log</h1>
-                    <p className="mt-1 text-sm text-[#A7ADBB]">Review all calls handled by your AI receptionist.</p>
+                    <h1 className="text-2xl font-bold tracking-tight text-[var(--nx-text)]">Call Log</h1>
+                    <p className="mt-1 text-sm text-[var(--nx-text-muted)]">
+                        Every call your AI receptionist handled. Open a row to read the transcript.
+                    </p>
                 </div>
-                <Link href="/dashboard" className="text-sm font-medium text-[#ff4b00] hover:text-[#ff4b00]">
-                    ← Back to Dashboard
-                </Link>
+                <div className="flex items-center gap-3">
+                    <Stat label="Calls" value={calls.length} />
+                    <Stat label="Booked" value={booked} />
+                    <Stat label="Hot leads" value={hot} />
+                    <Link
+                        href="/dashboard"
+                        className="text-sm font-medium whitespace-nowrap text-[#ff4b00] hover:underline"
+                    >
+                        ← Dashboard
+                    </Link>
+                </div>
             </div>
 
-            {/* Call Log Table */}
-            <div className="bg-black border border-white/5 rounded-2xl overflow-hidden">
+            {/* Call list — one card per call. The old table needed six columns
+                side by side, which on a laptop hid the Appointments column off
+                the right edge; a stacked card keeps every field visible. */}
+            <div className="overflow-hidden rounded-2xl border border-[var(--nx-border)] bg-[var(--nx-surface)]">
                 {calls.length === 0 ? (
-                    <div className="text-center py-16">
-                        <div className="flex items-center justify-center w-12 h-12 mx-auto rounded-full bg-black mb-3">
-                            <svg className="w-6 h-6 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                    <div className="py-16 text-center">
+                        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--nx-hover)]">
+                            <svg className="h-6 w-6 text-[var(--nx-text-faint)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
                         </div>
-                        <p className="text-sm text-[#A7ADBB]">No calls yet</p>
-                        <p className="text-xs text-neutral-600 mt-1">Your AI is ready and waiting for calls!</p>
+                        <p className="text-sm text-[var(--nx-text-2)]">No calls yet</p>
+                        <p className="mt-1 text-xs text-[var(--nx-text-faint)]">Your AI is ready and waiting for calls.</p>
                     </div>
                 ) : (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse">
-                            <thead>
-                                <tr className="border-b border-white/5 text-[#A7ADBB] text-xs uppercase tracking-wider">
-                                    <th className="py-4 px-6 font-medium">Customer</th>
-                                    <th className="py-4 px-6 font-medium">Summary</th>
-                                    <th className="py-4 px-6 font-medium">Sentiment</th>
-                                    <th className="py-4 px-6 font-medium">Duration</th>
-                                    <th className="py-4 px-6 font-medium">Date & Time</th>
-                                    <th className="py-4 px-6 font-medium">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {calls.map((call) => (
-                                    <CallRow key={call.call_id} call={call} isTrial={isTrial} />
-                                ))}
-                            </tbody>
-                        </table>
+                    <div className="divide-y divide-[var(--nx-border)]">
+                        {calls.map((call) => (
+                            <CallRow key={String(call.call_id)} call={call as Record<string, unknown>} isTrial={isTrial} />
+                        ))}
                     </div>
                 )}
             </div>
+        </div>
+    );
+}
+
+function Stat({ label, value }: { label: string; value: number }) {
+    return (
+        <div className="rounded-xl border border-[var(--nx-border)] bg-[var(--nx-surface)] px-3 py-1.5 text-center">
+            <p className="text-sm font-semibold leading-tight text-[var(--nx-text)]">{value}</p>
+            <p className="text-[10px] uppercase tracking-wider text-[var(--nx-text-faint)]">{label}</p>
         </div>
     );
 }

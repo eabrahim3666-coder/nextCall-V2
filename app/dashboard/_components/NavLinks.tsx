@@ -54,13 +54,13 @@ export default function NavLinks({ planType = "standard", vertical = false }: { 
               <button
                 onClick={() => setSettingsOpen(!settingsOpen)}
                 className={`relative w-full text-left px-3 py-2.5 rounded-xl transition-all duration-300 ease-in-out flex items-center gap-2.5
-                  ${isSettingsActive ? "text-white bg-white/10 border border-white/10 shadow-[0_0_20px_-10px_rgba(255,75,0,0.3)]" : "text-[#C3C9D6] hover:text-white hover:bg-white/5 border border-transparent"}`}
+                  ${isSettingsActive ? "text-[var(--nx-text)] bg-[var(--nx-hover-strong)] border border-[var(--nx-border-strong)] shadow-[0_0_20px_-10px_rgba(255,75,0,0.3)]" : "text-[var(--nx-text-2)] hover:text-[var(--nx-text)] hover:bg-[var(--nx-hover)] border border-transparent"}`}
               >
-                <span className={`flex items-center justify-center w-7 h-7 rounded-lg transition-colors ${isSettingsActive ? "bg-[#ff4b00]/20 text-[#ff4b00] border border-[#ff4b00]/30" : "bg-white/5 text-[#A7ADBB] group-hover:text-white"}`}>
+                <span className={`flex items-center justify-center w-7 h-7 rounded-lg transition-colors ${isSettingsActive ? "bg-[#ff4b00]/20 text-[#ff4b00] border border-[#ff4b00]/30" : "bg-[var(--nx-hover)] text-[var(--nx-text-muted)] group-hover:text-[var(--nx-text)]"}`}>
                   <Icon className="w-3.5 h-3.5" />
                 </span>
                 <span className="flex-1">{link.label}</span>
-                <ChevronDown className={`w-3.5 h-3.5 text-[#A7ADBB] transition-transform duration-200 ${settingsOpen ? "rotate-180 text-white" : ""}`} />
+                <ChevronDown className={`w-3.5 h-3.5 text-[var(--nx-text-muted)] transition-transform duration-200 ${settingsOpen ? "rotate-180 text-[var(--nx-text)]" : ""}`} />
                 <span className={`absolute left-0 top-1/2 -translate-y-1/2 w-1 bg-[#ff4b00] rounded-full transition-all duration-300 ease-in-out ${isSettingsActive ? "h-6 shadow-[0_0_10px_rgba(255,75,0,0.6)]" : "h-0"}`} />
               </button>
               <AnimatePresence initial={false}>
@@ -72,7 +72,7 @@ export default function NavLinks({ planType = "standard", vertical = false }: { 
                     transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="mt-1.5 ml-3 pl-3 border-l border-white/5 flex flex-col gap-1 py-1">
+                    <div className="mt-1.5 ml-3 pl-3 border-l border-[var(--nx-border)] flex flex-col gap-1 py-1">
                       {settingsSubLinks.map((sub) => {
                         const SubIcon = sub.icon;
                         const isSubActive = isSettingsActive && (focus === sub.id || (!focus && sub.id === "business"));
@@ -80,9 +80,9 @@ export default function NavLinks({ planType = "standard", vertical = false }: { 
                           <Link
                             key={sub.id}
                             href={sub.href}
-                            className={`group flex items-center gap-2 px-3 py-2 rounded-lg text-xs transition-all duration-200 ${isSubActive ? "text-white bg-[#ff4b00]/10 border border-[#ff4b00]/20 shadow-[0_0_15px_-5px_rgba(255,75,0,0.4)]" : "text-[#A7ADBB] hover:text-white hover:bg-white/5 border border-transparent"}`}
+                            className={`group flex items-center gap-2 px-3 py-2 rounded-lg text-xs transition-all duration-200 ${isSubActive ? "text-[var(--nx-text)] bg-[#ff4b00]/10 border border-[#ff4b00]/25 shadow-[0_0_15px_-5px_rgba(255,75,0,0.4)]" : "text-[var(--nx-text-muted)] hover:text-[var(--nx-text)] hover:bg-[var(--nx-hover)] border border-transparent"}`}
                           >
-                            <SubIcon className={`w-3.5 h-3.5 shrink-0 transition-colors ${isSubActive ? "text-[#ff4b00]" : "text-[#8a8f9e] group-hover:text-white"}`} />
+                            <SubIcon className={`w-3.5 h-3.5 shrink-0 transition-colors ${isSubActive ? "text-[#ff4b00]" : "text-[var(--nx-text-faint)] group-hover:text-[var(--nx-text)]"}`} />
                             {sub.label}
                           </Link>
                         );
@@ -104,9 +104,9 @@ export default function NavLinks({ planType = "standard", vertical = false }: { 
             href={link.href}
             className={`relative px-3 py-2.5 rounded-xl transition-all duration-300 ease-in-out flex items-center gap-2.5
               ${vertical ? "w-full" : "px-2.5 sm:px-4 py-2 rounded-full"}
-              ${isActive ? "text-white bg-white/10 border border-white/10 shadow-[0_0_20px_-10px_rgba(255,75,0,0.2)]" : "text-[#C3C9D6] hover:text-white hover:bg-white/5 border border-transparent"}`}
+              ${isActive ? "text-[var(--nx-text)] bg-[var(--nx-hover-strong)] border border-[var(--nx-border-strong)] shadow-[0_0_20px_-10px_rgba(255,75,0,0.2)]" : "text-[var(--nx-text-2)] hover:text-[var(--nx-text)] hover:bg-[var(--nx-hover)] border border-transparent"}`}
           >
-            <span className={`flex items-center justify-center w-7 h-7 rounded-lg transition-colors ${isActive ? "bg-[#ff4b00]/20 text-[#ff4b00] border border-[#ff4b00]/30" : "bg-white/5 text-[#A7ADBB]"}`}>
+            <span className={`flex items-center justify-center w-7 h-7 rounded-lg transition-colors ${isActive ? "bg-[#ff4b00]/20 text-[#ff4b00] border border-[#ff4b00]/30" : "bg-[var(--nx-hover)] text-[var(--nx-text-muted)]"}`}>
               <LinkIcon className="w-3.5 h-3.5" />
             </span>
             {link.label}

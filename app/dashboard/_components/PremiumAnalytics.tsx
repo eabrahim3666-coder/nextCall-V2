@@ -28,17 +28,17 @@ function SectionHeader({ icon: Icon, title, stat, statLabel }: {
                     <Icon className="text-[#ff4b00]" style={{ width: 18, height: 18 }} />
                 </div>
                 <div className="min-w-0">
-                    <h3 className="text-sm font-bold text-white tracking-wide truncate">{title}</h3>
+                    <h3 className="text-sm font-bold text-[var(--nx-text)] tracking-wide truncate">{title}</h3>
                     <div className="mt-1 h-[2px] w-10 rounded-full bg-gradient-to-r from-[#ff4b00] to-transparent" />
                 </div>
             </div>
             {stat !== undefined && (
                 <div className="text-right ml-auto shrink-0">
-                    <p className="text-xl font-bold text-white flex items-center gap-1 justify-end">
+                    <p className="text-xl font-bold text-[var(--nx-text)] flex items-center gap-1 justify-end">
                         <ArrowUpRight className="w-4 h-4 text-[#ff4b00] shrink-0" />
                         {stat}
                     </p>
-                    {statLabel && <p className="text-[10px] text-[#A7ADBB] whitespace-nowrap">{statLabel}</p>}
+                    {statLabel && <p className="text-[10px] text-[var(--nx-text-muted)] whitespace-nowrap">{statLabel}</p>}
                 </div>
             )}
         </div>
@@ -222,7 +222,7 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
         <div className="space-y-6">
             {/* Premium badge */}
             <div className="flex items-center justify-between">
-                <h2 className="text-lg font-semibold text-white tracking-tight">Advanced Analytics</h2>
+                <h2 className="text-lg font-semibold text-[var(--nx-text)] tracking-tight">Advanced Analytics</h2>
                 <span className="text-[10px] font-medium uppercase tracking-wider text-[#ff4b00] bg-[#ff4b00]/10 border border-[#ff4b00]/20 px-3 py-1 rounded-full">Premium</span>
             </div>
 
@@ -236,8 +236,8 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                 ].map((tile, i) => (
                     <CinematicChartCard key={tile.label} delay={i * 0.08}>
                         <div className="p-5">
-                            <p className="text-[10px] uppercase tracking-wider text-[#A7ADBB] mb-2">{tile.label}</p>
-                            <p className="text-2xl font-semibold text-white">
+                            <p className="text-[10px] uppercase tracking-wider text-[var(--nx-text-muted)] mb-2">{tile.label}</p>
+                            <p className="text-2xl font-semibold text-[var(--nx-text)]">
                                 <AnimatedNumber value={tile.value} format={tile.format} />
                             </p>
                             <p className={`text-[10px] ${tile.subClass} mt-1`}>{tile.sub}</p>
@@ -283,19 +283,19 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                                     animate={{ scaleX: 1, opacity: 1 }}
                                     transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : 0.12 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                                 >
-                                    <span className="text-[11px] font-semibold text-white/90 truncate">{step.name}</span>
+                                    <span className="text-[11px] font-semibold text-[var(--nx-text-muted)] truncate">{step.name}</span>
                                     <span className="flex items-center gap-2 shrink-0">
                                         {dropoff !== null && dropoff > 0 && (
                                             <span className="text-[9px] text-rose-300/90 bg-rose-500/10 border border-rose-400/20 px-1.5 py-0.5 rounded-full">−{dropoff}%</span>
                                         )}
-                                        <span className="text-lg font-bold text-white drop-shadow-[0_0_8px_rgba(0,0,0,0.7)]">{step.value}</span>
+                                        <span className="text-lg font-bold text-[var(--nx-text)] drop-shadow-[0_0_8px_rgba(0,0,0,0.7)]">{step.value}</span>
                                     </span>
                                 </motion.div>
                             );
                         })}
                     </div>
-                    <div className="mt-4 p-3 rounded-xl bg-black border border-white/[0.04] text-center">
-                        <p className="text-xs text-[#A7ADBB]">
+                    <div className="mt-4 p-3 rounded-xl bg-[var(--nx-surface)] border border-[var(--nx-border)] text-center">
+                        <p className="text-xs text-[var(--nx-text-muted)]">
                             Estimated <span className="text-emerald-400 font-semibold">${metrics.totalRevenue.toLocaleString()}</span> in revenue from {metrics.appointments} booked appointments
                             {avgJobValue ? ` (avg $${avgJobValue}/job)` : ''}
                         </p>
@@ -314,7 +314,7 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                     />
                     {!hasData ? (
                         <div className="h-48 flex items-center justify-center">
-                            <p className="text-xs text-neutral-600">Chart appears with call data</p>
+                            <p className="text-xs text-[var(--nx-text-faint)]">Chart appears with call data</p>
                         </div>
                     ) : (
                         <div ref={trendRef} className="h-64">
@@ -363,7 +363,7 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
 
                         {!hasData ? (
                             <div className="h-32 flex items-center justify-center">
-                                <p className="text-xs text-neutral-600">Heatmap appears with call data</p>
+                                <p className="text-xs text-[var(--nx-text-faint)]">Heatmap appears with call data</p>
                             </div>
                         ) : (
                             <div>
@@ -390,8 +390,8 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                                                 transition={{ delay: reduceMotion ? 0 : 0.1 + i * 0.035, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                                                 title={`${h.hour} — ${h.calls} calls`}
                                             >
-                                                <span className={`text-[10px] font-semibold ${hot ? "text-white" : warm ? "text-white/80" : "text-[#A7ADBB]"}`}>{h.hour}</span>
-                                                <span className={`text-[9px] ${hot ? "text-[#ffb07a]" : "text-neutral-600"}`}>{h.calls}</span>
+                                                <span className={`text-[10px] font-semibold ${hot ? "text-[var(--nx-text)]" : warm ? "text-[var(--nx-text-muted)]" : "text-[var(--nx-text-muted)]"}`}>{h.hour}</span>
+                                                <span className={`text-[9px] ${hot ? "text-[#ffb07a]" : "text-[var(--nx-text-faint)]"}`}>{h.calls}</span>
                                                 {hot && (
                                                     <span className="absolute top-1 right-1 w-1 h-1 rounded-full bg-[#ff4b00] animate-pulse" />
                                                 )}
@@ -401,11 +401,11 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                                 </div>
                                 {/* Intensity legend */}
                                 <div className="flex items-center gap-1.5 mt-3 justify-end">
-                                    <span className="text-[9px] text-neutral-600">quiet</span>
+                                    <span className="text-[9px] text-[var(--nx-text-faint)]">quiet</span>
                                     {[0.08, 0.25, 0.45].map((op) => (
                                         <span key={op} className="w-3 h-3 rounded-sm border border-[#ff4b00]/20" style={{ background: `rgba(255,75,0,${op})` }} />
                                     ))}
-                                    <span className="text-[9px] text-neutral-600">busy</span>
+                                    <span className="text-[9px] text-[var(--nx-text-faint)]">busy</span>
                                 </div>
                             </div>
                         )}
@@ -424,7 +424,7 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
 
                         {!hasData ? (
                             <div className="h-48 flex items-center justify-center">
-                                <p className="text-xs text-neutral-600">Chart appears with call data</p>
+                                <p className="text-xs text-[var(--nx-text-faint)]">Chart appears with call data</p>
                             </div>
                         ) : (
                             <>
@@ -452,8 +452,8 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                                     )}
                                     {/* Center overlay: total leads */}
                                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                        <AnimatedNumber value={metrics.capturedLeads} className="text-2xl font-bold text-white" />
-                                        <p className="text-[9px] text-[#A7ADBB] uppercase tracking-widest">total leads</p>
+                                        <AnimatedNumber value={metrics.capturedLeads} className="text-2xl font-bold text-[var(--nx-text)]" />
+                                        <p className="text-[9px] text-[var(--nx-text-muted)] uppercase tracking-widest">total leads</p>
                                     </div>
                                 </div>
 
@@ -464,12 +464,12 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                                         return (
                                             <motion.div
                                                 key={s.name}
-                                                className="p-2 rounded-lg bg-black border border-white/[0.04] overflow-hidden"
+                                                className="p-2 rounded-lg bg-[var(--nx-surface)] border border-[var(--nx-border)] overflow-hidden"
                                                 initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
                                                 animate={{ opacity: 1, y: 0 }}
                                                 transition={{ delay: reduceMotion ? 0 : 0.3 + i * 0.08, duration: 0.4 }}
                                             >
-                                                <div className="h-1 rounded-full mb-2 bg-white/5 overflow-hidden">
+                                                <div className="h-1 rounded-full mb-2 bg-[var(--nx-hover-strong)] overflow-hidden">
                                                     <motion.div
                                                         className="h-full rounded-full"
                                                         style={{ background: s.color, boxShadow: `0 0 6px ${s.color}60` }}
@@ -478,8 +478,8 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                                                         transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.35 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
                                                     />
                                                 </div>
-                                                <p className="text-xs font-medium text-white">{s.value} <span className="text-[9px] text-neutral-600">({pct}%)</span></p>
-                                                <p className="text-[9px] text-neutral-600">{s.name}</p>
+                                                <p className="text-xs font-medium text-[var(--nx-text)]">{s.value} <span className="text-[9px] text-[var(--nx-text-faint)]">({pct}%)</span></p>
+                                                <p className="text-[9px] text-[var(--nx-text-faint)]">{s.name}</p>
                                             </motion.div>
                                         );
                                     })}
@@ -499,11 +499,11 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                         stat={<AnimatedNumber value={sourceData.length} />}
                         statLabel="tracked numbers"
                     />
-                    <p className="text-xs text-[#A7ADBB] mb-6 -mt-2">See which phone numbers drive the most calls and appointments. Assign each number to a marketing channel.</p>
+                    <p className="text-xs text-[var(--nx-text-muted)] mb-6 -mt-2">See which phone numbers drive the most calls and appointments. Assign each number to a marketing channel.</p>
 
                     {!hasData ? (
                         <div className="h-32 flex items-center justify-center">
-                            <p className="text-xs text-neutral-600">Source data appears with incoming calls</p>
+                            <p className="text-xs text-[var(--nx-text-faint)]">Source data appears with incoming calls</p>
                         </div>
                     ) : (
                         <div className="space-y-3">
@@ -514,7 +514,7 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                                 return (
                                     <motion.div
                                         key={s.rawSource}
-                                        className="relative p-4 rounded-xl bg-black border overflow-hidden"
+                                        className="relative p-4 rounded-xl bg-[var(--nx-surface)] border overflow-hidden"
                                         style={{ borderColor: i === 0 ? "rgba(255,75,0,0.35)" : "rgba(255,255,255,0.04)" }}
                                         initial={{ opacity: 0, x: reduceMotion ? 0 : -12 }}
                                         animate={{ opacity: 1, x: 0 }}
@@ -526,19 +526,19 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                                         )}
                                         <div className="relative flex items-center justify-between mb-2">
                                             <div className="flex items-center gap-2">
-                                                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${i === 0 ? "bg-[#ff4b00]/20 text-[#ff4b00]" : "bg-neutral-500/20 text-[#A7ADBB]"}`}>
+                                                <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${i === 0 ? "bg-[#ff4b00]/20 text-[#ff4b00]" : "bg-neutral-500/20 text-[var(--nx-text-muted)]"}`}>
                                                     #{i + 1}
                                                 </span>
-                                                <span className="text-xs font-medium text-white">{s.source}</span>
+                                                <span className="text-xs font-medium text-[var(--nx-text)]">{s.source}</span>
                                             </div>
-                                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-[#A7ADBB] ml-auto">
+                                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-[var(--nx-text-muted)] ml-auto">
                                                 <span>{s.calls} calls</span>
                                                 <span>{s.appointments} appts</span>
                                                 <span className={s.conversionRate > 0 ? "text-emerald-400" : ""}>{s.conversionRate}% conv</span>
                                             </div>
                                         </div>
                                         {/* Calls track (gradient sweep) */}
-                                        <div className="relative w-full bg-black rounded-full h-2.5 border border-white/5 overflow-hidden">
+                                        <div className="relative w-full bg-[var(--nx-surface)] rounded-full h-2.5 border border-[var(--nx-border-strong)] overflow-hidden">
                                             <motion.div
                                                 className="h-full rounded-full bg-gradient-to-r from-[#ff4b00] via-[#ff6a2a] to-[#ff8a4d]"
                                                 style={{ boxShadow: i === 0 ? "0 0 14px rgba(255,75,0,0.5)" : "0 0 8px rgba(255,75,0,0.2)" }}
@@ -562,8 +562,8 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                     )}
 
                     {/* Tip */}
-                    <div className="mt-4 p-3 rounded-xl bg-black border border-white/[0.04]">
-                        <p className="text-[10px] text-[#A7ADBB] leading-relaxed">
+                    <div className="mt-4 p-3 rounded-xl bg-[var(--nx-surface)] border border-[var(--nx-border)]">
+                        <p className="text-[10px] text-[var(--nx-text-muted)] leading-relaxed">
                             Put a different number on each marketing channel (website, Google Ads, yard signs, truck wraps). Now you know exactly which ones produce calls and appointments.
                         </p>
                     </div>
@@ -618,8 +618,8 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                             </svg>
                             {/* Center readout */}
                             <div className="absolute inset-x-0 bottom-0 flex flex-col items-center">
-                                <AnimatedNumber value={metrics.aiPerformance} format={(n) => `${n}%`} className="text-3xl font-bold text-white" />
-                                <p className="text-[9px] text-[#A7ADBB] uppercase tracking-widest">autonomy</p>
+                                <AnimatedNumber value={metrics.aiPerformance} format={(n) => `${n}%`} className="text-3xl font-bold text-[var(--nx-text)]" />
+                                <p className="text-[9px] text-[var(--nx-text-muted)] uppercase tracking-widest">autonomy</p>
                             </div>
                         </div>
                     </div>
@@ -627,13 +627,13 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                     <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-4 gap-4">
                         {[
                             { value: metrics.aiPerformance, suffix: "%", color: "text-emerald-400", label: "Self-Handled" },
-                            { value: metrics.emergencies, suffix: "", color: "text-rose-400", label: "Emergencies" },
+                            { value: metrics.emergencies, suffix: "", color: "text-rose-500", label: "Emergencies" },
                             { value: metrics.capturedLeads, suffix: "", color: "text-amber-400", label: "Leads Captured" },
                             { value: metrics.conversionRate, suffix: "%", color: "text-[#ff4b00]", label: "Conversion" },
                         ].map((tile, i) => (
                             <motion.div
                                 key={tile.label}
-                                className="p-4 rounded-xl bg-black border border-white/[0.04] text-center"
+                                className="p-4 rounded-xl bg-[var(--nx-surface)] border border-[var(--nx-border)] text-center"
                                 initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: reduceMotion ? 0 : 0.15 + i * 0.08, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
@@ -641,12 +641,12 @@ export default function PremiumAnalytics({ calls, businessType, avgJobValue: use
                                 <p className={`text-xl font-semibold ${tile.color}`}>
                                     <AnimatedNumber value={tile.value} format={(n) => `${n}${tile.suffix}`} />
                                 </p>
-                                <p className="text-[10px] text-[#A7ADBB] mt-1">{tile.label}</p>
+                                <p className="text-[10px] text-[var(--nx-text-muted)] mt-1">{tile.label}</p>
                             </motion.div>
                         ))}
                     </div>
 
-                    <p className="text-[10px] text-neutral-600 mt-4 text-center">
+                    <p className="text-[10px] text-[var(--nx-text-faint)] mt-4 text-center">
                         {metrics.aiPerformance >= 90
                             ? "Excellent — AI handles almost everything independently"
                         : metrics.aiPerformance >= 70

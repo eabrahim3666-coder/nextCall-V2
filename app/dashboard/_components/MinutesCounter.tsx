@@ -59,21 +59,21 @@ export default function MinutesCounter({
             <button
                 type="button"
                 onClick={() => setOpen(!open)}
-                className={`flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border transition-all ${low ? "bg-rose-500/10 border-rose-500/30 text-rose-400" : "bg-black border-white/5 text-[#A7ADBB] hover:text-white"}`}
+                className={`flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border transition-all ${low ? "bg-rose-500/10 border-rose-500/30 text-rose-500" : "bg-[var(--nx-surface)] border-[var(--nx-border)] text-[var(--nx-text-muted)] hover:text-[var(--nx-text)]"}`}
             >
                 <span>{used}</span>
-                <span className="text-neutral-600">/</span>
+                <span className="text-[var(--nx-text-faint)]">/</span>
                 <span>{limit}</span>
-                <span className={`w-1.5 h-1.5 rounded-full ${low ? "bg-rose-400 animate-pulse" : "bg-neutral-600"}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${low ? "bg-rose-400 animate-pulse" : "bg-[var(--nx-text-faint)]"}`} />
             </button>
 
             {open && (
-                <div className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1.5rem)] bg-[#0c0c0c] border border-white/5 rounded-2xl p-5 shadow-2xl z-50">
-                    <p className="text-sm font-semibold text-white mb-1">Minutes</p>
-                    <p className="text-xs text-[#A7ADBB] mb-4">
+                <div className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1.5rem)] bg-[var(--nx-surface-2)] border border-[var(--nx-border)] rounded-2xl p-5 shadow-2xl z-50">
+                    <p className="text-sm font-semibold text-[var(--nx-text)] mb-1">Minutes</p>
+                    <p className="text-xs text-[var(--nx-text-muted)] mb-4">
                         {used} of {limit} min used ({percent}%)
                     </p>
-                    <div className="w-full bg-black rounded-full h-2 mb-4">
+                    <div className="w-full bg-[var(--nx-hover-strong)] rounded-full h-2 mb-4">
                         <div
                             className={`h-2 rounded-full transition-all ${low ? "bg-rose-500" : "bg-[#ff4b00]"}`}
                             style={{ width: `${percent}%` }}
@@ -81,15 +81,15 @@ export default function MinutesCounter({
                     </div>
                     {paddleCustomerId && planType !== "trial" && (
                         <>
-                            <p className="text-xs font-medium text-white mb-2">Buy more minutes</p>
+                            <p className="text-xs font-medium text-[var(--nx-text)] mb-2">Buy more minutes</p>
                             <div className="flex items-center gap-2">
                                 <select
                                     value={minutes}
                                     onChange={(e) => setMinutes(Number(e.target.value))}
-                                    className="flex-1 bg-black border border-white/5 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none"
+                                    className="flex-1 bg-[var(--nx-surface)] border border-[var(--nx-border)] rounded-lg px-2 py-1.5 text-xs text-[var(--nx-text)] focus:outline-none"
                                 >
                                     {purchaseOptions.map(n => (
-                                        <option key={n} value={n} className="bg-[#0a0a0a]">
+                                        <option key={n} value={n} className="bg-[var(--nx-surface-2)]">
                                             {n} min — ${minutePackPrice(n).toFixed(2)}
                                         </option>
                                     ))}
@@ -103,16 +103,16 @@ export default function MinutesCounter({
                                     {loading ? "..." : "Buy"}
                                 </button>
                             </div>
-                            <a href="/dashboard/settings?focus=billing" className="block mt-3 text-[10px] text-neutral-600 hover:text-white transition-colors">
+                            <a href="/dashboard/settings?focus=billing" className="block mt-3 text-[10px] text-[var(--nx-text-faint)] hover:text-[var(--nx-text)] transition-colors">
                                 Manage in Settings →
                             </a>
                         </>
                     )}
                     {!paddleCustomerId && (
-                        <p className="text-[10px] text-amber-400">Subscribe to a plan to buy minutes.</p>
+                        <p className="text-[10px] text-amber-500">Subscribe to a plan to buy minutes.</p>
                     )}
                     {paddleCustomerId && planType === "trial" && (
-                        <p className="text-[10px] text-amber-400">Upgrade to a paid plan to buy minutes.</p>
+                        <p className="text-[10px] text-amber-500">Upgrade to a paid plan to buy minutes.</p>
                     )}
                 </div>
             )}

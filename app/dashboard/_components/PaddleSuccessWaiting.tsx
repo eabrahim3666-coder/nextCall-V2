@@ -21,8 +21,8 @@ export default function PaddleSuccessWaiting({ transactionId }: { transactionId:
     return (
         <div className="min-h-[80vh] flex flex-col items-center justify-center text-center px-4">
             <div className="w-16 h-16 border-4 border-[#ff4b00]/20 border-t-indigo-500 rounded-full animate-spin mb-6"></div>
-            <h2 className="text-2xl font-semibold text-white tracking-tight mb-2">Preparing your AI...</h2>
-            <p className="text-sm text-[#A7ADBB] max-w-sm">We are finalizing your subscription. Please wait a moment...</p>
+            <h2 className="text-2xl font-semibold text-[var(--nx-text)] tracking-tight mb-2">Preparing your AI...</h2>
+            <p className="text-sm text-[var(--nx-text-muted)] max-w-sm">We are finalizing your subscription. Please wait a moment...</p>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-neutral-500">
                 Paddle will email a receipt to the address you used at checkout. Keep it for
                 your records. You can download invoices or cancel anytime in Settings → Billing.

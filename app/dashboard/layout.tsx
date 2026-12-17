@@ -15,6 +15,9 @@ import { getComplianceRecord } from "@/lib/sms-compliance";
 import { computeSetupProgress, type SetupProgress } from "@/lib/setup-progress";
 import SetupProgressSidebar from "./_components/SetupProgressSidebar";
 import DisableLenis from "./_components/DisableLenis";
+import ThemeProvider from "./_components/ThemeProvider";
+import ThemeToggle from "./_components/ThemeToggle";
+import SidebarCollapse from "./_components/SidebarCollapse";
 
 export const dynamic = "force-dynamic";
 
@@ -44,9 +47,10 @@ export default async function DashboardLayout({
     }
 
     return (
-        <div className="min-h-screen overflow-x-clip bg-black dashboard-root">
+        <ThemeProvider>
+        <div className="nx-shell min-h-screen overflow-x-clip bg-[var(--nx-page)] text-[var(--nx-text)] dashboard-root">
             <DisableLenis />
-            <nav className="bg-black/40 backdrop-blur-xl border-b border-white/10 px-3 sm:px-6 py-3 flex justify-between items-center gap-2 sticky top-0 z-50">
+            <nav className="bg-[var(--nx-header-bg)] backdrop-blur-xl border-b border-[var(--nx-border)] px-3 sm:px-6 py-3 flex justify-between items-center gap-2 sticky top-0 z-50">
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                     <Link href="/dashboard" className="flex items-center shrink-0">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -63,6 +67,7 @@ export default async function DashboardLayout({
                 </div>
 
                 <div className="flex items-center gap-1.5 sm:gap-4 min-w-0">
+                    <ThemeToggle />
                     {isActiveBusiness && <NotificationBell />}
                     {isActiveBusiness && business && (
                         <MinutesCounter
@@ -75,7 +80,7 @@ export default async function DashboardLayout({
                     {isActiveBusiness && (
                         <div className="hidden sm:flex"><AIStatusPill isActive={isAIActive} /></div>
                     )}
-                    <span className="text-sm text-[#C3C9D6] hidden lg:block">
+                    <span className="text-sm text-[var(--nx-text-2)] hidden lg:block">
                         {user?.firstName || user?.username}&apos;s Dashboard
                     </span>
                     <UserButton appearance={{ elements: { avatarBox: "w-8 h-8" } }} />
@@ -83,8 +88,8 @@ export default async function DashboardLayout({
             </nav>
 
             <div className="flex min-h-[calc(100vh-56px)]">
-                {/* Left sidebar — desktop */}
-                <aside className="hidden md:flex w-64 shrink-0 border-r border-white/5 bg-black/20 p-4 sticky top-[56px] h-[calc(100vh-56px)] flex-col overflow-y-auto">
+                {/* Left sidebar — desktop, collapsible and themed */}
+                <SidebarCollapse>
                     {isActiveBusiness && (
                         <NavLinks
                             vertical
@@ -94,7 +99,7 @@ export default async function DashboardLayout({
                     {setup && !setup.allDone && (
                         <SetupProgressSidebar setup={setup} />
                     )}
-                </aside>
+                </SidebarCollapse>
 
                 <main className="flex-1 p-3 sm:p-6 pb-0 flex flex-col min-w-0">
                     <div className="flex-1">
@@ -108,14 +113,14 @@ export default async function DashboardLayout({
                     </div>
 
                 {isActiveBusiness && (
-                    <div className="mt-12 pt-6 pb-4 border-t border-white/5">
-                        <div className="flex flex-col md:flex-row justify-between items-center gap-2 text-xs text-neutral-600">
+                    <div className="mt-12 pt-6 pb-4 border-t border-[var(--nx-border)]">
+                        <div className="flex flex-col md:flex-row justify-between items-center gap-2 text-xs text-[var(--nx-text-faint)]">
                             <p>© {new Date().getFullYear()} NextCall. All rights reserved. Trade License TRAD/BCC/30653/2026.</p>
                             <div className="flex gap-4">
-                                <Link href="/dashboard/docs" className="hover:text-white transition-colors">Documentation</Link>
-                                <Link href="/dashboard/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-                                <Link href="/dashboard/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-                                <Link href="/dashboard/support" className="hover:text-white transition-colors">Support</Link>
+                                <Link href="/dashboard/docs" className="hover:text-[var(--nx-text)] transition-colors">Documentation</Link>
+                                <Link href="/dashboard/terms" className="hover:text-[var(--nx-text)] transition-colors">Terms of Service</Link>
+                                <Link href="/dashboard/privacy" className="hover:text-[var(--nx-text)] transition-colors">Privacy Policy</Link>
+                                <Link href="/dashboard/support" className="hover:text-[var(--nx-text)] transition-colors">Support</Link>
                             </div>
                         </div>
                     </div>
@@ -129,5 +134,6 @@ export default async function DashboardLayout({
 
             {isActiveBusiness && business && <ActivityFeed businessId={userId} />}
         </div>
+        </ThemeProvider>
     );
 }

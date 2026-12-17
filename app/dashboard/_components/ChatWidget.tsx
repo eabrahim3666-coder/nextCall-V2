@@ -143,40 +143,40 @@ export default function ChatWidget({ businessId }: { businessId: string }) {
     return (
         <div className="fixed bottom-6 right-6 z-[9990] flex flex-col items-end gap-3">
             {open && (
-                <div className="w-80 sm:w-96 h-[28rem] bg-[#0c0c0c] border border-white/5 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-3 border-b border-white/5 bg-black">
+                <div className="w-80 sm:w-96 h-[28rem] bg-[var(--nx-surface-2)] border border-[var(--nx-border-strong)] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+                    <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--nx-border-strong)] bg-[var(--nx-surface)]">
                         <div className="flex items-center gap-2.5">
                             <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#ff4b00]/10 border border-[#ff4b00]/20">
                                 <MessageCircle className="h-4 w-4 text-[#ff4b00]" />
                             </div>
                             <div>
-                                <p className="text-sm font-semibold text-white">Support Chat</p>
-                                <p className="text-[10px] text-[#A7ADBB]">Our team replies here</p>
+                                <p className="text-sm font-semibold text-[var(--nx-text)]">Support Chat</p>
+                                <p className="text-[10px] text-[var(--nx-text-muted)]">Our team replies here</p>
                             </div>
                         </div>
-                        <button onClick={() => setOpen(false)} className="text-[#A7ADBB] hover:text-white transition-colors">
+                        <button onClick={() => setOpen(false)} className="text-[var(--nx-text-muted)] hover:text-[var(--nx-text)] transition-colors">
                             <X className="h-4 w-4" />
                         </button>
                     </div>
 
                     <div ref={listRef} className="flex-1 overflow-y-auto p-4 space-y-3">
                         {messages.length === 0 && (
-                            <p className="text-center text-xs text-neutral-600 mt-10">No messages yet. Ask us anything — we reply from the support team.</p>
+                            <p className="text-center text-xs text-[var(--nx-text-faint)] mt-10">No messages yet. Ask us anything — we reply from the support team.</p>
                         )}
                         {messages.map((m) => (
                             <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-                                <div className={`max-w-[85%] px-3.5 py-2 rounded-2xl text-sm leading-relaxed ${m.role === "user" ? "bg-indigo-600 text-white rounded-br-md" : m.role === "error" ? "bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-bl-md" : "bg-white/[0.06] border border-white/5 text-neutral-200 rounded-bl-md"}`}>
+                                <div className={`max-w-[85%] px-3.5 py-2 rounded-2xl text-sm leading-relaxed ${m.role === "user" ? "bg-indigo-600 text-white rounded-br-md" : m.role === "error" ? "bg-rose-500/10 border border-rose-500/20 text-rose-500 rounded-bl-md" : "bg-white/[0.06] border border-[var(--nx-border-strong)] text-neutral-200 rounded-bl-md"}`}>
                                     {m.photo && (
                                         <img src={m.photo} alt="photo" className="rounded-lg max-h-48 w-auto mb-1.5" />
                                     )}
                                     <p className="whitespace-pre-wrap break-words">{m.content}</p>
-                                    <p className={`text-[10px] mt-1 ${m.role === "user" ? "text-indigo-200/70" : "text-neutral-600"}`}>{new Date(m.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</p>
+                                    <p className={`text-[10px] mt-1 ${m.role === "user" ? "text-indigo-200/70" : "text-[var(--nx-text-faint)]"}`}>{new Date(m.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</p>
                                 </div>
                             </div>
                         ))}
                     </div>
 
-                    <div className="p-3 border-t border-white/5 flex items-center gap-2">
+                    <div className="p-3 border-t border-[var(--nx-border-strong)] flex items-center gap-2">
                         <input
                             ref={fileRef}
                             type="file"
@@ -187,7 +187,7 @@ export default function ChatWidget({ businessId }: { businessId: string }) {
                         <button
                             onClick={() => fileRef.current?.click()}
                             disabled={sending}
-                            className="text-[#A7ADBB] hover:text-white disabled:opacity-30 transition-colors p-1.5"
+                            className="text-[var(--nx-text-muted)] hover:text-[var(--nx-text)] disabled:opacity-30 transition-colors p-1.5"
                             title="Send a photo"
                         >
                             <ImagePlus className="h-5 w-5" />
@@ -197,7 +197,7 @@ export default function ChatWidget({ businessId }: { businessId: string }) {
                             onChange={(e) => setInput(e.target.value)}
                             onKeyDown={(e) => e.key === "Enter" && send()}
                             placeholder="Type a message..."
-                            className="flex-1 bg-black border border-white/5 rounded-lg px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-indigo-500/50"
+                            className="flex-1 bg-[var(--nx-surface)] border border-[var(--nx-border-strong)] rounded-lg px-3 py-2 text-sm text-[var(--nx-text)] placeholder:text-[var(--nx-text-faint)] focus:outline-none focus:border-indigo-500/50"
                         />
                         <button
                             onClick={() => send()}
@@ -217,7 +217,7 @@ export default function ChatWidget({ businessId }: { businessId: string }) {
             >
                 <MessageCircle className="h-6 w-6" />
                 {unread > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 border-2 border-[#0a0a0a] text-white text-[10px] font-bold flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 border-2 border-[#0a0a0a] text-[var(--nx-text)] text-[10px] font-bold flex items-center justify-center">
                         {unread > 9 ? "9+" : unread}
                     </span>
                 )}

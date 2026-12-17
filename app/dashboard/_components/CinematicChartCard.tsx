@@ -28,7 +28,7 @@ export default function CinematicChartCard({
         <Reveal direction="up" delay={delay} className={className}>
             <div
                 className={cn(
-                    "relative overflow-hidden rounded-2xl border border-white/5 bg-black",
+                    "relative overflow-hidden rounded-2xl border border-[var(--nx-border-strong)] bg-[var(--nx-surface)]",
                     padding === "lg" ? "p-8" : "p-6"
                 )}
             >

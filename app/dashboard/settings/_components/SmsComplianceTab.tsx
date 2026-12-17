@@ -113,9 +113,9 @@ const MESSAGE_VOLUMES = [
     { value: "5000", label: "5,000+ texts / month" },
 ];
 
-const inputClass = "w-full bg-black border border-white/5 rounded-xl px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-all";
-const labelClass = "block text-[10px] uppercase tracking-wider text-[#A7ADBB] mb-1.5";
-const cardClass = "bg-black border border-white/5 rounded-2xl p-8";
+const inputClass = "w-full bg-[var(--nx-surface)] border border-[var(--nx-border-strong)] rounded-xl px-4 py-3 text-sm text-[var(--nx-text)] placeholder:text-[var(--nx-text-faint)] focus:outline-none focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/30 transition-all";
+const labelClass = "block text-[10px] uppercase tracking-wider text-[var(--nx-text-muted)] mb-1.5";
+const cardClass = "bg-[var(--nx-surface)] border border-[var(--nx-border-strong)] rounded-2xl p-8";
 
 function Section({ step, title, children, defaultOpen = false }: { step: string; title: string; children: React.ReactNode; defaultOpen?: boolean }) {
     const [open, setOpen] = useState(defaultOpen);
@@ -123,8 +123,8 @@ function Section({ step, title, children, defaultOpen = false }: { step: string;
         <div className={cardClass}>
             <button type="button" onClick={() => setOpen(!open)} className="w-full flex items-center gap-3 text-left">
                 <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#ff4b00]/20 border border-[#ff4b00]/30 text-[10px] font-bold text-[#ff4b00] flex-shrink-0">{step}</span>
-                <span className="text-sm font-semibold text-white flex-1">{title}</span>
-                <span className={`text-[#A7ADBB] text-xs transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
+                <span className="text-sm font-semibold text-[var(--nx-text)] flex-1">{title}</span>
+                <span className={`text-[var(--nx-text-muted)] text-xs transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
             </button>
             {open && <div className="mt-6 space-y-5">{children}</div>}
         </div>
@@ -258,8 +258,8 @@ export default function SmsComplianceTab() {
                         <CheckCircle2 className="w-6 h-6 text-emerald-400" />
                     </div>
                     <div>
-                        <h2 className="text-lg font-semibold text-white">Business SMS is verified & active</h2>
-                        <p className="text-xs text-[#A7ADBB] mt-1 leading-relaxed">
+                        <h2 className="text-lg font-semibold text-[var(--nx-text)]">Business SMS is verified & active</h2>
+                        <p className="text-xs text-[var(--nx-text-muted)] mt-1 leading-relaxed">
                             Your toll-free number <span className="text-emerald-400 font-medium">{compliance?.tollfree_number || "—"}</span> passed
                             Twilio&apos;s Toll-Free Verification. Appointment reminders, missed-call follow-ups, review requests and
                             AI text replies are all live.
@@ -267,7 +267,7 @@ export default function SmsComplianceTab() {
                     </div>
                 </div>
                 <div className="flex items-center gap-3 pt-2">
-                    <button type="button" onClick={refresh} disabled={refreshing} className="flex items-center gap-2 text-xs text-[#A7ADBB] hover:text-white transition-colors">
+                    <button type="button" onClick={refresh} disabled={refreshing} className="flex items-center gap-2 text-xs text-[var(--nx-text-muted)] hover:text-[var(--nx-text)] transition-colors">
                         <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} /> Check status
                     </button>
                 </div>
@@ -285,8 +285,8 @@ export default function SmsComplianceTab() {
                         <Clock className="w-6 h-6 text-[#ff4b00]" />
                     </div>
                     <div>
-                        <h2 className="text-lg font-semibold text-white">Verification in progress</h2>
-                        <p className="text-xs text-[#A7ADBB] mt-1 leading-relaxed">
+                        <h2 className="text-lg font-semibold text-[var(--nx-text)]">Verification in progress</h2>
+                        <p className="text-xs text-[var(--nx-text-muted)] mt-1 leading-relaxed">
                             We&apos;ve submitted your toll-free number <span className="text-[#ff4b00] font-medium">{compliance?.tollfree_number || "—"}</span> to Twilio
                             for Toll-Free SMS verification. Twilio typically reviews in 2–3 business days — you&apos;ll also get an email at
                             your notification address. Your status auto-updates here.
@@ -311,11 +311,11 @@ export default function SmsComplianceTab() {
                 <div className="p-6 rounded-2xl bg-rose-500/[0.06] border border-rose-500/20">
                     <div className="flex items-start gap-4">
                         <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex-shrink-0">
-                            <XCircle className="w-6 h-6 text-rose-400" />
+                            <XCircle className="w-6 h-6 text-rose-500" />
                         </div>
                         <div className="flex-1">
-                            <h2 className="text-lg font-semibold text-white">Verification needs your attention</h2>
-                            <p className="text-xs text-[#A7ADBB] mt-1 leading-relaxed">
+                            <h2 className="text-lg font-semibold text-[var(--nx-text)]">Verification needs your attention</h2>
+                            <p className="text-xs text-[var(--nx-text-muted)] mt-1 leading-relaxed">
                                 Twilio couldn&apos;t approve SMS on <span className="text-rose-300 font-medium">{compliance?.tollfree_number || "your number"}</span>.
                                 {editable && !expired ? " Fix the issues below and we'll resubmit — no need to re-enter everything." : " We can start a fresh application."}
                             </p>
@@ -335,7 +335,7 @@ export default function SmsComplianceTab() {
                 </div>
                 {!showForm && (
                     <div className="flex gap-3">
-                        <button type="button" onClick={() => setShowForm(true)} className="bg-white text-black text-sm font-medium px-6 py-2.5 rounded-full hover:bg-neutral-200 transition-colors">
+                        <button type="button" onClick={() => setShowForm(true)} className="bg-[var(--nx-hover-strong)] text-black text-sm font-medium px-6 py-2.5 rounded-full hover:bg-neutral-200 transition-colors">
                             {editable && !expired ? "Fix & resubmit" : "Start a new application"}
                         </button>
                     </div>
@@ -355,14 +355,14 @@ export default function SmsComplianceTab() {
                         <ShieldCheck className="w-6 h-6 text-amber-400" />
                     </div>
                     <div>
-                        <h2 className="text-lg font-semibold text-white">Business SMS — almost there</h2>
-                        <p className="text-xs text-[#A7ADBB] mt-1 leading-relaxed">
+                        <h2 className="text-lg font-semibold text-[var(--nx-text)]">Business SMS — almost there</h2>
+                        <p className="text-xs text-[var(--nx-text-muted)] mt-1 leading-relaxed">
                             Something went wrong while submitting your verification. Please try again in a few minutes — your details are saved.
                         </p>
                     </div>
                 </div>
                 <div className="flex gap-3">
-                    <button type="button" onClick={() => setShowForm(true)} className="bg-white text-black text-sm font-medium px-6 py-2.5 rounded-full hover:bg-neutral-200 transition-colors">Try again</button>
+                    <button type="button" onClick={() => setShowForm(true)} className="bg-[var(--nx-hover-strong)] text-black text-sm font-medium px-6 py-2.5 rounded-full hover:bg-neutral-200 transition-colors">Try again</button>
                 </div>
                 {showForm && <ComplianceForm form={form} update={update} toggleCategory={toggleCategory} submitting={submitting} onSubmit={submit} error={error} fieldErrors={fieldErrors} />}
             </div>
@@ -381,8 +381,8 @@ export default function SmsComplianceTab() {
                         <MessageSquareText className="w-6 h-6 text-[#ff4b00]" />
                     </div>
                     <div className="flex-1">
-                        <h2 className="text-lg font-semibold text-white">Enable Business SMS</h2>
-                        <p className="text-xs text-[#A7ADBB] mt-1 leading-relaxed">
+                        <h2 className="text-lg font-semibold text-[var(--nx-text)]">Enable Business SMS</h2>
+                        <p className="text-xs text-[var(--nx-text-muted)] mt-1 leading-relaxed">
                             Unlock texting from your business number: appointment reminders, missed-call follow-ups, review requests
                             and AI text replies. US regulators require a one-time verification of your business before texts can go out —
                             we handle the whole process for you, you just answer a few questions.
@@ -395,14 +395,14 @@ export default function SmsComplianceTab() {
                         { t: "2. Show how you text", d: "What you send, how customers agree, a sample message" },
                         { t: "3. We submit to Twilio", d: "Auto-submitted. Approved in ~2–3 business days" },
                     ].map((s) => (
-                        <div key={s.t} className="p-4 rounded-xl bg-black border border-white/5">
-                            <p className="text-xs font-semibold text-white">{s.t}</p>
-                            <p className="text-[11px] text-[#A7ADBB] mt-1 leading-relaxed">{s.d}</p>
+                        <div key={s.t} className="p-4 rounded-xl bg-[var(--nx-surface)] border border-[var(--nx-border-strong)]">
+                            <p className="text-xs font-semibold text-[var(--nx-text)]">{s.t}</p>
+                            <p className="text-[11px] text-[var(--nx-text-muted)] mt-1 leading-relaxed">{s.d}</p>
                         </div>
                     ))}
                 </div>
                 <div className="pt-1">
-                    <button type="button" onClick={() => setShowForm(true)} className="bg-white text-black text-sm font-medium px-8 py-3 rounded-full hover:bg-neutral-200 transition-colors">
+                    <button type="button" onClick={() => setShowForm(true)} className="bg-[var(--nx-hover-strong)] text-black text-sm font-medium px-8 py-3 rounded-full hover:bg-neutral-200 transition-colors">
                         Get started
                     </button>
                 </div>
@@ -448,9 +448,9 @@ function ComplianceForm({ form, update, toggleCategory, submitting, onSubmit, er
                         <label className={labelClass}>Business type *</label>
                         <select value={form.businessType} onChange={(e) => update("businessType", e.target.value)} className={inputClass}>
                             <option value="">Select…</option>
-                            {BUSINESS_TYPES.map((o) => <option key={o.value} value={o.value} className="bg-[#0a0a0a]">{o.label}</option>)}
+                            {BUSINESS_TYPES.map((o) => <option key={o.value} value={o.value} className="bg-[var(--nx-surface-2)]">{o.label}</option>)}
                         </select>
-                        {form.businessType && <p className="text-[10px] text-neutral-600 mt-1.5">{BUSINESS_TYPES.find((b) => b.value === form.businessType)?.desc}</p>}
+                        {form.businessType && <p className="text-[10px] text-[var(--nx-text-faint)] mt-1.5">{BUSINESS_TYPES.find((b) => b.value === form.businessType)?.desc}</p>}
                     </div>
                     {!soleProprietor && (
                         <>
@@ -462,7 +462,7 @@ function ComplianceForm({ form, update, toggleCategory, submitting, onSubmit, er
                                 <label className={labelClass}>Registration authority *</label>
                                 <select value={form.registrationAuthority} onChange={(e) => update("registrationAuthority", e.target.value)} className={inputClass}>
                                     <option value="">Select…</option>
-                                    {REGISTRATION_AUTHORITIES.map((o) => <option key={o.value} value={o.value} className="bg-[#0a0a0a]">{o.label}</option>)}
+                                    {REGISTRATION_AUTHORITIES.map((o) => <option key={o.value} value={o.value} className="bg-[var(--nx-surface-2)]">{o.label}</option>)}
                                 </select>
                             </div>
                             <div className="md:col-span-2"><label className={labelClass}>Registration country *</label><input value={form.registrationCountry} onChange={(e) => update("registrationCountry", e.target.value)} placeholder="US" className={inputClass} /></div>
@@ -493,9 +493,9 @@ function ComplianceForm({ form, update, toggleCategory, submitting, onSubmit, er
                         {USE_CASES.map((u) => {
                             const active = form.useCaseCategories.includes(u.value);
                             return (
-                                <button key={u.value} type="button" onClick={() => toggleCategory(u.value)} className={`p-4 rounded-xl border text-left transition-all ${active ? "bg-[#ff4b00]/15 border-indigo-500/40" : "bg-black border-white/5 hover:border-white/20"}`}>
-                                    <span className={`text-sm font-medium ${active ? "text-[#ff4b00]" : "text-neutral-300"}`}>{u.label}</span>
-                                    <p className="text-[10px] text-[#A7ADBB] mt-1 leading-relaxed">{u.desc}</p>
+                                <button key={u.value} type="button" onClick={() => toggleCategory(u.value)} className={`p-4 rounded-xl border text-left transition-all ${active ? "bg-[#ff4b00]/15 border-indigo-500/40" : "bg-[var(--nx-surface)] border-[var(--nx-border-strong)] hover:border-[var(--nx-border-strong)]"}`}>
+                                    <span className={`text-sm font-medium ${active ? "text-[#ff4b00]" : "text-[var(--nx-text-2)]"}`}>{u.label}</span>
+                                    <p className="text-[10px] text-[var(--nx-text-muted)] mt-1 leading-relaxed">{u.desc}</p>
                                 </button>
                             );
                         })}
@@ -509,9 +509,9 @@ function ComplianceForm({ form, update, toggleCategory, submitting, onSubmit, er
                         {OPT_IN_TYPES.map((o) => {
                             const active = form.optInType === o.value;
                             return (
-                                <button key={o.value} type="button" onClick={() => update("optInType", o.value)} className={`p-4 rounded-xl border text-left transition-all ${active ? "bg-[#ff4b00]/15 border-indigo-500/40" : "bg-black border-white/5 hover:border-white/20"}`}>
-                                    <span className={`text-sm font-medium ${active ? "text-[#ff4b00]" : "text-neutral-300"}`}>{o.label}</span>
-                                    <p className="text-[10px] text-[#A7ADBB] mt-1">{o.desc}</p>
+                                <button key={o.value} type="button" onClick={() => update("optInType", o.value)} className={`p-4 rounded-xl border text-left transition-all ${active ? "bg-[#ff4b00]/15 border-indigo-500/40" : "bg-[var(--nx-surface)] border-[var(--nx-border-strong)] hover:border-[var(--nx-border-strong)]"}`}>
+                                    <span className={`text-sm font-medium ${active ? "text-[#ff4b00]" : "text-[var(--nx-text-2)]"}`}>{o.label}</span>
+                                    <p className="text-[10px] text-[var(--nx-text-muted)] mt-1">{o.desc}</p>
                                 </button>
                             );
                         })}
@@ -537,7 +537,7 @@ function ComplianceForm({ form, update, toggleCategory, submitting, onSubmit, er
                 <div>
                     <label className={labelClass}>Monthly text volume *</label>
                     <select value={form.messageVolume} onChange={(e) => update("messageVolume", e.target.value)} className={inputClass}>
-                        {MESSAGE_VOLUMES.map((o) => <option key={o.value} value={o.value} className="bg-[#0a0a0a]">{o.label}</option>)}
+                        {MESSAGE_VOLUMES.map((o) => <option key={o.value} value={o.value} className="bg-[var(--nx-surface-2)]">{o.label}</option>)}
                     </select>
                 </div>
             </Section>
@@ -563,8 +563,8 @@ function ComplianceForm({ form, update, toggleCategory, submitting, onSubmit, er
             )}
 
             <div className="flex justify-end gap-3 pt-2">
-                <button type="button" onClick={() => { if (typeof window !== "undefined") window.location.reload(); }} className="text-sm text-[#A7ADBB] hover:text-white transition-colors px-6 py-3">Cancel</button>
-                <button type="button" onClick={onSubmit} disabled={submitting} className="bg-white text-black text-sm font-medium px-8 py-3 rounded-full hover:bg-neutral-200 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
+                <button type="button" onClick={() => { if (typeof window !== "undefined") window.location.reload(); }} className="text-sm text-[var(--nx-text-muted)] hover:text-[var(--nx-text)] transition-colors px-6 py-3">Cancel</button>
+                <button type="button" onClick={onSubmit} disabled={submitting} className="bg-[var(--nx-hover-strong)] text-black text-sm font-medium px-8 py-3 rounded-full hover:bg-neutral-200 transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
                     {submitting ? "Submitting…" : editing ? "Resubmit for review" : "Submit for verification"}
                 </button>
             </div>

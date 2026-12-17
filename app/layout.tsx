@@ -28,6 +28,14 @@ export default function RootLayout({
     <ClerkProvider publishableKey={clerkPubKey}>
       <html lang="en" suppressHydrationWarning className="overflow-x-clip">
         <head>
+          {/* Dashboard theme boot: runs before first paint so a light-theme
+              user never sees a black flash. Kept inline and tiny on purpose;
+              the ThemeProvider reads the result after mount. */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){try{var s=localStorage.getItem("nextcall:theme");var t=(s==="light"||s==="dark")?s:"dark";var r=document.documentElement;r.classList.toggle("dark",t==="dark");r.classList.toggle("light",t==="light");r.style.colorScheme=t;}catch(e){document.documentElement.classList.add("dark");}})();`,
+            }}
+          />
           {/* eslint-disable-next-line @next/next/no-page-custom-font */}
           <link
             href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"

@@ -7,6 +7,55 @@
   body { overflow-x: clip; }
 }
 
+/* ============ DASHBOARD THEME TOKENS ============
+   The dashboard shipped as dark-only: hard-coded `bg-black`, `text-white`
+   and `border-white/5` everywhere. On top of that, this project has no
+   Tailwind `dark:` variant, so the `.dark` class could not be used to flip
+   anything. A light theme therefore only needs the handful of surface
+   tokens below — every converted element reads them instead of a literal. */
+:root,
+.dark {
+  --nx-page: #050505;
+  --nx-surface: #000000;
+  --nx-surface-2: #0a0a0a;
+  --nx-border: rgba(255, 255, 255, 0.06);
+  --nx-border-strong: rgba(255, 255, 255, 0.12);
+  --nx-text: #ffffff;
+  --nx-text-2: #c3c9d6;
+  --nx-text-muted: #a7adbb;
+  --nx-text-faint: #6b7280;
+  --nx-hover: rgba(255, 255, 255, 0.05);
+  --nx-hover-strong: rgba(255, 255, 255, 0.09);
+  --nx-header-bg: rgba(0, 0, 0, 0.55);
+  --nx-sidebar-bg: rgba(0, 0, 0, 0.25);
+  --nx-scroll-track: #0a0a0a;
+  --nx-scroll-thumb: #333333;
+}
+
+:root.light {
+  --nx-page: #f4f5f7;
+  --nx-surface: #ffffff;
+  --nx-surface-2: #f8f9fb;
+  --nx-border: rgba(9, 12, 20, 0.09);
+  --nx-border-strong: rgba(9, 12, 20, 0.16);
+  --nx-text: #0b0c10;
+  --nx-text-2: #2f3542;
+  --nx-text-muted: #5a6172;
+  --nx-text-faint: #7c8496;
+  --nx-hover: rgba(9, 12, 20, 0.05);
+  --nx-hover-strong: rgba(9, 12, 20, 0.09);
+  --nx-header-bg: rgba(255, 255, 255, 0.82);
+  --nx-sidebar-bg: #ffffff;
+  --nx-scroll-track: #eceef2;
+  --nx-scroll-thumb: #c6cad3;
+}
+
+/* Light surfaces keep their shadows soft — pure-black shadows on a light
+   page read as dirty smudges. */
+:root.light .nx-shell {
+  --tw-shadow-color: rgba(9, 12, 20, 0.12);
+}
+
 /* ===== Next Call Chat Custom Styles ===== */
 
 .grain::before {
@@ -198,11 +247,11 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--nx-scroll-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: var(--nx-scroll-thumb);
   border-radius: 3px;
 }
 
