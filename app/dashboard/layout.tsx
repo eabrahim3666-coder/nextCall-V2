@@ -7,14 +7,14 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import Link from "next/link";
 import AIStatusPill from "./_components/AIStatusPill";
-import NavLinks from "./_components/NavLinks";
+import NavLinks, { NavLinksCompact } from "./_components/NavLinks";
 import MobileNav from "./_components/MobileNav";
 import MinutesCounter from "./_components/MinutesCounter";
 import DashboardAccessGate from "./_components/DashboardAccessGate";
 import { findBusinessByUserId, isTrialExpired } from "@/lib/business";
 import { getComplianceRecord } from "@/lib/sms-compliance";
 import { computeSetupProgress, type SetupProgress } from "@/lib/setup-progress";
-import SetupProgressSidebar from "./_components/SetupProgressSidebar";
+import SetupProgressSidebar, { SetupProgressCompact } from "./_components/SetupProgressSidebar";
 import DisableLenis from "./_components/DisableLenis";
 import ThemeProvider from "./_components/ThemeProvider";
 import ThemeToggle from "./_components/ThemeToggle";
@@ -197,9 +197,18 @@ export function DashboardShell({
 
             <div className="flex min-h-[calc(100vh-56px)]">
                 {/* Left sidebar — desktop, collapsible and themed */}
-                <SidebarCollapse>
+                <SidebarCollapse
+                    compact={
+                        setup ? (
+                            <>
+                                <NavLinksCompact planType={planType} />
+                                {!setup.allDone && <SetupProgressCompact setup={setup} />}
+                            </>
+                        ) : undefined
+                    }
+                >
                     <NavLinks vertical planType={planType} />
-                    {isActiveBusiness && setup && !setup.allDone && <SetupProgressSidebar setup={setup} />}
+                    {setup && !setup.allDone && <SetupProgressSidebar setup={setup} />}
                 </SidebarCollapse>
 
                 <main className="flex-1 p-3 sm:p-6 pb-0 flex flex-col min-w-0">

@@ -42,37 +42,10 @@ export default function SetupProgressSidebar({ setup }: { setup: SetupProgress }
     }, [setup.percent, reduceMotion]);
 
     return (
-        <div className="mt-6 pt-4 border-t border-[var(--nx-border)]">
+        <div className="mt-4 pt-3 border-t border-[var(--nx-border)]">
             {/* Ring + header */}
-            <div className="flex items-center gap-3.5">
-                <div className="relative w-14 h-14 shrink-0">
-                    <svg viewBox="0 0 64 64" className="w-14 h-14 -rotate-90">
-                        <defs>
-                            <linearGradient id="setupRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#ff4b00" />
-                                <stop offset="100%" stopColor="#ffb07a" />
-                            </linearGradient>
-                        </defs>
-                        <circle cx="32" cy="32" r={RING_RADIUS} fill="none" stroke="var(--nx-border-strong)" strokeWidth={5} />
-                        <motion.circle
-                            cx="32"
-                            cy="32"
-                            r={RING_RADIUS}
-                            fill="none"
-                            stroke="url(#setupRingGrad)"
-                            strokeWidth={5}
-                            strokeLinecap="round"
-                            strokeDasharray={RING_CIRCUMFERENCE}
-                            initial={{ strokeDashoffset: reduceMotion ? RING_CIRCUMFERENCE - (RING_CIRCUMFERENCE * setup.percent) / 100 : RING_CIRCUMFERENCE }}
-                            animate={{ strokeDashoffset: RING_CIRCUMFERENCE - (RING_CIRCUMFERENCE * setup.percent) / 100 }}
-                            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-                            style={{ filter: "drop-shadow(0 0 5px rgba(255,75,0,0.55))" }}
-                        />
-                    </svg>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-sm font-bold text-[var(--nx-text)] tabular-nums">{displayPercent}%</span>
-                    </div>
-                </div>
+            <div className="flex items-center gap-3">
+                <SetupRing percent={setup.percent} displayPercent={displayPercent} reduceMotion={!!reduceMotion} />
                 <div className="min-w-0">
                     <p className="text-[10px] font-semibold text-[var(--nx-text-muted)] uppercase tracking-wider">Setup Progress</p>
                     <p className="text-xs text-[var(--nx-text-2)] mt-0.5">
@@ -173,6 +146,68 @@ export default function SetupProgressSidebar({ setup }: { setup: SetupProgress }
                     </ul>
                 </div>
             )}
+        </div>
+    );
+}
+
+/** The progress ring on its own (shared by the sidebar and the collapsed rail). */
+function SetupRing({
+    percent,
+    displayPercent,
+    reduceMotion,
+    size = 56,
+}: {
+    percent: number;
+    displayPercent: number;
+    reduceMotion: boolean;
+    size?: number;
+}) {
+    const offset = RING_CIRCUMFERENCE - (RING_CIRCUMFERENCE * percent) / 100;
+    return (
+        <div className="relative shrink-0" style={{ width: size, height: size }}>
+            <svg viewBox="0 0 64 64" className="-rotate-90" width={size} height={size}>
+                <defs>
+                    <linearGradient id="setupRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#ff4b00" />
+                        <stop offset="100%" stopColor="#ffb07a" />
+                    </linearGradient>
+                </defs>
+                <circle cx="32" cy="32" r={RING_RADIUS} fill="none" stroke="var(--nx-border-strong)" strokeWidth={5} />
+                <motion.circle
+                    cx="32"
+                    cy="32"
+                    r={RING_RADIUS}
+                    fill="none"
+                    stroke="url(#setupRingGrad)"
+                    strokeWidth={5}
+                    strokeLinecap="round"
+                    strokeDasharray={RING_CIRCUMFERENCE}
+                    initial={{ strokeDashoffset: reduceMotion ? offset : RING_CIRCUMFERENCE }}
+                    animate={{ strokeDashoffset: offset }}
+                    transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ filter: "drop-shadow(0 0 5px rgba(255,75,0,0.55))" }}
+                />
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-xs font-bold text-[var(--nx-text)] tabular-nums">{displayPercent}%</span>
+            </div>
+        </div>
+    );
+}
+
+/**
+ * Icon-strip version of the setup widget for the collapsed rail: just the ring,
+ * plus an amber dot when the AI still cannot take calls. Hovering shows what is
+ * missing via the rail tooltip.
+ */
+export function SetupProgressCompact({ setup }: { setup: SetupProgress }) {
+    const missing = setup.blockers.length > 0
+        ? `${setup.blockers.length} blocking: ${setup.blockers.map((b) => b.label).join(", ")}`
+        : `${setup.remaining.length} step${setup.remaining.length === 1 ? "" : "s"} left`;
+    return (
+        <div className="mt-3 flex flex-col items-center gap-1" data-rail-tip={missing} title={missing}>
+            <SetupRing percent={setup.percent} displayPercent={setup.percent} reduceMotion size={40} />
+            {setup.blockers.length > 0 && <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />}
         </div>
     );
 }

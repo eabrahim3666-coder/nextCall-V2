@@ -19,6 +19,45 @@ import {
   ChevronDown,
 } from "lucide-react";
 
+/**
+ * Icon-only version of the sidebar navigation, used when the rail is collapsed.
+ * Every link keeps its tooltip (data-rail-tip) and its own target.
+ */
+export function NavLinksCompact({ planType = "standard" }: { planType?: string }) {
+  const pathname = usePathname();
+  const items = [
+    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/dashboard/docs", label: "Docs", icon: FileText },
+    { href: "/dashboard/settings", label: "Settings", icon: Settings },
+  ];
+
+  return (
+    <div className="flex flex-col items-center gap-1">
+      {items.map(({ href, label, icon: Icon }) => {
+        const isActive = href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(href);
+        return (
+          <Link
+            key={href}
+            href={href}
+            data-rail-tip={label}
+            aria-label={label}
+            title={label}
+            className={`relative flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
+              isActive
+                ? "border-[var(--nx-border-strong)] bg-[var(--nx-hover-strong)] text-[var(--nx-text)]"
+                : "border-transparent text-[var(--nx-text-muted)] hover:bg-[var(--nx-hover)] hover:text-[var(--nx-text)]"
+            }`}
+          >
+            <Icon className={`h-4 w-4 ${isActive ? "text-[#ff4b00]" : ""}`} />
+            {isActive && <span className="absolute -left-2.5 h-5 w-1 rounded-full bg-[#ff4b00]" />}
+          </Link>
+        );
+      })}
+      <span className="mt-1 text-[9px] uppercase tracking-wider text-[var(--nx-text-faint)]">{planType === "trial" ? "Trial" : "Pro"}</span>
+    </div>
+  );
+}
+
 export default function NavLinks({ planType = "standard", vertical = false }: { planType?: string; vertical?: boolean }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
