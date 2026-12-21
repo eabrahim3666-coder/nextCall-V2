@@ -129,15 +129,37 @@ function Footer() {
                   About
                 </a>
               </li>
-              <li className="footer-line" style={{ "--fd": "1210ms" } as React.CSSProperties}>
- <Link href="/partners" className="text-sm text-zinc-400 transition-colors hover:text-white">
- Partner Program
- </Link>
- </li>
- <li className="footer-line" style={{ "--fd": "1240ms" } as React.CSSProperties}>
+              <li className="footer-line" style={{ "--fd": "1240ms" } as React.CSSProperties}>
                 <a href="#ask" className="text-sm text-zinc-400 transition-colors hover:text-white">
                   Contact
                 </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Become a Partner */}
+          <div className="lg:col-span-2">
+            <h4
+              className="footer-line text-xs font-medium uppercase tracking-[0.08em] text-zinc-500"
+              style={{ "--fd": "1300ms" } as React.CSSProperties}
+            >
+              Become a Partner
+            </h4>
+            <ul className="mt-5 space-y-3">
+              <li className="footer-line" style={{ "--fd": "1340ms" } as React.CSSProperties}>
+                <Link href="/partners" className="text-sm text-zinc-400 transition-colors hover:text-white">
+                  Partner Program
+                </Link>
+              </li>
+              <li className="footer-line" style={{ "--fd": "1380ms" } as React.CSSProperties}>
+                <Link href="/partners/apply" className="text-sm text-zinc-400 transition-colors hover:text-white">
+                  Apply Now
+                </Link>
+              </li>
+              <li className="footer-line" style={{ "--fd": "1420ms" } as React.CSSProperties}>
+                <Link href="/partners/terms" className="text-sm text-zinc-400 transition-colors hover:text-white">
+                  Partner Terms
+                </Link>
               </li>
             </ul>
           </div>
@@ -146,42 +168,37 @@ function Footer() {
           <div className="lg:col-span-2">
             <h4
               className="footer-line text-xs font-medium uppercase tracking-[0.08em] text-zinc-500"
-              style={{ "--fd": "1300ms" } as React.CSSProperties}
+              style={{ "--fd": "1460ms" } as React.CSSProperties}
             >
               Legal
             </h4>
             <ul className="mt-5 space-y-3">
-              <li className="footer-line" style={{ "--fd": "1360ms" } as React.CSSProperties}>
+              <li className="footer-line" style={{ "--fd": "1500ms" } as React.CSSProperties}>
                 <Link href="/privacy" className="text-sm text-zinc-400 transition-colors hover:text-white">
                   Privacy Policy
                 </Link>
               </li>
-              <li className="footer-line" style={{ "--fd": "1420ms" } as React.CSSProperties}>
+              <li className="footer-line" style={{ "--fd": "1540ms" } as React.CSSProperties}>
                 <Link href="/terms" className="text-sm text-zinc-400 transition-colors hover:text-white">
                   Terms of Service
                 </Link>
               </li>
-              <li className="footer-line" style={{ "--fd": "1440ms" } as React.CSSProperties}>
- <Link href="/partners/terms" className="text-sm text-zinc-400 transition-colors hover:text-white">
- Partner Terms
- </Link>
- </li>
- <li className="footer-line" style={{ "--fd": "1480ms" } as React.CSSProperties}>
+              <li className="footer-line" style={{ "--fd": "1580ms" } as React.CSSProperties}>
                 <Link href="/pricing-policy" className="text-sm text-zinc-400 transition-colors hover:text-white">
                   Pricing
                 </Link>
               </li>
-              <li className="footer-line" style={{ "--fd": "1540ms" } as React.CSSProperties}>
+              <li className="footer-line" style={{ "--fd": "1620ms" } as React.CSSProperties}>
                 <Link href="/terms#refund-policy" className="text-sm text-zinc-400 transition-colors hover:text-white">
                   Refund Policy
                 </Link>
               </li>
-              <li className="footer-line" style={{ "--fd": "1600ms" } as React.CSSProperties}>
+              <li className="footer-line" style={{ "--fd": "1660ms" } as React.CSSProperties}>
                 <Link href="/privacy#security" className="text-sm text-zinc-400 transition-colors hover:text-white">
                   Security
                 </Link>
               </li>
-              <li className="footer-line" style={{ "--fd": "1660ms" } as React.CSSProperties}>
+              <li className="footer-line" style={{ "--fd": "1700ms" } as React.CSSProperties}>
                 <Link href="/google-user-data" className="text-sm text-zinc-400 transition-colors hover:text-white">
                   Google User Data &amp; Limited Use
                 </Link>
