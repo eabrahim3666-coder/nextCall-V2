@@ -43,11 +43,11 @@ function Paused() {
           Partner program paused
         </span>
         <h1 className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
-          Partner access is not open right now.
+          Partner access is temporarily unavailable.
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">
-          The partner dashboard is available only while the program is accepting and supporting
-          partners. Check the program page for the current status.
+          The partner dashboard is temporarily unavailable while the program is paused. Check the
+          program page for the current status.
         </p>
         <Link
           href="/partners"

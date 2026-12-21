@@ -3,7 +3,7 @@ NEXTCALL PARTNER APPLICATION PAGE + CONSENT COPY — full published text
 ==============================================================================
 Source page : app/partners/apply/page.tsx (public gate) and
               components/partners/PartnerApplicationForm.tsx (the form consent line)
-Status      : Gate page is live; the form itself only renders when the partner flags are on.
+Status      : Final — applications open; the form renders when the partner program flag is on.
 Captured    : from the running dev server (localhost:3100) + the source of the form.
 
 ------------------------------------------------------------------------------
@@ -21,10 +21,8 @@ BEGIN PUBLISHED TEXT
 ==============================================================================
 
 Partner application · Manual review
-Applications are opening soon.
-The program page is a preview, but the Partner Program Terms are still a draft and we are completing legal and payout checks before accepting applications. When the final terms are approved, you will be able to apply here with your Clerk account.
-Please do not send payout details.
-We do not need your bank account, card details, or Payoneer password. The application will collect only the email connected to your Payoneer account.
+Apply to the NextCall Partner Program.
+Apply to refer businesses to NextCall. Every application is reviewed manually.
 What you will need
 Your business details
 Business name, contact email, country, and a website or social profile.
@@ -36,13 +34,10 @@ Your Payoneer email
 The email connected to your Payoneer account. Never send bank, card, or login details.
 Your tax form type
 W-9, W-8BEN, or W-8BEN-E — pick the one that matches you. No single form is mandatory for every partner; we confirm the exact documents for your country before a payout.
-In the meantime
-Explore the program
-Read the draft terms
 Questions? support@getnextcall.com
 The AI receptionist that answers every call, captures every lead, and keeps your business open 24/7.
 Program
-How it works Commission Application status Partner terms
+How it works Commission Apply Partner terms
 Questions
 support@getnextcall.com Privacy policy Terms of service
 Affiliate disclosure: If you join the NextCall Partner Program, you must clearly disclose that you may earn a commission when someone subscribes through your referral link. Never present a referral link as an unbiased recommendation.

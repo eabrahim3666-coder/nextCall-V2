@@ -15,10 +15,10 @@ import { formatLongDate } from "./format-date";
  *   app/pricing-policy/page.tsx   app/google-user-data/page.tsx
  *   app/partners/terms/page.tsx
  */
-export const LEGAL_POLICY_VERSION = "v5";
+export const LEGAL_POLICY_VERSION = "v6";
 
 /** ISO date of the last substantive change to any policy text above. */
-export const LEGAL_LAST_UPDATED_ISO = "2026-12-10";
+export const LEGAL_LAST_UPDATED_ISO = "2026-12-21";
 
 export const LEGAL_LAST_UPDATED_LABEL = formatLongDate(LEGAL_LAST_UPDATED_ISO);
 

@@ -12,6 +12,11 @@ import {
   recordPartnerCommissionFromPaddle,
 } from '@/lib/partner/commission-store';
 import { provisionTelnyxNumber, isProvisioned } from '@/lib/telnyx-provision';
+import { getPlan, MINUTE_PACKS, type PlanId } from '@/lib/plans';
+
+const MINUTE_PACK_RATE_USD = Math.min(
+  ...MINUTE_PACKS.map((pack) => pack.priceUsd / pack.minutes),
+);
 
 type PaddleEventData = {
   id?: string;
@@ -60,15 +65,11 @@ function generateReferralCode(businessName: string) {
 }
 
 function getPlanLimits(planType: string) {
-  if (planType === 'premium') {
-    return { minutesLimit: 1000, overageRate: 0.40 };
-  }
-
-  if (planType === 'trial') {
-    return { minutesLimit: 30, overageRate: 0.00 };
-  }
-
-  return { minutesLimit: 600, overageRate: 0.50 };
+  const planId: PlanId = planType === 'premium' || planType === 'trial' ? planType : 'standard';
+  return {
+    minutesLimit: getPlan(planId).minutes,
+    overageRate: planId === 'trial' ? 0 : MINUTE_PACK_RATE_USD,
+  };
 }
 
 async function activateBusinessFromPaddleData(data: PaddleEventData) {

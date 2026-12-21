@@ -10,10 +10,7 @@ import {
   Check,
   Clock3,
   FileText,
-  Globe,
   Mail,
-  ShieldCheck,
-  Wallet,
   XCircle,
 } from 'lucide-react';
 
@@ -28,15 +25,10 @@ import { isPartnerProgramEnabled } from '@/lib/partner/flags';
 import { applicationReferenceFor } from '@/lib/partner/ids';
 import type { PartnerApplicationDoc } from '@/lib/partner/types';
 
-const IS_DRAFT = PARTNER_TERMS_STATUS !== 'approved';
-
 export const metadata: Metadata = {
-  title: IS_DRAFT
-    ? 'Partner applications are not open yet | Next Call'
-    : 'Apply to the NextCall Partner Program',
-  description: IS_DRAFT
-    ? 'The NextCall Partner Program Terms are drafted and waiting to be published, so applications are not open yet.'
-    : 'Apply to refer businesses to NextCall. Every application is reviewed manually.',
+  title: 'Apply to the NextCall Partner Program',
+  description:
+    'Apply to refer businesses to NextCall. Every application is reviewed manually.',
   robots: { index: false, follow: false },
 };
 
@@ -68,78 +60,18 @@ function ApplyHeader() {
   );
 }
 
-const REQUIREMENTS = [
-  {
-    icon: BadgeCheck,
-    title: 'Your business details',
-    body: 'Business name, contact email, country, and a website or social profile.',
-  },
-  {
-    icon: Clock3,
-    title: 'Your audience and plan',
-    body: 'Who you reach, how you will promote NextCall, and how you will disclose the relationship.',
-  },
-  {
-    icon: Globe,
-    title: 'Your country and audience',
-    body: 'Any country can apply. NextCall sells to US customers only, so tell us how you reach US businesses.',
-  },
-  {
-    icon: Wallet,
-    title: 'Your Payoneer email',
-    body: 'The email connected to your Payoneer account. Never send bank, card, or login details.',
-  },
-  {
-    icon: FileText,
-    title: 'Your tax form type',
-    body: 'W-9, W-8BEN, or W-8BEN-E — pick the one that matches you. No single form is mandatory for every partner; we confirm the exact documents for your country before a payout.',
-  },
-] as const;
-
-function OpeningSoon() {
+function ProgramUnavailable() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
       <ApplyHeader />
 
       <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-white sm:text-5xl">
-        Applications are opening soon.
+        Applications are temporarily unavailable.
       </h1>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-        The program page is a preview, but the Partner Program Terms are still a
-        draft and we are completing legal and payout checks before accepting
-        applications. When the final terms are approved, you will be able to apply
-        here with your Clerk account.
+        The partner application is temporarily unavailable while we complete
+        maintenance. Please check back shortly.
       </p>
-
-      <div className="mt-8 rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] p-4 sm:p-5">
-        <p className="flex items-center gap-2 text-sm font-semibold text-amber-200">
-          <ShieldCheck className="size-4" aria-hidden />
-          Please do not send payout details.
-        </p>
-        <p className="mt-1.5 text-xs leading-relaxed text-amber-200/65">
-          We do not need your bank account, card details, or Payoneer password.
-          The application will collect only the email connected to your Payoneer
-          account.
-        </p>
-      </div>
-
-      <div className="mt-10">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ff7a2e]">
-          What you will need
-        </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {REQUIREMENTS.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4"
-            >
-              <item.icon className="size-4 text-[#ff7a2e]" aria-hidden />
-              <h2 className="mt-3 text-sm font-semibold text-white">{item.title}</h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
 
       <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0b0b0d] p-5">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-600">
@@ -161,7 +93,7 @@ function OpeningSoon() {
             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/[0.14] px-5 py-3 text-sm font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
           >
             <FileText className="size-4" aria-hidden />
-            Read the draft terms
+            Read the program terms
           </Link>
         </div>
       </div>
@@ -381,7 +313,7 @@ export default async function PartnerApplyPage() {
   if (!isPartnerProgramEnabled() || PARTNER_TERMS_STATUS !== 'approved') {
     return (
       <PartnerShell>
-        <OpeningSoon />
+        <ProgramUnavailable />
       </PartnerShell>
     );
   }

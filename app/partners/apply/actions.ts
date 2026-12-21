@@ -34,9 +34,7 @@ export async function submitPartnerApplication(
   formData: FormData
 ): Promise<PartnerApplicationFormState> {
   if (!isPartnerProgramEnabled() || PARTNER_TERMS_STATUS !== 'approved') {
-    return errorState(
-      'Applications are not open yet. The partner terms are drafted and waiting to be published.'
-    );
+    return errorState('Applications are temporarily unavailable. Please try again shortly.');
   }
 
   const { userId } = await auth();

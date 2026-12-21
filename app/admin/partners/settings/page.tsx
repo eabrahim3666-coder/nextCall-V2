@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Clock3, Percent, Settings2, ShieldCheck, Wallet } from 'lucide-react';
 import { requireAdmin } from '@/lib/admin-auth';
+import { PARTNER_MIN_PAYOUT_CENTS } from '@/lib/partner/constants';
 import {
   formatAdminMinPayoutInput,
   formatAdminRatePercent,
@@ -12,6 +13,9 @@ import type { PartnerSettingsDoc } from '@/lib/partner/types';
 import { PartnerSettingsForm } from './_components/PartnerSettingsForm';
 
 export const dynamic = 'force-dynamic';
+
+const MINIMUM_PAYOUT_LABEL = formatCents(PARTNER_MIN_PAYOUT_CENTS);
+const MINIMUM_PAYOUT_FLOOR_LABEL = formatCents(PARTNER_MIN_PAYOUT_CENTS).replace('.00', '');
 
 function formatDateTime(value: string | undefined): string {
   if (!value) return '—';
@@ -151,7 +155,7 @@ export default async function AdminPartnerSettingsPage() {
         <StatCard
           label="Minimum payout"
           value={formatCents(minimumCents, settings.default_currency)}
-          hint="$50.00 policy floor; future partners only."
+          hint={`${MINIMUM_PAYOUT_LABEL} policy floor; future partners only.`}
         />
         <StatCard
           label="Attribution"
@@ -203,7 +207,7 @@ export default async function AdminPartnerSettingsPage() {
             </li>
             <li className="flex gap-2">
               <Wallet className="mt-0.5 size-3.5 shrink-0 text-zinc-600" aria-hidden />
-              The minimum payout cannot be saved below the non-negotiable $50 floor.
+              The minimum payout cannot be saved below the non-negotiable {MINIMUM_PAYOUT_FLOOR_LABEL} floor.
             </li>
             <li className="flex gap-2">
               <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-zinc-600" aria-hidden />

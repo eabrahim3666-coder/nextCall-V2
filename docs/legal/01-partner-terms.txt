@@ -1,15 +1,15 @@
 ==============================================================================
-NEXTCALL PARTNER PROGRAM TERMS (draft) — full published text
+NEXTCALL PARTNER PROGRAM TERMS (v1, effective December 21, 2026) — full published text
 ==============================================================================
 Source page : app/partners/terms/page.tsx  →  https://www.getnextcall.com/partners/terms
-Status      : Draft v1 — NOT effective. Applications, referral tracking and commission are paused.
-Captured    : from the running dev server (localhost:3100), legal revision v4.
+Status      : Final v1 — effective. Applications, referral tracking and commission are active.
+Captured    : from the running dev server (localhost:3100), legal revision v6.
 
 ------------------------------------------------------------------------------
 WHAT TO LOOK AT IN THIS FILE
 ------------------------------------------------------------------------------
 This is everything the /partners/terms page publishes today, in page order:
-entity block → draft notice → sections 01–17 → contact.
+entity block → effective notice → sections 01–17 → contact.
 
 ==============================================================================
 BEGIN PUBLISHED TEXT
@@ -32,9 +32,9 @@ Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 820
 Support
 support@getnextcall.com
 These details are taken from NextCall’s E-Trade Licence (online copy) issued by Barishal City Corporation. Trade licences in Bangladesh are renewed annually, and the current one is valid until 30 June 2027. Website: https://www.getnextcall.com
-Draft — owner-approved V1 wording, not yet effective
-This is the Version v1 draft of the Partner Program Terms. The wording records owner-approved V1 business decisions and does not create a binding obligation until the owner publishes it as final. No application, referral, or commission is active under this draft. The effective date will be published here when the final terms are published. Program details may change before launch.
-In plain language: this is a preview of the proposed program. The terms are drafted and waiting to be published, so applications, referral tracking, and commission offers are not active yet. When the owner publishes the final terms, they will explain the rate, hold, payout, and disclosure rules.
+Effective December 21, 2026 — Version v1
+These terms apply to the NextCall Partner Program from their effective date. Continued participation means acceptance.
+In plain language: refer businesses that genuinely fit NextCall, disclose that you may earn a commission, and never use spam or misleading claims. We pay 20% of eligible net revenue after a 30-day hold, with a $50 minimum, through Payoneer. Approval and payment are never guaranteed.
 01
 Program scope and eligibility
 The NextCall Partner Program is a referral program. Partners are independent contractors, not employees, agents, resellers, franchisees, or legal representatives of NextCall.
@@ -103,7 +103,7 @@ We may adjust or withhold a payout to correct an error, comply with law, or addr
 Taxes and currency
 Partners are independent contractors and are responsible for their own taxes, filings, and records, including any tax that applies in your own country. NextCall does not provide tax, legal, or accounting advice.
 To meet our own tax obligations, we may ask for tax information or documentation before paying commission. The documents we ask for depend on your country and status, and we may withhold amounts where required by law.
-[OWNER-APPROVED V1 — not a legal opinion] US withholding and information returns. NextCall is a sole proprietorship operated from Bangladesh and is not a US company. Whether NextCall must collect a US tax form or file a US information return depends on the partner’s country and status, so no single form is mandatory for every partner and no commission is held back only because a form has not been filed. We ask for what a specific payout requires under applicable law and nothing more.
+US withholding and information returns. NextCall is a sole proprietorship operated from Bangladesh and is not a US company. Whether NextCall must collect a US tax form or file a US information return depends on the partner’s country and status, so no single form is mandatory for every partner and no commission is held back only because a form has not been filed. We ask for what a specific payout requires under applicable law and nothing more.
 V1 commissions and payouts are denominated in USD. Your bank or Payoneer may apply currency conversion rates and fees. NextCall is not responsible for those third-party charges.
 08
 Marketing and disclosure
@@ -183,16 +183,16 @@ These Terms and any dispute arising from them or the program are governed by the
 Dispute process. Before starting court proceedings, send a written notice describing the dispute and the remedy you seek to support@getnextcall.com. The parties will try in good faith for 30 days to resolve it. Either party may seek urgent injunctive relief or enforce intellectual-property rights without waiting for that period.
 Subject to mandatory law, the courts located in Barishal, Bangladesh have exclusive jurisdiction over a dispute that is not resolved through the process above.
 Notices. We may notify you at the email address on your partner account or through the partner dashboard. Legal notices to NextCall must be sent to support@getnextcall.com and to NextCall, Holding No 0042, Bhuyian Mansion, Fakirbari Road, Barishal Sadar, Barishal - 8200, Bangladesh.
-[OWNER-APPROVED V1 — not a legal opinion] Governing law and jurisdiction. Bangladesh law and the courts of Barishal apply because NextCall is operated from there as a sole proprietorship and is not a US company. A partner may live in any country, so a court where you live may apply a mandatory law that this clause cannot override; that possibility is not excluded by the paragraph above.
+Governing law and jurisdiction. Bangladesh law and the courts of Barishal apply because NextCall is operated from there as a sole proprietorship and is not a US company. A partner may live in any country, so a court where you live may apply a mandatory law that this clause cannot override; that possibility is not excluded by the paragraph above.
 If a provision is unenforceable, the rest remains in effect. A failure to enforce a provision is not a waiver. You may not assign these Terms without our written consent; we may assign them to a successor or in connection with a reorganisation. These Terms and the documents they reference are the entire agreement about the program. The English version controls.
-This program is not open yet.
-The terms are drafted and waiting for the owner to publish them. Applications and commission offers are not active. You can review the proposed program and return when the final terms are published.
-See program preview
+Ready to make the introduction?
+Applications are reviewed manually. We will contact you if there is a fit.
+Start your application
 Back to program overview
-Version v1 · Draft — not effective. This page records the owner-approved V1 program terms and is not legal advice. Program availability, commission, and payout terms take effect only when the owner publishes these Terms.
+Version v1 · Effective December 21, 2026. These Terms govern participation in the program from their effective date.
 The AI receptionist that answers every call, captures every lead, and keeps your business open 24/7.
 Program
-How it works Commission Application status Partner terms
+How it works Commission Apply Partner terms
 Questions
 support@getnextcall.com Privacy policy Terms of service
 Affiliate disclosure: If you join the NextCall Partner Program, you must clearly disclose that you may earn a commission when someone subscribes through your referral link. Never present a referral link as an unbiased recommendation.

@@ -4,6 +4,16 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, Check, Loader2, Percent, Wallet } from 'lucide-react';
 
+import {
+  PARTNER_BASE_RATE_BPS,
+  PARTNER_MIN_PAYOUT_CENTS,
+} from '@/lib/partner/constants';
+import { formatCents } from '@/lib/partner/money';
+
+const RATE_PLACEHOLDER = String(PARTNER_BASE_RATE_BPS / 100);
+const MINIMUM_PAYOUT_INPUT = (PARTNER_MIN_PAYOUT_CENTS / 100).toFixed(2);
+const MINIMUM_PAYOUT_LABEL = formatCents(PARTNER_MIN_PAYOUT_CENTS);
+
 type SettingsFormState =
   | { status: 'idle' }
   | { status: 'saving' }
@@ -141,7 +151,7 @@ export function PartnerSettingsForm({
             aria-invalid={Boolean(errors.baseRatePercent)}
             aria-describedby={errors.baseRatePercent ? 'base-rate-error' : 'base-rate-help'}
             className="mt-2 w-full rounded-xl border border-white/[0.1] bg-black/30 px-4 py-3 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-600 focus:border-[#ff7a2e]/60 disabled:opacity-60"
-            placeholder="20"
+            placeholder={RATE_PLACEHOLDER}
           />
           {errors.baseRatePercent ? (
             <p id="base-rate-error" role="alert" className="mt-2 text-[11px] text-rose-300">{errors.baseRatePercent}</p>
@@ -169,13 +179,13 @@ export function PartnerSettingsForm({
               aria-invalid={Boolean(errors.minPayoutAmount)}
               aria-describedby={errors.minPayoutAmount ? 'min-payout-error' : 'min-payout-help'}
               className="w-full rounded-xl border border-white/[0.1] bg-black/30 py-3 pl-10 pr-4 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-600 focus:border-[#ff7a2e]/60 disabled:opacity-60"
-              placeholder="50.00"
+              placeholder={MINIMUM_PAYOUT_INPUT}
             />
           </div>
           {errors.minPayoutAmount ? (
             <p id="min-payout-error" role="alert" className="mt-2 text-[11px] text-rose-300">{errors.minPayoutAmount}</p>
           ) : (
-            <p id="min-payout-help" className="mt-2 text-[11px] text-zinc-600">The $50.00 policy floor cannot be lowered.</p>
+            <p id="min-payout-help" className="mt-2 text-[11px] text-zinc-600">The {MINIMUM_PAYOUT_LABEL} policy floor cannot be lowered.</p>
           )}
         </div>
       </div>

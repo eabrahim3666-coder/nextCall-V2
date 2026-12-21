@@ -3,6 +3,10 @@ import { redirect } from 'next/navigation';
 import { auth } from '@clerk/nextjs/server';
 import { AlertCircle, ArrowLeft, ArrowRight, Clock3, Mail, Settings, Wallet } from 'lucide-react';
 
+import {
+  PARTNER_HOLD_DAYS,
+  PARTNER_MIN_PAYOUT_CENTS,
+} from '@/lib/partner/constants';
 import { isPartnerPayoutsEnabled, isPartnerProgramEnabled } from '@/lib/partner/flags';
 import { formatCents } from '@/lib/partner/money';
 import { getPartnerPayoutPageData } from '@/lib/partner/payout-store';
@@ -44,11 +48,11 @@ function Paused() {
           Payouts paused
         </span>
         <h1 className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
-          Payout requests are not available right now.
+          Payout requests are temporarily unavailable.
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">
-          Payouts open only while the partner program and the payout workflow are active. Your
-          commission ledger and statements stay available when they are.
+          Payout requests are available while the payout workflow is active. Your commission ledger
+          and statements stay available.
         </p>
         <Link
           href="/partner/earnings"
@@ -133,7 +137,7 @@ export default async function PartnerPayoutsPage() {
     data.payoutItemsAvailable &&
     verified &&
     hasEmail &&
-    balance.payableCents >= (partner.min_payout_cents ?? 5000);
+    balance.payableCents >= (partner.min_payout_cents ?? PARTNER_MIN_PAYOUT_CENTS);
 
   return (
     <Shell>
@@ -179,7 +183,7 @@ export default async function PartnerPayoutsPage() {
         ) : null}
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Metric label="Pending" value={formatCents(balance.pendingCents, balance.currencyCode)} hint="Released after the 30-day hold." />
+          <Metric label="Pending" value={formatCents(balance.pendingCents, balance.currencyCode)} hint={`Released after the ${PARTNER_HOLD_DAYS}-day hold.`} />
           <Metric label="Payable now" value={formatCents(balance.payableCents, balance.currencyCode)} hint="Available after reservations." />
           <Metric label="Reserved" value={formatCents(balance.reservedCents, balance.currencyCode)} hint="Held by an open request." />
           <Metric label="Paid to date" value={formatCents(balance.paidCents, balance.currencyCode)} hint="Sent through Payoneer." />
@@ -227,9 +231,9 @@ export default async function PartnerPayoutsPage() {
           </div>
         ) : null}
 
-        {!openPayout && verified && hasEmail && balance.payableCents < (partner.min_payout_cents ?? 5000) ? (
+        {!openPayout && verified && hasEmail && balance.payableCents < (partner.min_payout_cents ?? PARTNER_MIN_PAYOUT_CENTS) ? (
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-xs leading-relaxed text-zinc-500">
-            Your payable balance is below the {formatCents(partner.min_payout_cents ?? 5000, balance.currencyCode)} minimum. It carries forward until the next available commission.
+            Your payable balance is below the {formatCents(partner.min_payout_cents ?? PARTNER_MIN_PAYOUT_CENTS, balance.currencyCode)} minimum. It carries forward until the next available commission.
           </div>
         ) : null}
 
@@ -237,7 +241,7 @@ export default async function PartnerPayoutsPage() {
           <PayoutRequestForm
             payableCents={balance.payableCents}
             currencyCode={balance.currencyCode}
-            minPayoutCents={partner.min_payout_cents ?? 5000}
+            minPayoutCents={partner.min_payout_cents ?? PARTNER_MIN_PAYOUT_CENTS}
           />
         ) : null}
 

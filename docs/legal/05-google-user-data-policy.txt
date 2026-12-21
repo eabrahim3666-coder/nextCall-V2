@@ -2,7 +2,7 @@
 NEXTCALL GOOGLE USER DATA & LIMITED USE POLICY â€” full published text
 ==============================================================================
 Source page : app/google-user-data/page.tsx  â†’  https://www.getnextcall.com/google-user-data
-Version     : Last updated December 9, 2026
+Version     : Last updated December 21, 2026
 Captured    : from the running dev server (localhost:3100).
 
 ------------------------------------------------------------------------------

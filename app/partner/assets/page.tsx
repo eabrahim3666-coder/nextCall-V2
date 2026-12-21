@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
+import { PARTNER_ATTRIBUTION_WINDOW_DAYS } from '@/lib/partner/constants';
 import { isPartnerProgramEnabled } from '@/lib/partner/flags';
 import {
   PARTNER_DISCLOSURE_LONG,
@@ -52,11 +53,11 @@ function Paused() {
           Partner program paused
         </span>
         <h1 className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
-          Partner assets are not available right now.
+          Partner assets are temporarily unavailable.
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">
-          The kit opens only while the partner program is active. Your referrals and earnings
-          remain recorded while the program is paused.
+          The partner asset kit is temporarily unavailable while the program is paused. Your
+          referrals and earnings remain recorded.
         </p>
         <Link
           href="/partner"
@@ -177,7 +178,7 @@ export default async function PartnerAssetsPage() {
           <div className="mt-6 flex flex-wrap gap-3 text-xs text-zinc-400">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] px-3 py-1.5">
               <Link2 className="size-3.5 text-[#ff9a66]" aria-hidden />
-              90-day first touch
+              {PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first touch
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] px-3 py-1.5">
               <ShieldCheck className="size-3.5 text-emerald-300" aria-hidden />
@@ -196,7 +197,7 @@ export default async function PartnerAssetsPage() {
           <SectionHeading
             eyebrow="01 · Your link"
             title="One link, tracked from the first click."
-            description="Share this exact link. It opens the 90-day first-touch window and keeps your code when you add campaign parameters."
+            description={`Share this exact link. It opens the ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch window and keeps your code when you add campaign parameters.`}
           />
           <div className="mt-5 rounded-2xl border border-white/[0.08] bg-black/40 p-4 sm:p-5">
             <code className="break-all font-mono text-sm text-[#ffb38f]">{referralLink}</code>

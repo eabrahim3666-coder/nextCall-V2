@@ -29,11 +29,9 @@ import {
   PARTNER_BASE_RATE_BPS,
   PARTNER_HOLD_DAYS,
   PARTNER_MIN_PAYOUT_CENTS,
-  PARTNER_TERMS_STATUS,
 } from '@/lib/partner/constants';
 import { formatCents } from '@/lib/partner/money';
 
-const IS_DRAFT = PARTNER_TERMS_STATUS !== 'approved';
 const RATE_LABEL = String(PARTNER_BASE_RATE_BPS / 100) + '%';
 const MINIMUM_PAYOUT_LABEL = formatCents(PARTNER_MIN_PAYOUT_CENTS).replace('.00', '');
 const EXAMPLE_ELIGIBLE_CENTS = 10000;
@@ -42,14 +40,12 @@ const EXAMPLE_COMMISSION_CENTS = Math.round(
 );
 
 const SITE_URL = 'https://www.getnextcall.com';
-const pageDescription = IS_DRAFT
-  ? 'Preview of the NextCall Partner Program. The legal terms are still under review, so applications and commission offers are not active yet.'
-  : 'Refer businesses to NextCall and earn 20% of eligible net revenue, including renewals. 90-day first-touch attribution, monthly Payoneer payouts, and a $50 minimum.';
+const pageDescription =
+  `Refer businesses to NextCall and earn ${RATE_LABEL} of eligible net revenue, including renewals. ` +
+  `${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch attribution, monthly Payoneer payouts, and a ${MINIMUM_PAYOUT_LABEL} minimum.`;
 
 export const metadata: Metadata = {
-  title: IS_DRAFT
-    ? 'NextCall Partner Program — Preview, Terms in Review'
-    : 'NextCall Partner Program — Earn 20% Recurring Commission',
+  title: `NextCall Partner Program — Earn ${RATE_LABEL} Recurring Commission`,
   description: pageDescription,
   alternates: { canonical: SITE_URL + '/partners' },
   openGraph: {
@@ -93,7 +89,7 @@ const STEPS = [
   {
     icon: Link2,
     title: 'Get your link',
-    body: 'Once approved, you receive a unique partner code and referral link. Your click opens a 90-day first-touch attribution window.',
+    body: `Once approved, you receive a unique partner code and referral link. Your click opens a ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch attribution window.`,
   },
   {
     icon: Megaphone,
@@ -103,7 +99,7 @@ const STEPS = [
   {
     icon: CircleDollarSign,
     title: 'Earn on payments',
-    body: 'When a referred business pays, we calculate 20% of eligible net revenue. The commission becomes available after a 30-day hold.',
+    body: `When a referred business pays, we calculate ${RATE_LABEL} of eligible net revenue. The commission becomes available after a ${PARTNER_HOLD_DAYS}-day hold.`,
   },
 ] as const;
 
@@ -111,7 +107,7 @@ const TRUST_POINTS = [
   {
     icon: Fingerprint,
     title: 'First touch wins',
-    body: 'Your 90-day link window establishes attribution. A later click never overwrites a valid first touch, and one business can have only one partner.',
+    body: `Your ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day link window establishes attribution. A later click never overwrites a valid first touch, and one business can have only one partner.`,
   },
   {
     icon: Ban,
@@ -148,13 +144,11 @@ const FAQ_ITEMS = [
   },
   {
     question: 'How much is the commission?',
-    answer:
-      'The V1 base rate is 20% of eligible net revenue. Eligible net revenue is the finalized payment after applicable taxes and payment processing fees. We calculate the commission only from a completed, finalized transaction, never from an estimate or the advertised plan price.',
+    answer: `The V1 base rate is ${RATE_LABEL} of eligible net revenue. Eligible net revenue is the finalized payment after applicable taxes and payment processing fees. We calculate the commission only from a completed, finalized transaction, never from an estimate or the advertised plan price.`,
   },
   {
     question: 'How long does attribution last?',
-    answer:
-      'A valid first touch is captured when someone clicks your partner link. The attribution window is 90 days, and first touch wins. Once a business is validly attributed to you, the attribution persists across future payments, including renewals, subject to the program terms.',
+    answer: `A valid first touch is captured when someone clicks your partner link. The attribution window is ${PARTNER_ATTRIBUTION_WINDOW_DAYS} days, and first touch wins. Once a business is validly attributed to you, the attribution persists across future payments, including renewals, subject to the program terms.`,
   },
   {
     question: 'When and how do I get paid?',
@@ -218,53 +212,34 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 export default function PartnersPage() {
   return (
     <PartnerShell>
-      {!IS_DRAFT && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
       <section className="relative overflow-hidden border-b border-white/[0.06]">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24 lg:grid-cols-[1.08fr_0.92fr]">
           <div>
-            {IS_DRAFT ? (
-              <div className="mb-6 rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] p-4">
-                <p className="flex items-center gap-2 text-sm font-semibold text-amber-200">
-                  <ShieldCheck className="size-4" aria-hidden />
-                  Preview only — terms awaiting publication
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-amber-200/65">
-                  Applications, referral tracking, and commission offers are not active
-                  yet. The figures below are proposed and may change before launch.
-                </p>
-              </div>
-            ) : null}
-
             <div className="inline-flex items-center gap-2 rounded-full border border-[#ff4b00]/25 bg-[#ff4b00]/[0.07] px-3 py-1.5 text-[11px] font-semibold text-[#ffb38f]">
               <Sparkles className="size-3.5 text-[#ff4b00]" aria-hidden />
-              {IS_DRAFT ? 'NextCall Partner Program · Preview' : 'NextCall Partner Program · V1'}
+              NextCall Partner Program · V1
             </div>
 
             <h1 className="mt-6 max-w-2xl text-[2.75rem] font-semibold leading-[1.04] tracking-[-0.045em] text-white sm:text-6xl lg:text-[4.15rem]">
-              {IS_DRAFT ? 'A preview of the partner program.' : 'Recommend NextCall.'}
-              <span className="ds-gradient-text mt-1 block">
-                {IS_DRAFT ? 'Not open yet.' : 'Earn ' + RATE_LABEL + '.'}
-              </span>
+              Recommend NextCall.
+              <span className="ds-gradient-text mt-1 block">Earn {RATE_LABEL}.</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              {IS_DRAFT
-                ? 'We are finalizing the legal terms for a proposed ' + RATE_LABEL + ' lifetime commission on eligible net revenue, including renewals. You can review the proposed rules now; applications will open only after the final terms are approved.'
-                : 'Turn your audience into recurring revenue. When a business you refer becomes a paying customer, you earn ' + RATE_LABEL + ' of eligible net revenue, including renewals.'}
+              Turn your audience into recurring revenue. When a business you refer becomes a paying customer, you earn {RATE_LABEL} of eligible net revenue, including renewals.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
-                href={IS_DRAFT ? '/partners/terms' : '/partners/apply'}
+                href="/partners/apply"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#ff4b00] to-[#ff7a2e] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_36px_-14px_rgba(255,75,0,0.85)] transition-all duration-200 hover:shadow-[0_20px_44px_-14px_rgba(255,75,0,1)] active:scale-[0.98]"
               >
-                {IS_DRAFT ? 'Read the draft terms' : 'Apply to become a partner'}
+                Apply to become a partner
                 <ArrowRight
                   className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden
@@ -298,15 +273,13 @@ export default function PartnersPage() {
             </div>
 
             <p className="mt-6 max-w-lg text-[11px] leading-relaxed text-zinc-500">
-              {IS_DRAFT
-                ? 'This is not an offer, an open application, or a commission promise. The final Partner Program Terms must be approved before any partner is accepted or any commission is earned. '
-                : 'Approval is required. Partners must clearly disclose that they may earn a commission. Commissions are not guaranteed and depend on eligible, completed payments. '}
-              See the{' '}
+              Approval is required. Partners must clearly disclose that they may earn a commission.
+              Commissions are not guaranteed and depend on eligible, completed payments. See the{' '}
               <Link
                 href="/partners/terms"
                 className="whitespace-nowrap text-zinc-400 underline decoration-white/20 underline-offset-2 hover:text-white"
               >
-                {IS_DRAFT ? 'draft Partner Program Terms' : 'Partner Program Terms'}
+                Partner Program Terms
               </Link>
               .
             </p>
@@ -324,11 +297,11 @@ export default function PartnersPage() {
                     <BadgePercent className="size-4" aria-hidden />
                   </span>
                   <span className="text-xs font-semibold text-zinc-300">
-                    {IS_DRAFT ? 'Proposed commission snapshot' : 'Commission snapshot'}
+                    Commission snapshot
                   </span>
                 </div>
                 <span className="rounded-full border border-white/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-zinc-600">
-                  {IS_DRAFT ? 'Preview' : 'Illustration'}
+                  Illustration
                 </span>
               </div>
 
@@ -360,7 +333,7 @@ export default function PartnersPage() {
                   <div className="border-t border-white/[0.07] pt-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-medium text-zinc-400">
-                        {IS_DRAFT ? 'Example commission' : 'You earn'}
+                        You earn
                       </span>
                       <span className="font-mono text-lg font-semibold text-[#ff9a66]">
                         {formatCents(EXAMPLE_COMMISSION_CENTS)}
@@ -392,7 +365,6 @@ export default function PartnersPage() {
                 <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
                   Illustrative math only. Not a projection, promise, or guarantee of
                   income. Actual commissions depend on eligible payments and the
-                  {IS_DRAFT ? ' final approved ' : ' '}
                   Partner Program Terms.
                 </p>
               </div>
@@ -404,10 +376,10 @@ export default function PartnersPage() {
       <section className="border-b border-white/[0.06] bg-white/[0.015]">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-white/[0.06] sm:grid-cols-4">
           {[
-            [RATE_LABEL, IS_DRAFT ? 'proposed base rate' : 'base commission rate'],
-            [PARTNER_ATTRIBUTION_WINDOW_DAYS + ' days', IS_DRAFT ? 'proposed first-touch window' : 'first-touch window'],
-            [PARTNER_HOLD_DAYS + ' days', IS_DRAFT ? 'proposed commission hold' : 'commission hold'],
-            [MINIMUM_PAYOUT_LABEL, IS_DRAFT ? 'proposed minimum payout' : 'minimum payout'],
+            [RATE_LABEL, 'base commission rate'],
+            [PARTNER_ATTRIBUTION_WINDOW_DAYS + ' days', 'first-touch window'],
+            [PARTNER_HOLD_DAYS + ' days', 'commission hold'],
+            [MINIMUM_PAYOUT_LABEL, 'minimum payout'],
           ].map(([value, label]) => (
             <div key={label} className="bg-[#050507] px-5 py-6 text-center sm:px-6">
               <p className="text-2xl font-semibold tracking-[-0.04em] text-white">
@@ -454,22 +426,18 @@ export default function PartnersPage() {
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <SectionLabel>{IS_DRAFT ? 'Proposed process' : 'How it works'}</SectionLabel>
+              <SectionLabel>How it works</SectionLabel>
               <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
-                {IS_DRAFT
-                  ? 'Four steps once the program opens.'
-                  : 'Four steps from introduction to payout.'}
+                Four steps from introduction to payout.
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-500">
-                {IS_DRAFT
-                  ? 'This is the proposed V1 flow. Nothing starts until the final legal terms are approved and applications open.'
-                  : 'No tiers, no reseller commitments, and no confusing side deals. V1 is intentionally simple.'}
+                No tiers, no reseller commitments, and no confusing side deals. V1 is intentionally simple.
               </p>
               <Link
                 href="/partners/terms"
                 className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#ff9a66] transition-colors hover:text-[#ffb38f]"
               >
-                {IS_DRAFT ? 'Read the draft terms' : 'Read the full program terms'}
+                Read the full program terms
                 <ArrowUpRight className="size-4" aria-hidden />
               </Link>
             </div>
@@ -720,7 +688,7 @@ export default function PartnersPage() {
                 <p className="mt-1 text-sm font-semibold text-white">Overview</p>
               </div>
               <span className="rounded-full border border-white/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-zinc-600">
-                Preview
+                Example
               </span>
             </div>
 
@@ -771,7 +739,7 @@ export default function PartnersPage() {
             </div>
 
             <p className="mt-4 text-[10px] leading-relaxed text-zinc-600">
-              Preview only. Data appears after approval and once your first referral
+              Example only. Data appears after approval and once your first referral
               activity is tracked.
             </p>
           </div>
@@ -797,7 +765,7 @@ export default function PartnersPage() {
                 >
                   support@getnextcall.com
                 </a>{' '}
-                {IS_DRAFT ? 'before applications open.' : 'before you apply.'}
+                before you apply.
               </p>
             </div>
 
@@ -829,22 +797,20 @@ export default function PartnersPage() {
           />
           <div className="relative flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
-              <SectionLabel>{IS_DRAFT ? 'Program preview' : 'Make the introduction'}</SectionLabel>
+              <SectionLabel>Make the introduction</SectionLabel>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
-                {IS_DRAFT ? 'Applications are not open yet.' : 'Ready to recommend NextCall?'}
+                Ready to recommend NextCall?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                {IS_DRAFT
-                  ? 'The Partner Program Terms are drafted and waiting to be published. Read the proposed terms now; we will open applications only after the owner publishes them.'
-                  : 'Applications are reviewed manually. Tell us where you will promote NextCall and how you will disclose the partnership. We will contact you if there is a fit.'}
+                Applications are reviewed manually. Tell us where you will promote NextCall and how you will disclose the partnership. We will contact you if there is a fit.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col">
               <Link
-                href={IS_DRAFT ? '/partners/terms' : '/partners/apply'}
+                href="/partners/apply"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black transition-all duration-200 hover:bg-zinc-100 active:scale-[0.98]"
               >
-                {IS_DRAFT ? 'Read the draft terms' : 'Start your application'}
+                Start your application
                 <ArrowRight
                   className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden
@@ -855,14 +821,12 @@ export default function PartnersPage() {
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/[0.14] px-6 py-3.5 text-sm font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
               >
                 <Mail className="size-4" aria-hidden />
-                {IS_DRAFT ? 'Review program status' : 'Read program terms'}
+                Read program terms
               </Link>
             </div>
           </div>
           <p className="relative mt-6 text-[10px] leading-relaxed text-zinc-600">
-            {IS_DRAFT
-              ? 'This page is a preview, not an offer. No application is accepted and no commission is earned until the final Partner Program Terms are approved.'
-              : 'Approval is not guaranteed. The program pays commission on eligible, completed payments only. This page is a summary; the Partner Program Terms control.'}
+            Approval is not guaranteed. The program pays commission on eligible, completed payments only. This page is a summary; the Partner Program Terms control.
           </p>
         </div>
       </section>

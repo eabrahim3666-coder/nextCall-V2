@@ -62,14 +62,14 @@ export function PartnerShell({ children }: { children: React.ReactNode }) {
               Program terms
             </Link>
             <Link
-              href={APPLICATIONS_OPEN ? '/partners/apply' : '/partners/terms'}
+              href={APPLICATIONS_OPEN ? '/partners/apply' : '/partners'}
               className={
                 APPLICATIONS_OPEN
                   ? 'group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ff4b00] to-[#ff7a2e] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[0_10px_26px_-12px_rgba(255,75,0,0.75)] transition-all duration-200 hover:shadow-[0_14px_32px_-12px_rgba(255,75,0,0.95)] active:scale-[0.98]'
                   : 'group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-[13px] font-semibold text-zinc-300 transition-colors hover:border-white/30 hover:text-white'
               }
             >
-              {APPLICATIONS_OPEN ? 'Apply now' : 'Preview draft terms'}
+              {APPLICATIONS_OPEN ? 'Apply now' : 'Program details'}
               <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
             </Link>
           </div>
@@ -104,7 +104,7 @@ export function PartnerShell({ children }: { children: React.ReactNode }) {
                   Commission
                 </Link>
                 <Link href="/partners/apply" className="transition-colors hover:text-white">
-                  {APPLICATIONS_OPEN ? 'Apply' : 'Application status'}
+                  {APPLICATIONS_OPEN ? 'Apply' : 'Applications'}
                 </Link>
                 <Link href="/partners/terms" className="transition-colors hover:text-white">
                   Partner terms

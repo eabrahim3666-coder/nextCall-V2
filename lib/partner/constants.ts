@@ -47,9 +47,9 @@ export const PARTNER_EMAILS_FLAG = 'PARTNER_EMAILS_ENABLED';
 
 export const PARTNER_POLICY_VERSION = 'v1';
 export const PARTNER_TERMS_VERSION = 'v1';
-/** Fail-closed launch gate. Only written legal approval may change this value. */
+/** Final terms status. Only a deliberate legal decision may change this value. */
 export type PartnerTermsStatus = 'draft' | 'approved';
-export const PARTNER_TERMS_STATUS: PartnerTermsStatus = 'draft';
+export const PARTNER_TERMS_STATUS: PartnerTermsStatus = 'approved';
 export const PARTNER_ATTRIBUTION_MODEL = 'first_touch';
 export const PARTNER_ATTRIBUTION_WINDOW_DAYS = 90;
 export const PARTNER_HOLD_DAYS = 30;

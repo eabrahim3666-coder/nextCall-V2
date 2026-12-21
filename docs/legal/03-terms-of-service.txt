@@ -2,7 +2,7 @@
 NEXTCALL TERMS OF SERVICE â€” full published text
 ==============================================================================
 Source page : app/terms/page.tsx  â†’  https://www.getnextcall.com/terms
-Version     : v4 Â· Last updated December 9, 2026
+Version     : v6 Â· Last updated December 21, 2026
 Captured    : from the running dev server (localhost:3100).
 
 ------------------------------------------------------------------------------
@@ -17,7 +17,7 @@ BEGIN PUBLISHED TEXT
 ==============================================================================
 
 Terms of Service
-Last updated: December 9, 2026
+Last updated: December 21, 2026
 1. Agreement to Terms
 These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you") and NextCall (Trade License No: TRAD/BCC/30653/2026), concerning your access to and use of the https://www.getnextcall.com website as well as any related application or service.
 NextCall is a sole proprietorship owned and operated by Md. Emon Akon from Bangladesh under Trade Licence No. TRAD/BCC/30653/2026, issued by Barishal City Corporation. It is not a US company, LLC, or corporation. Paddle acts as the Merchant of Record for payments (see Section 5).
@@ -80,7 +80,7 @@ Talk to us first. If you have a dispute, claim, or complaint arising out of or r
 If it is not resolved. If the dispute is not resolved within 30 days of the notice, either party may bring a claim in the courts described in Section 18. There is no arbitration agreement between you and NextCall, and nothing in this section requires you to give up a claim or to use a particular forum.
 18. Governing Law
 These Terms are governed by the laws of Bangladesh, without regard to its conflict-of-law principles, because NextCall is operated from Bangladesh as a sole proprietorship and is not a US company. The courts located in Barishal, Bangladesh, have jurisdiction over any claim that is not resolved under Section 17. Nothing in this section removes a consumer protection right that the law of your own country gives you and that cannot be waived by agreement, including any right you have to bring a claim in the courts or before a consumer authority where you live.
-[OWNER-APPROVED V1 — not a legal opinion] This clause reflects NextCall's actual structure as a Bangladesh sole proprietorship. Where the law of your own country gives you a right that cannot be waived by agreement, that right is unaffected.
+This clause reflects NextCall's actual structure as a Bangladesh sole proprietorship. Where the law of your own country gives you a right that cannot be waived by agreement, that right is unaffected.
 19. Changes to Terms
 We reserve the right to update or modify these Terms at any time. We will provide notice of material changes by posting the updated Terms on our website, updating the "Last updated" date, and, where practical, sending an email or in-app notification. Your continued use of the Service after changes are posted constitutes your acceptance of the updated Terms.
 20. General Provisions

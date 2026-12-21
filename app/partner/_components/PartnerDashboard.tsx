@@ -15,6 +15,10 @@ import {
 } from 'lucide-react';
 
 import {
+  PARTNER_ATTRIBUTION_WINDOW_DAYS,
+  PARTNER_HOLD_DAYS,
+} from '@/lib/partner/constants';
+import {
   referralConversionPercent,
   type PartnerCommissionSummary,
   type PartnerDashboardActivity,
@@ -260,10 +264,10 @@ export function PartnerDashboard({
   let payoutDetail: string;
 
   if (!payoutsEnabled) {
-    payoutHeadline = 'Payout requests are not open yet';
+    payoutHeadline = 'Payout requests are temporarily unavailable';
     payoutAmount = formatMoney(availableCents, commissionCurrency);
     payoutDetail =
-      'Your balance stays visible here. The partner team will announce when payout requests begin.';
+      'Your balance stays visible here. Payout requests will be available again once payouts resume.';
   } else if (openPayout) {
     payoutHeadline = `${payoutStatusLabel(openPayout.status)} payout`;
     payoutAmount = formatMoney(openPayout.amountCents, payoutCurrency);
@@ -334,7 +338,7 @@ export function PartnerDashboard({
         <MetricCard
           label="Pending earnings"
           value={formatMoney(data.commissions?.pendingCents ?? null, commissionCurrency)}
-          hint="Released after the 30-day hold."
+          hint={`Released after the ${PARTNER_HOLD_DAYS}-day hold.`}
           icon={Clock3}
           tone="amber"
         />
@@ -401,8 +405,8 @@ export function PartnerDashboard({
           </dl>
 
           <p className="mt-5 text-[11px] leading-relaxed text-zinc-500">
-            Share your referral link with new businesses. The first click starts a 90-day
-            first-touch window, and later clicks do not replace it. Always disclose that you may
+            Share your referral link with new businesses. The first click starts a{' '}
+            {PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch window, and later clicks do not replace it. Always disclose that you may
             earn a commission when you share the link.
           </p>
         </section>

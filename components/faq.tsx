@@ -6,7 +6,14 @@ import { Plus } from "lucide-react";
 
 import { Reveal } from "@/components/Reveal";
 import { PerspectiveCard } from "@/components/PerspectiveCard";
+import { getPlan, MINUTE_PACKS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
+
+const standardPlan = getPlan("standard");
+const premiumPlan = getPlan("premium");
+const minutePackSummary = MINUTE_PACKS.map(
+  (pack) => `${pack.minutes} minutes for $${pack.priceUsd}`
+).join(" or ");
 
 const FAQ_BOX_CSS = `
 .faq-box {
@@ -63,7 +70,7 @@ const FAQ_ITEMS = [
   {
     question: "What's included in the plan?",
     answer:
-      "Both plans include AI call answering, appointment scheduling, SMS follow-ups, and a real-time analytics dashboard. The Standard plan ($275/month) covers 600 minutes with full features, while the Premium plan ($375/month) includes 1000 minutes plus advanced analytics, lead tracking, and priority support. Additional minutes come in two packs: 200 minutes for $16 or 500 minutes for $40. Most small businesses stay comfortably within their plan's included minutes.",
+      `Both plans include AI call answering, appointment scheduling, SMS follow-ups, and a real-time analytics dashboard. The ${standardPlan.name} plan (${standardPlan.price}/month) covers ${standardPlan.minutes} minutes with full features, while the ${premiumPlan.name} plan (${premiumPlan.price}/month) includes ${premiumPlan.minutes} minutes plus advanced analytics, lead tracking, and priority support. Additional minutes come in two packs: ${minutePackSummary}. Most small businesses stay comfortably within their plan's included minutes.`,
   },
   {
     question: "Can I cancel anytime?",

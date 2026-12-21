@@ -130,7 +130,7 @@ export default function PrivacyPage() {
                     <section>
                         <h2 className="text-lg font-medium text-[var(--nx-text)] mb-3">10. Cookies & Tracking</h2>
                         <p>We use cookies and similar tracking technologies to maintain user sessions (via Clerk), analyze usage patterns, and improve the Service. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.</p>
-                        <p className="mt-3"><strong>Partner referral cookie.</strong> If you arrive through a NextCall partner referral link, we may set a first-party cookie named <code className="rounded bg-white/[0.06] px-1 py-0.5 text-[11px]">nc_partner_ref</code> for up to <strong>90 days</strong>. It is HttpOnly, SameSite=Lax, and signed so it cannot be read or altered by page scripts. The cookie stores a partner code, a click identifier, and issue and expiry times. It does not store your name, email address, phone number, or payment details.</p>
+                        <p className="mt-3"><strong>Partner referral cookie.</strong> If you arrive through a NextCall partner referral link, we may set a first-party cookie named <code className="rounded bg-white/[0.06] px-1 py-0.5 text-[11px]">nc_partner_ref</code> for up to <strong>{PARTNER_ATTRIBUTION_WINDOW_DAYS} days</strong>. It is HttpOnly, SameSite=Lax, and signed so it cannot be read or altered by page scripts. The cookie stores a partner code, a click identifier, and issue and expiry times. It does not store your name, email address, phone number, or payment details.</p>
                         <p className="mt-3">We use this cookie, together with a server-side click record, to attribute a later signup or purchase to the referring partner and calculate commission. The cookie is first-party and is not used for cross-site behavioural advertising. If you block or delete it, the referral may not be attributed and the partner may not earn a commission. Our backend attribution record may outlive the cookie so that a valid attribution and commission can be verified.</p>
                         <p className="mt-3"><strong>Partner data.</strong> Partners may live in any country. For partners we collect application details, country, contact details, the email connected to a Payoneer account, and tax information or documentation needed to pay commission.</p>
                         <p className="mt-3"><strong>Cookies we set.</strong> The table lists the cookies that can be set on a NextCall page in day-to-day use. We do not use advertising or cross-site tracking cookies.</p>
@@ -167,7 +167,7 @@ export default function PrivacyPage() {
                             </table>
                         </div>
                         <p className="mt-3">You can block or delete cookies in your browser. Blocking the session cookies means you cannot stay signed in, and blocking the referral cookie means a partner referral cannot be attributed.</p>
-                        <p className="mt-3">[OWNER-APPROVED V1 — not a legal opinion] This table lists the cookies the application sets today. We do not set advertising or third-party analytics cookies; adding one would be published in this table first.</p>
+                        <p className="mt-3">This table lists the cookies the application sets today. We do not set advertising or third-party analytics cookies; adding one would be published in this table first.</p>
                     </section>
 
                     <section>

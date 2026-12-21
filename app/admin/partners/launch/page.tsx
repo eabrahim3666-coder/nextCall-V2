@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { requireAdmin } from '@/lib/admin-auth';
 import {
+  PARTNER_HOLD_DAYS,
   PARTNER_TERMS_STATUS,
   PARTNER_TERMS_VERSION,
 } from '@/lib/partner/constants';
@@ -69,13 +70,13 @@ const MANUAL_GATES = [
 ] as const;
 
 const LAUNCH_ORDER = [
-  'Freeze the candidate commit and deploy it with every partner flag off.',
+  'Freeze the release commit and confirm no partner kill switch is set to false in production.',
   'Apply the Astra allow-list migration with a dry run, then confirm the collection is reachable.',
   'Record legal and payout sign-off in the launch log. Do not mark a gate complete from a code comment.',
   'Run the read-only smoke script against the deployed origin.',
-  'Enable PARTNER_PROGRAM_ENABLED and complete the three friendly-partner referrals.',
-  'Enable PARTNER_EMAILS_ENABLED and confirm one internal message and one real partner message.',
-  'Enable PARTNER_PAYOUTS_ENABLED only after the payout rail evidence is recorded. Keep the monthly schedule manual.',
+  'Confirm PARTNER_PROGRAM_ENABLED is on and complete the three friendly-partner referrals.',
+  'Confirm PARTNER_EMAILS_ENABLED is on and verify one internal message and one real partner message.',
+  'Confirm PARTNER_PAYOUTS_ENABLED is on only after the payout rail evidence is recorded. Keep the monthly schedule manual.',
   'Watch failed notifications, unknown sends, risk reviews, and open payouts for 24 hours. Record the result.',
 ] as const;
 
@@ -178,7 +179,7 @@ export default async function AdminPartnerLaunchPage() {
             </h2>
             <p className="mt-2 max-w-2xl text-xs leading-relaxed text-neutral-300">
               {blocked
-                ? 'Resolve every blocked item below, then complete the external gates. The feature flags stay off until that review is recorded.'
+                ? 'Resolve every blocked item below, then complete the external gates. Environment kill switches can pause the program if an incident requires it.'
                 : attention
                   ? 'The core checks are clear, but the external gates and attention items below still require a human decision.'
                   : 'The automated configuration and counters are clear. External gates below still require sign-off before enabling traffic.'}
@@ -237,7 +238,7 @@ export default async function AdminPartnerLaunchPage() {
         <h2 className="text-sm font-semibold text-white">Automated checks</h2>
         <p className="mt-1 text-[11px] leading-relaxed text-neutral-500">
           Terms version {PARTNER_TERMS_VERSION} is currently {PARTNER_TERMS_STATUS}. The
-          check is intentionally fail-closed until legal approval changes it.
+          terms gate requires the approved final status.
         </p>
         <ul className="mt-4 divide-y divide-white/[0.05]">
           {checks.map((check) => (
@@ -272,7 +273,7 @@ export default async function AdminPartnerLaunchPage() {
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <MetricCard label="Pending applications" value={metricValue(metrics?.pending_applications)} hint="Awaiting manual review." />
           <MetricCard label="Approved partners" value={metricValue(metrics?.approved_partners)} hint="Active partner records." />
-          <MetricCard label="Pending commissions" value={metricValue(metrics?.pending_commissions)} hint="Inside the 30-day hold." />
+          <MetricCard label="Pending commissions" value={metricValue(metrics?.pending_commissions)} hint={`Inside the ${PARTNER_HOLD_DAYS}-day hold.`} />
           <MetricCard label="Available commissions" value={metricValue(metrics?.available_commissions)} hint="Eligible but not reserved." />
           <MetricCard label="Open payouts" value={metricValue(metrics?.open_payouts)} hint="Requested, approved, or processing." />
           <MetricCard label="Commission risk reviews" value={metricValue(metrics?.commissions_in_risk_review)} hint="Manual fraud decision outstanding." />

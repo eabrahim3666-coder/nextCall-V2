@@ -49,7 +49,7 @@ export default async function PartnerSettingsPage() {
         <div className="rounded-3xl border border-white/[0.08] bg-white/[0.02] p-6 sm:p-8">
           <h1 className="text-2xl font-semibold text-white">Payout settings are paused.</h1>
           <p className="mt-3 text-sm text-zinc-400">
-            The partner program is not open right now. Check the program page for the current status.
+            The partner program is temporarily unavailable. Check the program page for the current status.
           </p>
           <Link href="/partners" className="mt-6 inline-flex text-sm font-medium text-[#ff7a2e] hover:text-[#ffb38f]">
             View program page

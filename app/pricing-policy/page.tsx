@@ -1,5 +1,17 @@
 import Link from "next/link";
 import { LEGAL_LAST_UPDATED_LABEL } from "@/lib/legal";
+import { getPlan, MINUTE_PACKS } from "@/lib/plans";
+
+const trialPlan = getPlan("trial");
+const standardPlan = getPlan("standard");
+const premiumPlan = getPlan("premium");
+const trialDuration = trialPlan.period.replace(/^\//, "");
+const trialPriceLabel = `${trialPlan.price} ${trialPlan.period.replace("/", "/ ")}`;
+const standardPriceLabel = `${standardPlan.price} ${standardPlan.period.replace("/", "/ ")}`;
+const premiumPriceLabel = `${premiumPlan.price} ${premiumPlan.period.replace("/", "/ ")}`;
+const minutePackText = MINUTE_PACKS.map(
+    (pack) => `${pack.minutes} minutes for $${pack.priceUsd}`
+).join(" or ");
 
 export default function PricingPolicyPage() {
     return (
@@ -21,31 +33,31 @@ export default function PricingPolicyPage() {
 
                         <div className="mt-6 space-y-4">
                             <div className="border border-white/[0.06] rounded-2xl p-6 bg-white/[0.02]">
-                                <h3 className="text-base font-medium text-white mb-2">Free Trial ($0 / 3 Days)</h3>
+                                <h3 className="text-base font-medium text-white mb-2">{trialPlan.name} ({trialPriceLabel})</h3>
                                 <ul className="list-disc list-inside space-y-1 text-neutral-400">
-                                    <li>30 minutes of AI call handling included.</li>
-                                    <li>24/7 AI Receptionist & 1 local phone number.</li>
+                                    <li>{trialPlan.minutes} minutes of AI call handling included.</li>
+                                    <li>24/7 AI Receptionist &amp; {trialPlan.phoneNumbers} local phone number.</li>
                                     <li>Basic call summaries and lead capture.</li>
-                                    <li>A card is required at checkout. The trial itself is $0.</li>
+                                    <li>A card is required at checkout. The trial itself is {trialPlan.price}.</li>
                                 </ul>
                             </div>
 
                             <div className="border border-white/[0.06] rounded-2xl p-6 bg-white/[0.02]">
-                                <h3 className="text-base font-medium text-white mb-2">Standard Plan ($275 / Month)</h3>
+                                <h3 className="text-base font-medium text-white mb-2">{standardPlan.name} Plan ({standardPriceLabel})</h3>
                                 <ul className="list-disc list-inside space-y-1 text-neutral-400">
-                                    <li>600 minutes included per month.</li>
+                                    <li>{standardPlan.minutes} minutes included per month.</li>
                                     <li>Need more? Buy additional minute packs anytime.</li>
                                     <li>Follow-up emails, Google Calendar sync, Appointment reminders.</li>
-                                    <li>Custom greeting & tone, Emergency call routing, Email support.</li>
+                                    <li>Custom greeting &amp; tone, Emergency call routing, Email support.</li>
                                 </ul>
                             </div>
 
                             <div className="border border-indigo-500/20 rounded-2xl p-6 bg-indigo-500/[0.02]">
-                                <h3 className="text-base font-medium text-white mb-2">Premium Plan ($375 / Month)</h3>
+                                <h3 className="text-base font-medium text-white mb-2">{premiumPlan.name} Plan ({premiumPriceLabel})</h3>
                                 <ul className="list-disc list-inside space-y-1 text-neutral-400">
-                                    <li>1000 minutes included per month.</li>
+                                    <li>{premiumPlan.minutes} minutes included per month.</li>
                                     <li>Need more? Buy additional minute packs anytime.</li>
-                                    <li>3 phone numbers, Priority call routing, Advanced analytics.</li>
+                                    <li>{premiumPlan.phoneNumbers} phone numbers, Priority call routing, Advanced analytics.</li>
                                     <li>Zapier / Webhooks integrations, Lead value tracking, Priority support chat.</li>
                                 </ul>
                             </div>
@@ -54,8 +66,8 @@ export default function PricingPolicyPage() {
 
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">2. Free Trial Terms & Conversion</h2>
-                        <p>The 3-day Free Trial is limited to <strong>one per business or individual</strong>. The trial includes 30 minutes of AI call handling. A valid payment method is required at checkout to start the trial. The trial itself is $0.</p>
-                        <p className="mt-3"><strong>Trial Expiration:</strong> If you do not select a paid plan before the end of the 3-day trial period, your account access will pause until you upgrade. No payment is automatically charged at the end of the trial. You must manually select either the Standard or Premium plan to continue using the Service.</p>
+                        <p>The {trialDuration} Free Trial is limited to <strong>one per business or individual</strong>. The trial includes {trialPlan.minutes} minutes of AI call handling. A valid payment method is required at checkout to start the trial. The trial itself is {trialPlan.price}.</p>
+                        <p className="mt-3"><strong>Trial Expiration:</strong> If you do not select a paid plan before the end of the {trialDuration} trial period, your account access will pause until you upgrade. No payment is automatically charged at the end of the trial. You must manually select either the Standard or Premium plan to continue using the Service.</p>
                     </section>
 
                     <section>
@@ -68,6 +80,7 @@ export default function PricingPolicyPage() {
                     <section>
                         <h2 className="text-lg font-medium text-white mb-3">4. Minute Limits & Additional Minutes</h2>
                         <p>NextCall incurs real-time telephony and AI processing costs from our infrastructure providers. Each plan includes a set number of minutes per billing cycle. If you reach your plan&apos;s minute limit, the Service is temporarily paused — you will never be charged beyond your plan price without an explicit purchase. To keep the Service running, you can buy additional minute packs (billed immediately at the rates shown in Settings → Billing) or upgrade your plan. Additional minute packs are non-refundable once purchased, except where a mandatory consumer right applies or the charge was duplicate or erroneous. Unused minutes do not roll over to the next billing cycle.</p>
+                        <p className="mt-3"><strong>Current additional minute packs:</strong> {minutePackText}.</p>
                     </section>
 
                     <section>

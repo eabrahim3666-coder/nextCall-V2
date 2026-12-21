@@ -1,4 +1,9 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { getPlan, PLANS } from "@/lib/plans";
+
+const trialPlan = getPlan("trial");
+const standardPlan = getPlan("standard");
+const premiumPlan = getPlan("premium");
 
 function Badge({ tier }: { tier: "trial" | "standard" | "premium" }) {
     const styles = {
@@ -91,18 +96,18 @@ export default function DocsPage() {
                 <Accordion type="single" collapsible className="w-full space-y-3">
                     <AccordionItem value="plan-trial" className="bg-[var(--nx-surface)] border border-[var(--nx-border-strong)] rounded-xl px-5">
                         <AccordionTrigger className="text-sm font-medium text-[var(--nx-text)] hover:text-[#ff4b00] py-4">
-                            <span className="flex items-center gap-3"><Badge tier="trial" /> Free Trial — $0 / 3 days, 30 minutes
+                            <span className="flex items-center gap-3"><Badge tier="trial" /> {trialPlan.name} — {trialPlan.price} {trialPlan.period.replace("/", "/ ")}, {trialPlan.minutes} minutes
                             </span>
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-[var(--nx-text-muted)] space-y-3 pb-4">
-                            <p>Perfect for testing your AI receptionist. The trial is $0, but a card is required at checkout; you won't be charged automatically when it ends. All trial features:</p>
+                            <p>Perfect for testing your AI receptionist. The trial is {trialPlan.price}, but a card is required at checkout; you won&apos;t be charged automatically when it ends. All trial features:</p>
                             <ul className="list-disc list-inside space-y-1.5 ml-1">
                                 <li><strong className="text-[var(--nx-text)]">AI answers calls 24/7</strong> — full voice AI handling every incoming call.</li>
-                                <li><strong className="text-[var(--nx-text)]">1 phone number</strong> — provisioned when you finish onboarding.</li>
+                                <li><strong className="text-[var(--nx-text)]">{trialPlan.phoneNumbers} phone number</strong> — provisioned when you finish onboarding.</li>
                                 <li><strong className="text-[var(--nx-text)]">Appointment booking + Google Calendar sync</strong> — the AI books appointments and creates calendar events.</li>
                                 <li><strong className="text-[var(--nx-text)]">Basic call dashboard</strong> — live activity feed, Performance & Latest Analytics charts, and full Call Log.</li>
                                 <li><strong className="text-[var(--nx-text)]">Appointment reminders (email only)</strong> — email 24 hours before each appointment.</li>
-                                <li><strong className="text-[var(--nx-text)]">30 minutes included</strong> — call duration is deducted in 1-minute increments.</li>
+                                <li><strong className="text-[var(--nx-text)]">{trialPlan.minutes} minutes included</strong> — call duration is deducted in 1-minute increments.</li>
                             </ul>
                             <p className="text-[var(--nx-text-muted)] italic">Paid-only features (marked below) are locked during the trial. Upgrade any time from Settings → Billing.</p>
                         </AccordionContent>
@@ -110,7 +115,7 @@ export default function DocsPage() {
 
                     <AccordionItem value="plan-standard" className="bg-[var(--nx-surface)] border border-[var(--nx-border-strong)] rounded-xl px-5">
                         <AccordionTrigger className="text-sm font-medium text-[var(--nx-text)] hover:text-[#ff4b00] py-4">
-                            <span className="flex items-center gap-3"><Badge tier="standard" /> Standard — $275 / month, 600 minutes
+                            <span className="flex items-center gap-3"><Badge tier="standard" /> {standardPlan.name} — {standardPlan.price} {standardPlan.period.replace("/", "/ ")}, {standardPlan.minutes} minutes
                             </span>
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-[var(--nx-text-muted)] space-y-3 pb-4">
@@ -127,13 +132,13 @@ export default function DocsPage() {
                                 <li><strong className="text-[var(--nx-text)]">Buy extra minutes</strong> — purchase additional minutes anytime from Settings → Billing.</li>
                                 <li><strong className="text-[var(--nx-text)]">Email support</strong> — 24/7 support from the nextCall team.</li>
                             </ul>
-                            <p className="text-[var(--nx-text-muted)] italic">600 minutes included per month. Need more? Buy extra minutes anytime. Unused minutes do not roll over.</p>
+                            <p className="text-[var(--nx-text-muted)] italic">{standardPlan.minutes} minutes included per month. Need more? Buy extra minutes anytime. Unused minutes do not roll over.</p>
                         </AccordionContent>
                     </AccordionItem>
 
                     <AccordionItem value="plan-premium" className="bg-[var(--nx-surface)] border border-[var(--nx-border-strong)] rounded-xl px-5">
                         <AccordionTrigger className="text-sm font-medium text-[var(--nx-text)] hover:text-[#ff4b00] py-4">
-                            <span className="flex items-center gap-3"><Badge tier="premium" /> Premium — $375 / month, 1000 minutes
+                            <span className="flex items-center gap-3"><Badge tier="premium" /> {premiumPlan.name} — {premiumPlan.price} {premiumPlan.period.replace("/", "/ ")}, {premiumPlan.minutes} minutes
                             </span>
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-[var(--nx-text-muted)] space-y-3 pb-4">
@@ -145,7 +150,7 @@ export default function DocsPage() {
                                 <li><strong className="text-[var(--nx-text)]">Zapier / Make / n8n webhooks</strong> — send call data to 5,000+ apps.</li>
                                 <li><strong className="text-[var(--nx-text)]">Priority support chat</strong> — the in-app chat bubble, bridged to the nextCall team over Telegram, with photo support.</li>
                             </ul>
-                            <p className="text-[var(--nx-text-muted)] italic">1000 minutes included per month. Need more? Buy extra minutes anytime.</p>
+                            <p className="text-[var(--nx-text-muted)] italic">{premiumPlan.minutes} minutes included per month. Need more? Buy extra minutes anytime.</p>
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
@@ -469,7 +474,7 @@ export default function DocsPage() {
                         </AccordionTrigger>
                         <AccordionContent className="text-xs text-[var(--nx-text-muted)] space-y-3 pb-4">
                             <ul className="list-disc list-inside space-y-1.5 ml-1">
-                                <li>Your plan includes a set number of minutes per billing cycle: Trial 50, Standard 200, Premium 500.</li>
+                                <li>Your plan includes a set number of minutes per billing cycle: {PLANS.map((plan) => `${plan.name} ${plan.minutes}`).join(', ')}.</li>
                                 <li>Minutes are calculated as total call duration across all calls, in 1-minute increments.</li>
                                 <li>When you reach 80%, 90%, and 100% usage, you&apos;ll receive in-app notifications and email alerts.</li>
                                 <li>When you hit your limit, calls pause until you buy extra minutes or upgrade your plan — so you&apos;re never billed by surprise.</li>

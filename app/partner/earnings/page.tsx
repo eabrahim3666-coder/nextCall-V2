@@ -25,11 +25,11 @@ function Paused() {
           Partner program paused
         </span>
         <h1 className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
-          Earnings are not available right now.
+          Earnings are temporarily unavailable.
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400">
-          The partner dashboard and statements open only while the program is active. Check the
-          program page for the current status.
+          The partner dashboard and statements are temporarily unavailable while the program is
+          paused. Check the program page for the current status.
         </p>
         <Link
           href="/partners"

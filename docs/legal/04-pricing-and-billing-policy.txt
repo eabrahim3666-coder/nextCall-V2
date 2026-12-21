@@ -2,7 +2,7 @@
 NEXTCALL PRICING & BILLING POLICY â€” full published text
 ==============================================================================
 Source page : app/pricing-policy/page.tsx  â†’  https://www.getnextcall.com/pricing-policy
-Version     : v4 Â· Last updated December 9, 2026
+Version     : v6 · Last updated December 21, 2026
 Captured    : from the running dev server (localhost:3100).
 
 ------------------------------------------------------------------------------
@@ -42,7 +42,8 @@ Paid subscriptions (Standard and Premium) are billed monthly in advance. Subscri
 You can change how your plan renews at any time from Dashboard â†’ Settings â†’ Billing. Automatic monthly renewal (the default) lets Paddle charge your saved payment method each month until you cancel. Pay manually each month stops automatic charging: your plan is not renewed until you complete a payment yourself from the same screen, and if no payment is made by the end of the paid period the Service pauses until you pay. Switching to manual renewal takes effect at the end of the period you have already paid for; switching back to automatic renewal cancels any pending end-of-period cancellation.
 To cancel, choose Manage or cancel subscription, which opens Paddle's secure customer portal, where you can also update your card and download invoices. Cancellation stops future charges; paid access continues until the end of the current billing period. Paddle emails a receipt after each charge, and retained invoices remain available in the portal. The renewal date is based on the date you originally upgraded from the Free Trial.
 4. Minute Limits & Additional Minutes
-NextCall incurs real-time telephony and AI processing costs from our infrastructure providers. Each plan includes a set number of minutes per billing cycle. If you reach your plan's minute limit, the Service is temporarily paused â€” you will never be charged beyond your plan price without an explicit purchase. To keep the Service running, you can buy a 200-minute pack for USD 16 or a 500-minute pack for USD 40 (billed immediately at checkout, before tax) or upgrade your plan. Additional minute packs are non-refundable once purchased, except where a mandatory consumer right applies or the charge was duplicate or erroneous. Unused minutes do not roll over to the next billing cycle.
+NextCall incurs real-time telephony and AI processing costs from our infrastructure providers. Each plan includes a set number of minutes per billing cycle. If you reach your plan's minute limit, the Service is temporarily paused — you will never be charged beyond your plan price without an explicit purchase. To keep the Service running, you can buy additional minute packs (billed immediately at the rates shown in Settings → Billing) or upgrade your plan. Additional minute packs are non-refundable once purchased, except where a mandatory consumer right applies or the charge was duplicate or erroneous. Unused minutes do not roll over to the next billing cycle.
+Current additional minute packs: 200 minutes for $16 or 500 minutes for $40.
 5. Taxes
 Paddle acts as the Merchant of Record for all NextCall subscriptions. Paddle is responsible for calculating, collecting, and remitting applicable sales tax, VAT, or similar transaction taxes based on your billing address. The final price at checkout may include these applicable taxes.
 6. Upgrades & Downgrades

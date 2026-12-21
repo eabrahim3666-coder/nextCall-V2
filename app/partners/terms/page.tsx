@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { AlertTriangle, ArrowLeft, ArrowUpRight, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, FileText, ShieldCheck } from 'lucide-react';
 
 import { PartnerShell } from '@/components/partners/PartnerShell';
 import {
@@ -8,23 +8,19 @@ import {
   PARTNER_BASE_RATE_BPS,
   PARTNER_HOLD_DAYS,
   PARTNER_MIN_PAYOUT_CENTS,
-  PARTNER_TERMS_STATUS,
   PARTNER_TERMS_VERSION,
 } from '@/lib/partner/constants';
 import { formatCents } from '@/lib/partner/money';
-import { LEGAL_ENTITY } from '@/lib/legal';
+import { LEGAL_ENTITY, LEGAL_LAST_UPDATED_LABEL } from '@/lib/legal';
 
 const RATE_LABEL = String(PARTNER_BASE_RATE_BPS / 100) + '%';
 const MINIMUM_PAYOUT_LABEL = formatCents(PARTNER_MIN_PAYOUT_CENTS).replace('.00', '');
-const IS_DRAFT = PARTNER_TERMS_STATUS === 'draft';
 
 const SITE_URL = 'https://www.getnextcall.com';
-const pageDescription = IS_DRAFT
-  ? 'Draft NextCall Partner Program Terms reflecting owner-approved V1 decisions. Applications, referrals, and commission offers are not active until the owner publishes the final terms.'
-  : `The NextCall Partner Program Terms for V1: ${RATE_LABEL} commission on eligible net revenue, ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch attribution, ${PARTNER_HOLD_DAYS}-day holds, and monthly Payoneer payouts.`;
+const pageDescription = `The NextCall Partner Program Terms for V1: ${RATE_LABEL} commission on eligible net revenue, ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch attribution, ${PARTNER_HOLD_DAYS}-day holds, and monthly Payoneer payouts.`;
 
 export const metadata: Metadata = {
-  title: IS_DRAFT ? 'Draft Partner Program Terms | Next Call' : 'Partner Program Terms | Next Call',
+  title: 'Partner Program Terms | Next Call',
   description: pageDescription,
   alternates: { canonical: SITE_URL + '/partners/terms' },
   openGraph: {
@@ -117,14 +113,8 @@ export default function PartnerTermsPage() {
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   <dt className="text-zinc-600">Status</dt>
-                  <dd
-                    className={
-                      IS_DRAFT
-                        ? 'rounded-full border border-amber-400/20 bg-amber-400/[0.06] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-amber-300'
-                        : 'rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-emerald-300'
-                    }
-                  >
-                    {IS_DRAFT ? 'Draft' : 'Final'}
+                  <dd className="rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-emerald-300">
+                    Final
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
@@ -221,45 +211,27 @@ export default function PartnerTermsPage() {
               </p>
             </div>
 
-            {IS_DRAFT ? (
-              <div className="mt-8 flex items-start gap-3 rounded-2xl border border-amber-400/20 bg-amber-400/[0.05] p-4 sm:p-5">
-                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden />
-                <div>
-                  <p className="text-sm font-semibold text-amber-200">
-                    Draft — owner-approved V1 wording, not yet effective
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-amber-200/65">
-                    This is the Version {PARTNER_TERMS_VERSION} draft of the Partner
-                    Program Terms. The wording reflects owner-approved V1 business
-                    decisions and does not create a binding obligation until the owner
-                    publishes it as final. No application, referral, or commission is
-                    active under this draft.
-                    The effective date will be published here when the final terms are
-                    approved. Program details may change before launch.
-                  </p>
-                </div>
+            <div className="mt-8 flex items-start gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.05] p-4 sm:p-5">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-300" aria-hidden />
+              <div>
+                <p className="text-sm font-semibold text-emerald-200">
+                  Effective {LEGAL_LAST_UPDATED_LABEL} — Version {PARTNER_TERMS_VERSION}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-emerald-200/65">
+                  These terms apply to the NextCall Partner Program from their effective
+                  date. Continued participation means acceptance.
+                </p>
               </div>
-            ) : (
-              <div className="mt-8 flex items-start gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.05] p-4 sm:p-5">
-                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-300" aria-hidden />
-                <div>
-                  <p className="text-sm font-semibold text-emerald-200">
-                    Effective — Version {PARTNER_TERMS_VERSION}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-emerald-200/65">
-                    These terms apply to the NextCall Partner Program from their effective
-                    date. Continued participation means acceptance.
-                  </p>
-                </div>
-              </div>
-            )}
+            </div>
 
             <div className="mt-10 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
               <p className="text-xs leading-relaxed text-zinc-500">
                 <strong className="font-medium text-zinc-300">In plain language:</strong>{' '}
-                {IS_DRAFT
-                  ? 'this is a preview of the proposed program. The legal terms are still under review, so applications, referral tracking, and commission offers are not active yet. When approved, the final terms will explain the rate, hold, payout, and disclosure rules.'
-                  : 'refer businesses that genuinely fit NextCall, disclose that you may earn a commission, and never use spam or misleading claims. We pay ' + RATE_LABEL + ' of eligible net revenue after a ' + PARTNER_HOLD_DAYS + '-day hold, with a ' + MINIMUM_PAYOUT_LABEL + ' minimum, through Payoneer. Approval and payment are never guaranteed.'}
+                refer businesses that genuinely fit NextCall, disclose that you may earn a
+                commission, and never use spam or misleading claims. We pay {RATE_LABEL} of
+                eligible net revenue after a {PARTNER_HOLD_DAYS}-day hold, with a{' '}
+                {MINIMUM_PAYOUT_LABEL} minimum, through Payoneer. Approval and payment are
+                never guaranteed.
               </p>
             </div>
 
@@ -555,8 +527,7 @@ export default function PartnerTermsPage() {
                 </p>
                 <p>
                   <strong className="font-medium text-zinc-300">
-                    [OWNER-APPROVED V1 — not a legal opinion] US withholding and
-                    information returns.
+                    US withholding and information returns.
                   </strong>{' '}
                   NextCall is a sole proprietorship operated from Bangladesh and is not a US
                   company. Whether NextCall must collect a US tax form or file a US
@@ -955,8 +926,7 @@ export default function PartnerTermsPage() {
                 </p>
                 <p>
                   <strong className="font-medium text-zinc-300">
-                    [OWNER-APPROVED V1 — not a legal opinion] Governing law and
-                    jurisdiction.
+                    Governing law and jurisdiction.
                   </strong>{' '}
                   Bangladesh law and the courts of Barishal apply because NextCall is operated
                   from there as a sole proprietorship and is not a US company. A partner may
@@ -976,19 +946,17 @@ export default function PartnerTermsPage() {
 
             <div className="mt-12 rounded-2xl border border-[#ff4b00]/20 bg-[#ff4b00]/[0.04] p-5 sm:p-6">
               <p className="text-sm font-semibold text-white">
-                {IS_DRAFT ? 'This program is not open yet.' : 'Ready to make the introduction?'}
+                Ready to make the introduction?
               </p>
               <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-zinc-400">
-                {IS_DRAFT
-                  ? 'The terms are drafted and waiting for the owner to publish them. Applications and commission offers are not active. You can review the proposed program and return when the final terms are published.'
-                  : 'Applications are reviewed manually. We will contact you if there is a fit.'}
+                Applications are reviewed manually. We will contact you if there is a fit.
               </p>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href={IS_DRAFT ? '/partners' : '/partners/apply'}
+                  href="/partners/apply"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-zinc-100"
                 >
-                  {IS_DRAFT ? 'See program preview' : 'Start your application'}
+                  Start your application
                   <ArrowUpRight className="size-4" aria-hidden />
                 </Link>
                 <Link
@@ -1001,10 +969,8 @@ export default function PartnerTermsPage() {
             </div>
 
             <p className="mt-6 text-[10px] leading-relaxed text-zinc-600">
-              Version {PARTNER_TERMS_VERSION} ·{' '}
-              {IS_DRAFT
-                ? 'Draft — not effective. This page records the owner-approved V1 program terms and is not legal advice. Program availability, commission, and payout terms take effect only when the owner publishes these Terms.'
-                : 'Effective. These Terms govern participation in the program from their effective date.'}
+              Version {PARTNER_TERMS_VERSION} · Effective {LEGAL_LAST_UPDATED_LABEL}. These
+              Terms govern participation in the program from their effective date.
             </p>
           </div>
         </div>

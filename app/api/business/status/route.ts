@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { businessesCollection } from "@/lib/astra";
 import { findBusinessByUserId, TRIAL_DURATION_MS } from "@/lib/business";
+import { getPlan, MINUTE_PACKS, type PlanId } from "@/lib/plans";
+
+const MINUTE_PACK_RATE_USD = Math.min(
+    ...MINUTE_PACKS.map((pack) => pack.priceUsd / pack.minutes),
+);
 
 function paddleApiBase() {
     return process.env.PADDLE_API_KEY?.startsWith("pdl_sdbx_")
@@ -35,15 +40,11 @@ async function verifyPaidTransaction(transactionId: string, userId: string) {
 }
 
 function getPlanLimits(plan: string) {
-    if (plan === "premium") {
-        return { minutes_limit: 1000, overage_rate: 0.40 };
-    }
-
-    if (plan === "trial") {
-        return { minutes_limit: 30, overage_rate: 0 };
-    }
-
-    return { minutes_limit: 600, overage_rate: 0.50 };
+    const planId: PlanId = plan === "premium" || plan === "trial" ? plan : "standard";
+    return {
+        minutes_limit: getPlan(planId).minutes,
+        overage_rate: planId === "trial" ? 0 : MINUTE_PACK_RATE_USD,
+    };
 }
 
 export async function GET(request: Request) {

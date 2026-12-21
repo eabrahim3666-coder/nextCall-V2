@@ -1,14 +1,14 @@
 ==============================================================================
 NEXTCALL — LEGAL & PARTNER TEXT EXPORT
 Location: docs/legal/   (inside the NextCall project folder)
-Exported: from the running app (localhost:3100) after the legal revision v4.
+Exported: from the running app (localhost:3100) after the legal revision v6.
 Every file below is the plain text the website actually publishes today.
 To refresh: open the page, copy the text, and replace the file contents.
 ==============================================================================
 
 FILES
 -----
-01-partner-terms.txt                  Partner Program Terms (draft v1) — ENTITY, CONSENT,
+01-partner-terms.txt                  Partner Program Terms (v1, effective December 21, 2026) — ENTITY, CONSENT,
                                       COMMISSION, 5 RESTRICTION CASES, PAYOUTS, GOVERNING LAW.
 02-privacy-policy.txt                 Privacy Policy — consent/purpose wording, referral cookie
                                       nc_partner_ref + full cookie table, data controller block.
@@ -18,7 +18,7 @@ FILES
                                       feed 'eligible net revenue' for partner commission.
 05-google-user-data-policy.txt        Google User Data & Limited Use Policy (no partner text,
                                       included for completeness).
-06-partner-program-page.txt           Public partner page (preview) — 20%, 90 days, $50, FAQ.
+06-partner-program-page.txt           Public partner page — 20%, 90 days, $50, FAQ.
 07-partner-application-and-consent.txt Partner application gate + the consent checkbox copy.
 
 WHERE EACH TEXT LIVES IN THE CODE
@@ -35,9 +35,7 @@ Legal entity object.. lib/legal.ts  →  LEGAL_ENTITY (single source of truth)
 
 STATUS REMINDERS
 ----------------
-* Partner Program Terms are a DRAFT (PARTNER_TERMS_STATUS = 'draft'); partner flags are OFF.
-* Text marked [OWNER-APPROVED V1 — not a legal opinion] records an owner business
-  decision. It is not a lawyer's or accountant's opinion, and no such approval is
-  claimed anywhere in these pages.
+* Partner Program Terms are approved (PARTNER_TERMS_STATUS = 'approved'). Partner
+  feature flags are on by default and can be paused with an explicit false value.
 * Formatting notes: page tables were converted to block form, e.g.
   '  Cookie: nc_partner_ref' lines. Nothing else was rewritten.

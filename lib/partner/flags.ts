@@ -4,12 +4,18 @@ import { PARTNER_EMAILS_FLAG, PARTNER_PAYOUTS_FLAG, PARTNER_PROGRAM_FLAG } from 
 import type { PartnerFeatureFlags } from './types';
 
 function enabled(value: string | undefined): boolean {
-  return value === '1' || value?.toLowerCase() === 'true';
+  if (value === undefined || value.trim() === '') return true;
+  const normalized = value.trim().toLowerCase();
+  if (normalized === 'true' || normalized === '1' || normalized === 'yes' || normalized === 'on') {
+    return true;
+  }
+  return false;
 }
 
 /**
- * Kill switches off by default. An unset flag must never expose an
- * application, referral URL, or payout action in production.
+ * Partner features are on by default so an unset environment does not silently
+ * close the program. Set a flag explicitly to `false` (or `0`, `no`, `off`) to
+ * pause that surface as a kill switch.
  */
 export function readPartnerFeatureFlags(env: NodeJS.ProcessEnv = process.env): PartnerFeatureFlags {
   return {

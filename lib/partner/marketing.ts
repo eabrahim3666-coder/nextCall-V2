@@ -1,9 +1,15 @@
 import {
+  PARTNER_ATTRIBUTION_WINDOW_DAYS,
+  PARTNER_BASE_RATE_BPS,
+} from './constants';
+import {
   PARTNER_REFERRAL_UTM_PARAMETERS,
   buildPartnerReferralLink,
   sanitizePartnerReferralUtm,
   type PartnerReferralUtmKey,
 } from './referral';
+
+const RATE_LABEL = `${PARTNER_BASE_RATE_BPS / 100}%`;
 
 export type PartnerMarketingAsset = {
   id: string;
@@ -90,7 +96,7 @@ export const PARTNER_MARKETING_CAPTIONS: PartnerMarketingCaption[] = [
     template:
       'Most local businesses do not lose leads because they ignore them. They lose them because every call arrives at once.\n\n' +
       'NextCall gives them an AI receptionist that answers every call and captures every lead, 24/7.\n\n' +
-      'If you work with businesses that depend on inbound calls, you can refer them through the NextCall Partner Program and earn 20% of eligible net revenue, including renewals. Your link has a 90-day first-touch window. Applications are reviewed manually.\n\n' +
+      `If you work with businesses that depend on inbound calls, you can refer them through the NextCall Partner Program and earn ${RATE_LABEL} of eligible net revenue, including renewals. Your link has a ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch window. Applications are reviewed manually.\n\n` +
       'Learn more: {{LINK}}\n\n{{DISCLOSURE}}',
   },
   {
@@ -99,7 +105,7 @@ export const PARTNER_MARKETING_CAPTIONS: PartnerMarketingCaption[] = [
     hint: 'Keep it under 280 characters. The link and required ad label are included below.',
     template:
       'Missed calls are lost jobs. NextCall answers 24/7 and captures the lead.\n\n' +
-      'Refer a business → 20% recurring commission on eligible net revenue. 90-day first touch. Approval required.\n\n' +
+      `Refer a business → ${RATE_LABEL} recurring commission on eligible net revenue. ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first touch. Approval required.\n\n` +
       '{{LINK}}\n\nAd: I may earn a commission.',
   },
   {

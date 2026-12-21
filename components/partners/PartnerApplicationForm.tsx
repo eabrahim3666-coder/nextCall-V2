@@ -24,6 +24,13 @@ import {
   type PartnerApplicationFormState,
   type PartnerApplicationValues,
 } from '@/lib/partner/application';
+import {
+  PARTNER_ATTRIBUTION_WINDOW_DAYS,
+  PARTNER_MIN_PAYOUT_CENTS,
+} from '@/lib/partner/constants';
+import { formatCents } from '@/lib/partner/money';
+
+const MINIMUM_PAYOUT_LABEL = formatCents(PARTNER_MIN_PAYOUT_CENTS).replace('.00', '');
 
 type PartnerApplicationFormProps = {
   initialEmail: string;
@@ -485,7 +492,7 @@ export function PartnerApplicationAside() {
             {
               icon: Link2,
               title: 'You get your referral link',
-              body: 'Approved partners receive a unique link with 90-day first-touch attribution.',
+              body: `Approved partners receive a unique link with ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch attribution.`,
             },
           ].map((item, index) => (
             <li key={item.title} className="flex gap-3">
@@ -510,7 +517,7 @@ export function PartnerApplicationAside() {
             'You cannot refer your own business or an existing NextCall customer.',
             'Always disclose that you may earn a commission.',
             'Commissions are paid on eligible completed payments, not signups.',
-            'The $50 minimum applies to each monthly payout.',
+            `The ${MINIMUM_PAYOUT_LABEL} minimum applies to each monthly payout.`,
           ].map((item) => (
             <li key={item} className="flex gap-2 text-[11px] leading-relaxed text-zinc-500">
               <Check className="mt-0.5 size-3 shrink-0 text-[#ff7a2e]" aria-hidden />

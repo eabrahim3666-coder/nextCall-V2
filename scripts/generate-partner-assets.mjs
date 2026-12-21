@@ -1,6 +1,26 @@
 import sharp from 'sharp';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+
+const CONSTANTS_SOURCE = await readFile(path.resolve('lib/partner/constants.ts'), 'utf8');
+
+function readNumberConstant(name) {
+  const match = CONSTANTS_SOURCE.match(
+    new RegExp(`export const ${name}\\s*=\\s*(\\d+(?:\\.\\d+)?);`)
+  );
+  if (!match) throw new Error(`Missing numeric partner constant: ${name}`);
+  return Number(match[1]);
+}
+
+const PARTNER_BASE_RATE_BPS = readNumberConstant('PARTNER_BASE_RATE_BPS');
+const PARTNER_ATTRIBUTION_WINDOW_DAYS = readNumberConstant('PARTNER_ATTRIBUTION_WINDOW_DAYS');
+const PARTNER_HOLD_DAYS = readNumberConstant('PARTNER_HOLD_DAYS');
+const PARTNER_MIN_PAYOUT_CENTS = readNumberConstant('PARTNER_MIN_PAYOUT_CENTS');
+const RATE_PERCENT = PARTNER_BASE_RATE_BPS / 100;
+const RATE_LABEL = `${RATE_PERCENT}%`;
+const MIN_PAYOUT_LABEL = `$${PARTNER_MIN_PAYOUT_CENTS / 100}`;
+const EXAMPLE_ELIGIBLE_USD = 100;
+const EXAMPLE_COMMISSION_USD = (EXAMPLE_ELIGIBLE_USD * RATE_PERCENT) / 100;
 
 const OUT = path.resolve('public/partner-assets');
 const LOGO = path.resolve('public/logo.png');
@@ -142,19 +162,19 @@ function banner() {
     text(64, 320, 'Turn every call', { size: 62, weight: 800, spacing: -1.5 }),
     text(64, 392, 'into recurring', { size: 62, weight: 800, spacing: -1.5 }),
     text(64, 464, 'revenue.', { size: 62, weight: 800, fill: '#FF7A2E', spacing: -1.5 }),
-    text(64, 506, 'Refer businesses to NextCall. Earn 20% of', { size: 19, fill: '#C7C7CF' }),
+    text(64, 506, `Refer businesses to NextCall. Earn ${RATE_LABEL} of`, { size: 19, fill: '#C7C7CF' }),
     text(64, 532, 'eligible net revenue, including renewals.', { size: 19, fill: '#C7C7CF' }),
     pill(64, 558, 300, 40, 'Apply at getnextcall.com/partners', { size: 13, weight: 700 }),
     text(64, 620, 'Approval required. Commission depends on eligible completed payments. Income is not guaranteed.', { size: 9.5, fill: C.zinc }),
     rect(748, 188, 388, 342, '#0C0C10', 28, "stroke='#FFFFFF' stroke-opacity='0.09'"),
     text(780, 226, 'RECURRING COMMISSION', { size: 11, weight: 700, fill: '#FF9A66', spacing: 2.4 }),
-    text(778, 338, '20%', { size: 112, weight: 800, fill: 'url(#orange)', spacing: -5 }),
+    text(778, 338, `${RATE_LABEL}`, { size: 112, weight: 800, fill: 'url(#orange)', spacing: -5 }),
     text(782, 374, 'of eligible net revenue', { size: 15, fill: '#A1A1AA' }),
     rule(782, 398, 320),
     `<circle cx='789' cy='428' r='4' fill='#FF7A2E'/>`,
-    text(806, 433, '90-day first-touch window', { size: 14, fill: '#D4D4D8' }),
+    text(806, 433, `${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch window`, { size: 14, fill: '#D4D4D8' }),
     `<circle cx='789' cy='466' r='4' fill='#FF7A2E'/>`,
-    text(806, 471, '30-day hold before available', { size: 14, fill: '#D4D4D8' }),
+    text(806, 471, `${PARTNER_HOLD_DAYS}-day hold before available`, { size: 14, fill: '#D4D4D8' }),
     `<circle cx='789' cy='504' r='4' fill='#FF7A2E'/>`,
     text(806, 509, 'Monthly Payoneer payouts', { size: 14, fill: '#D4D4D8' }),
   ].join('');
@@ -172,15 +192,15 @@ function square() {
     text(72, 410, 'Refer the', { size: 80, weight: 800, spacing: -2 }),
     text(72, 495, 'businesses you', { size: 80, weight: 800, spacing: -2 }),
     text(72, 580, 'already help.', { size: 80, weight: 800, spacing: -2 }),
-    text(72, 684, 'Earn 20%.', { size: 80, weight: 800, fill: '#FF7A2E', spacing: -2 }),
+    text(72, 684, `Earn ${RATE_LABEL}.`, { size: 80, weight: 800, fill: '#FF7A2E', spacing: -2 }),
     text(72, 730, 'Recurring commission on eligible net revenue,', { size: 19, fill: '#C7C7CF' }),
-    text(72, 758, 'including renewals. 90-day first touch.', { size: 19, fill: '#C7C7CF' }),
+    text(72, 758, `including renewals. ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first touch.`, { size: 19, fill: '#C7C7CF' }),
     rect(72, 800, 936, 132, '#0C0C10', 24, "stroke='#FFFFFF' stroke-opacity='0.09'"),
-    text(108, 852, '20%', { size: 38, weight: 800, fill: '#FF8A3D' }),
+    text(108, 852, `${RATE_LABEL}`, { size: 38, weight: 800, fill: '#FF8A3D' }),
     text(108, 878, 'recurring', { size: 12, fill: '#A1A1AA' }),
-    text(390, 852, '90 days', { size: 38, weight: 800 }),
+    text(390, 852, `${PARTNER_ATTRIBUTION_WINDOW_DAYS} days`, { size: 38, weight: 800 }),
     text(390, 878, 'first touch', { size: 12, fill: '#A1A1AA' }),
-    text(690, 852, '$50', { size: 38, weight: 800 }),
+    text(690, 852, `${MIN_PAYOUT_LABEL}`, { size: 38, weight: 800 }),
     text(690, 878, 'payout minimum', { size: 12, fill: '#A1A1AA' }),
     pill(72, 962, 338, 52, 'See the partner program', { size: 14 }),
     text(440, 995, 'getnextcall.com/partners', { size: 17, weight: 600, fill: '#E4E4E7' }),
@@ -203,15 +223,15 @@ function story() {
     text(540, 722, 'Refer businesses to NextCall.', { size: 21, fill: '#C7C7CF', anchor: 'middle' }),
     text(540, 754, 'Earn recurring commission, not a one-time bounty.', { size: 21, fill: '#C7C7CF', anchor: 'middle' }),
     rect(72, 820, 936, 330, '#0C0C10', 32, "stroke='#FFFFFF' stroke-opacity='0.09'"),
-    text(540, 980, '20%', { size: 148, weight: 800, fill: 'url(#orange)', spacing: -7, anchor: 'middle' }),
+    text(540, 980, `${RATE_LABEL}`, { size: 148, weight: 800, fill: 'url(#orange)', spacing: -7, anchor: 'middle' }),
     text(540, 1028, 'recurring commission', { size: 26, weight: 600, fill: '#F4F4F5', anchor: 'middle' }),
     text(540, 1068, 'on eligible net revenue, after tax and payment fees', { size: 15, fill: '#A1A1AA', anchor: 'middle' }),
     rule(120, 1102, 840),
-    text(540, 1134, 'Paid monthly through Payoneer · $50 minimum', { size: 14, fill: '#D4D4D8', anchor: 'middle' }),
+    text(540, 1134, `Paid monthly through Payoneer · ${MIN_PAYOUT_LABEL} minimum`, { size: 14, fill: '#D4D4D8', anchor: 'middle' }),
     `<circle cx='96' cy='1234' r='5' fill='#FF7A2E'/>`,
-    text(122, 1240, '90-day first-touch attribution window', { size: 20, fill: '#E4E4E7' }),
+    text(122, 1240, `${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch attribution window`, { size: 20, fill: '#E4E4E7' }),
     `<circle cx='96' cy='1296' r='5' fill='#FF7A2E'/>`,
-    text(122, 1302, '30-day hold before commission is available', { size: 20, fill: '#E4E4E7' }),
+    text(122, 1302, `${PARTNER_HOLD_DAYS}-day hold before commission is available`, { size: 20, fill: '#E4E4E7' }),
     `<circle cx='96' cy='1358' r='5' fill='#FF7A2E'/>`,
     text(122, 1364, 'Renewals stay attributed to you', { size: 20, fill: '#E4E4E7' }),
     `<circle cx='96' cy='1420' r='5' fill='#FF7A2E'/>`,
@@ -233,8 +253,8 @@ function emailBanner() {
     text(112, 78, 'NEXTCALL', { size: 21, weight: 800, spacing: 3.4 }),
     text(112, 98, 'PARTNER PROGRAM', { size: 9, weight: 700, fill: '#FF8A3D', spacing: 2 }),
     rule(24, 138, 552, '#FFFFFF', 0.1),
-    text(320, 74, 'Earn 20% recurring.', { size: 25, weight: 800, fill: '#FF8A3D' }),
-    text(320, 102, '90-day first touch. Monthly payouts.', { size: 12, fill: '#C7C7CF' }),
+    text(320, 74, `Earn ${RATE_LABEL} recurring.`, { size: 25, weight: 800, fill: '#FF8A3D' }),
+    text(320, 102, `${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first touch. Monthly payouts.`, { size: 12, fill: '#C7C7CF' }),
     text(24, 172, 'getnextcall.com/partners', { size: 12, weight: 600, fill: '#E4E4E7' }),
     text(576, 172, 'Approval required', { size: 10, fill: '#71717A', anchor: 'end' }),
   ].join('');
@@ -252,7 +272,7 @@ function badge() {
     brand.svg,
     text(540, 610, 'NEXTCALL', { size: 44, weight: 800, spacing: 9, anchor: 'middle' }),
     pill(390, 642, 300, 44, 'PARTNER PROGRAM', { size: 11, weight: 700, fill: 'none', color: '#FFB38F', stroke: '#FF5A1F' }),
-    text(540, 792, '20%', { size: 118, weight: 800, fill: 'url(#orange)', spacing: -5, anchor: 'middle' }),
+    text(540, 792, `${RATE_LABEL}`, { size: 118, weight: 800, fill: 'url(#orange)', spacing: -5, anchor: 'middle' }),
     text(540, 832, 'recurring commission', { size: 21, weight: 600, fill: '#E4E4E7', anchor: 'middle' }),
     text(540, 930, 'getnextcall.com/partners', { size: 16, weight: 600, fill: '#A1A1AA', anchor: 'middle' }),
     text(540, 1008, 'Approval required. Commission depends on eligible completed payments. Income is not guaranteed.', { size: 9, fill: '#52525B', anchor: 'middle' }),
@@ -296,15 +316,15 @@ function onePager() {
     text(70, 374, 'A simple referral.', { size: 54, weight: 800, fill: '#111113', spacing: -1.4 }),
     text(70, 434, 'A recurring commission.', { size: 54, weight: 800, fill: '#111113', spacing: -1.4 }),
     text(70, 486, 'Refer businesses that need a 24/7 AI receptionist. When they subscribe,', { size: 17, fill: '#3F3F46' }),
-    text(70, 512, 'you earn 20% of eligible net revenue — including renewals, not just the first payment.', { size: 17, fill: '#3F3F46' }),
+    text(70, 512, `you earn ${RATE_LABEL} of eligible net revenue — including renewals, not just the first payment.`, { size: 17, fill: '#3F3F46' }),
     rect(70, 574, 1100, 146, '#FFF7F1', 22, "stroke='#F3D9C9'"),
-    text(110, 634, '20%', { size: 40, weight: 800, fill: '#C2410C' }),
+    text(110, 634, `${RATE_LABEL}`, { size: 40, weight: 800, fill: '#C2410C' }),
     text(110, 662, 'recurring commission', { size: 12, fill: '#52525B' }),
     rect(345, 600, 1, 94, '#F3D9C9'),
-    text(382, 634, '90 days', { size: 40, weight: 800, fill: '#111113' }),
+    text(382, 634, `${PARTNER_ATTRIBUTION_WINDOW_DAYS} days`, { size: 40, weight: 800, fill: '#111113' }),
     text(382, 662, 'first-touch window', { size: 12, fill: '#52525B' }),
     rect(650, 600, 1, 94, '#F3D9C9'),
-    text(686, 634, '$50', { size: 40, weight: 800, fill: '#111113' }),
+    text(686, 634, `${MIN_PAYOUT_LABEL}`, { size: 40, weight: 800, fill: '#111113' }),
     text(686, 662, 'minimum payout', { size: 12, fill: '#52525B' }),
     rect(900, 600, 1, 94, '#F3D9C9'),
     text(936, 634, 'Monthly', { size: 40, weight: 800, fill: '#111113' }),
@@ -327,20 +347,20 @@ function onePager() {
     `<circle cx='668' cy='912' r='18' fill='#FF5A1F'/>`,
     text(668, 917, '2', { size: 13, weight: 700, fill: '#FFFFFF', anchor: 'middle' }),
     text(700, 918, 'Share your unique link.', { size: 16, weight: 700, fill: '#18181B' }),
-    text(700, 940, 'Your click opens a 90-day first-touch window.', { size: 12, fill: '#52525B' }),
+    text(700, 940, `Your click opens a ${PARTNER_ATTRIBUTION_WINDOW_DAYS}-day first-touch window.`, { size: 12, fill: '#52525B' }),
     `<circle cx='668' cy='992' r='18' fill='#FF5A1F'/>`,
     text(668, 997, '3', { size: 13, weight: 700, fill: '#FFFFFF', anchor: 'middle' }),
     text(700, 998, 'They subscribe and pay.', { size: 16, weight: 700, fill: '#18181B' }),
     text(700, 1020, 'Only completed payments count toward commission.', { size: 12, fill: '#52525B' }),
     `<circle cx='668' cy='1072' r='18' fill='#FF5A1F'/>`,
     text(668, 1077, '4', { size: 13, weight: 700, fill: '#FFFFFF', anchor: 'middle' }),
-    text(700, 1078, 'Earn 20% on eligible net revenue.', { size: 16, weight: 700, fill: '#18181B' }),
-    text(700, 1100, 'After a 30-day hold, paid monthly through Payoneer.', { size: 12, fill: '#52525B' }),
+    text(700, 1078, `Earn ${RATE_LABEL} on eligible net revenue.`, { size: 16, weight: 700, fill: '#18181B' }),
+    text(700, 1100, `After a ${PARTNER_HOLD_DAYS}-day hold, paid monthly through Payoneer.`, { size: 12, fill: '#52525B' }),
     text(70, 1172, 'THE DETAILS', { size: 11, weight: 700, fill: '#C2410C', spacing: 2.4 }),
     rect(70, 1200, 1100, 196, '#FFFFFF', 22, "stroke='#E7E0D8'"),
     text(100, 1244, 'Eligible net revenue is the completed payment minus tax and payment processing fees.', { size: 14, fill: '#27272A' }),
-    text(100, 1282, 'Example: a $100 eligible payment earns a $20 commission. A $50 minimum applies.', { size: 14, fill: '#27272A' }),
-    text(100, 1320, 'The 30-day hold protects against refunds and chargebacks. Reversals reduce future earnings.', { size: 14, fill: '#27272A' }),
+    text(100, 1282, `Example: a ${EXAMPLE_ELIGIBLE_USD} eligible payment earns a ${EXAMPLE_COMMISSION_USD} commission. A ${MIN_PAYOUT_LABEL} minimum applies.`, { size: 14, fill: '#27272A' }),
+    text(100, 1320, `The ${PARTNER_HOLD_DAYS}-day hold protects against refunds and chargebacks. Reversals reduce future earnings.`, { size: 14, fill: '#27272A' }),
     text(100, 1358, 'Approval is required. Existing NextCall customers, self-referrals, and related parties do not qualify.', { size: 14, fill: '#27272A' }),
     rect(70, 1432, 1100, 126, '#FDECE2', 18, "stroke='#F3D0BB'"),
     text(96, 1468, 'DISCLOSE THE RELATIONSHIP', { size: 10, weight: 700, fill: '#9A3412', spacing: 2.2 }),

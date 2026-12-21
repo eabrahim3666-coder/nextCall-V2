@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, CalendarDays, FileText, RotateCcw, Wallet } from 'lucide-react';
 
+import { PARTNER_HOLD_DAYS } from '@/lib/partner/constants';
 import { formatCents } from '@/lib/partner/money';
 import {
   partnerLedgerStatusLabel,
@@ -237,7 +238,7 @@ export function PartnerEarnings({ partner, data }: { partner: PartnerDoc; data: 
         <MetricCard
           label="Pending"
           value={formatCents(summary.pendingCents, summary.currencyCode)}
-          hint="Released after the 30-day hold."
+          hint={`Released after the ${PARTNER_HOLD_DAYS}-day hold.`}
           tone="amber"
         />
         <MetricCard

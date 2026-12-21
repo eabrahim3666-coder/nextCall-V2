@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, AlertCircle, Download, FileText } from 'lucide-react';
 
+import { PARTNER_BASE_RATE_BPS } from '@/lib/partner/constants';
 import { formatCents } from '@/lib/partner/money';
 import type { PartnerLedgerRow, PartnerStatementSummary } from '@/lib/partner/earnings';
 import type { PartnerDoc } from '@/lib/partner/types';
@@ -92,7 +93,7 @@ export function PartnerStatement({
           <Metric
             label="Commission"
             value={formatCents(statement.commissionCents, statement.currencyCode)}
-            hint="20% base rate"
+            hint={`${PARTNER_BASE_RATE_BPS / 100}% base rate`}
           />
           <Metric
             label="Paid"
